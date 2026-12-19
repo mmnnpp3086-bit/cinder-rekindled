@@ -1,0 +1,7 @@
+{
+  "targets": [
+    "minecraft:the_end"
+  ],
+  "fog_radius": "1",
+  "fog_fade": "1"
+}

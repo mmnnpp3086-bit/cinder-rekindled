@@ -1,0 +1,44 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.+'
+}
+
+version = mod_version
+group = 'local.artificesprintpose'
+
+base {
+    archivesName = mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = neo_version
+
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+dependencies {
+    // only for compiling the optional Spatial GUI compat mixin
+    compileOnly files('../../mods/spatial-gui-1_11_1-hotfix_1_21_1-neoforge.jar')
+    // Iron's Arms and Artifice (+ lib) for the gun modifier mixins
+    compileOnly files('../../mods/irons_artifice-1.21.1-1.2.0-3slots.jar', '../../mods/irons_lib-1.21.1-2.4.0.jar')
+    // GunItem implements GeoItem, needed on the compile classpath for the third-person pose
+    compileOnly files('../../mods/geckolib-neoforge-1.21.1-4.9.4.jar')
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+processResources {
+    def props = [mod_id: mod_id, mod_version: mod_version]
+    inputs.properties props
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand props
+    }
+}

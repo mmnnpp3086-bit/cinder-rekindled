@@ -1,0 +1,177 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "basics"
+	group: ""
+	icon: {
+		id: "supplementaries:present"
+	}
+	id: "4630D79D6EF6FFFB"
+	images: [{
+		click_action: "none:"
+		height: 2.0d
+		id: "77E90BC40C3F53F8"
+		image: "nomansland:item/ancient_bronze_mask_warpworn"
+		rotation: 0.0d
+		width: 2.0d
+		x: 2.0d
+		y: 0.0d
+	}]
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			id: "7C3D8F789FC4440C"
+			rewards: [
+				{
+					id: "314114AE2DC959D8"
+					item: {
+						count: 1
+						id: "minecraft:emerald"
+					}
+					type: "item"
+				}
+				{
+					id: "0D0F6F5825D71665"
+					type: "xp_levels"
+					xp_levels: 1
+				}
+			]
+			tasks: [{
+				id: "6295B51AD2E7242F"
+				item: { count: 1, id: "nomansland:bandage" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			id: "67A2D0CF935A430D"
+			rewards: [
+				{
+					count: 2
+					id: "597DC4B8E43EF037"
+					item: {
+						count: 1
+						id: "minecraft:emerald"
+					}
+					type: "item"
+				}
+				{
+					id: "317DD6C12D77DE5B"
+					type: "xp_levels"
+					xp_levels: 2
+				}
+			]
+			tasks: [{
+				id: "6ABBC8FEED2D9305"
+				item: { count: 1, id: "nomansland:antidote_bandage" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: -2.0d
+		}
+		{
+			id: "3F1E43EB20603235"
+			rewards: [
+				{
+					count: 2
+					id: "00F2D71ABA3F9C85"
+					item: {
+						count: 1
+						id: "minecraft:emerald"
+					}
+					type: "item"
+				}
+				{
+					id: "24F1B3663E594C77"
+					type: "xp_levels"
+					xp_levels: 2
+				}
+			]
+			tasks: [{
+				id: "75BF28D211A57D30"
+				item: { count: 1, id: "nomansland:medicinal_bandage" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			id: "01497DFFC1AA5CA7"
+			rewards: [
+				{
+					id: "73BE7CA104F24B11"
+					type: "xp_levels"
+					xp_levels: 1
+				}
+				{
+					count: 2
+					id: "5AE8D8EA07EC4771"
+					item: {
+						count: 1
+						id: "minecraft:emerald"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "4F050D0E4D32231C"
+					item: { count: 1, id: "minecraft:emerald" }
+					type: "item"
+				}
+				{
+					id: "6B5413CF5577F741"
+					type: "checkmark"
+				}
+			]
+			x: -2.0d
+			y: 0.0d
+		}
+		{
+			id: "49FE10DA6D99A146"
+			rewards: [
+				{
+					count: 3
+					id: "1A1F3865419B4BC6"
+					item: {
+						count: 1
+						id: "minecraft:emerald"
+					}
+					type: "item"
+				}
+				{
+					id: "689958F17357F7B5"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			tasks: [{
+				dialogId: "guildmaster1"
+				id: "508C5A6D3BBF840D"
+				type: "easynpc_ftbq_compat:easy_npc_task"
+			}]
+			x: -4.0d
+			y: 0.0d
+		}
+		{
+			id: "6E3B152D563EE46C"
+			tasks: [{
+				id: "6A9ACDB5C8D00B0F"
+				type: "checkmark"
+			}]
+			x: -4.0d
+			y: 1.0d
+		}
+		{
+			id: "0ACF8DE10D5D5426"
+			tasks: [{
+				id: "7FB8A9539B1EE5D0"
+				type: "checkmark"
+			}]
+			x: -4.0d
+			y: 2.0d
+		}
+	]
+}

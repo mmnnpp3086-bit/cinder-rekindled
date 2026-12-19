@@ -1,0 +1,30 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "local.artificesprintpose.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "GunplaySpreadClampMixin",
+    "SpiralTipModifierMixin",
+    "SuppressorAttachmentModifierMixin"
+  ],
+  "client": [
+    "GameRendererMixin",
+    "GunArmPosesMixin",
+    "HumanoidModelMixin",
+    "InputHandlerMixin",
+    "ItemInHandRendererMixin",
+    "JustZoomMixin",
+    "LivingEntityJumpMixin",
+    "LocalPlayerMixin",
+    "ModifierMenuKeyMixin",
+    "OffhandFireMixin",
+    "PlayerJumpMixin",
+    "PlayerRendererMixin",
+    "SpatialGuiTargetLockMixin",
+    "ValueModifierTooltipMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

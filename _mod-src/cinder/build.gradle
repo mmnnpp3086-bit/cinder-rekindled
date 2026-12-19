@@ -1,0 +1,57 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.+'
+}
+
+version = mod_version
+group = 'local.cinder'
+
+base {
+    archivesName = 'Cinder'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = neo_version
+
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+// Compile against the mod jars that are installed in the instance (Mojang mappings at runtime on NeoForge 1.21.1).
+def instanceMods = file('../../mods')
+dependencies {
+    compileOnly files("${instanceMods}/waystones-neoforge-1.21.1-21.1.47.jar")
+    compileOnly files("${instanceMods}/balm-neoforge-1.21.1-21.0.67.jar")
+    compileOnly files("${instanceMods}/worldedit-mod-7.3.8.jar")
+    // Insurance enchantment: keep insured items in Curios / Accessories slots (both optional at runtime)
+    compileOnly files("${instanceMods}/curios-neoforge-9.6.0+1.21.1.jar")
+    compileOnly files("${instanceMods}/accessories-neoforge-1.1.0-beta.54+1.21.1.jar")
+    compileOnly files("${instanceMods}/spudaciousshops-1.9.10.jar")
+    compileOnly files("${instanceMods}/powergrid-mc1.21.1-0.6.2.jar") // wire sliding (optional at runtime)
+    // Xaero's Minimap / World Map waypoint + option tweaks (optional at runtime); xaerolib is nested in the minimap jar
+    compileOnly files("${instanceMods}/xaerominimap-neoforge-1.21.1-26.6.0.jar")
+    compileOnly files("${instanceMods}/xaeroworldmap-neoforge-1.21.1-1.47.0.jar")
+    compileOnly files("libs/xaerolib-neoforge-1.21.1-1.7.3.jar")
+    compileOnly files("libs/fabric-api-base.jar") // nested in forgified-fabric-api; holds the Event class Accessories uses
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+jar {
+    archiveFileName = 'Cinder.jar'
+}
+
+processResources {
+    def props = [mod_id: mod_id, mod_version: mod_version]
+    inputs.properties props
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand props
+    }
+}

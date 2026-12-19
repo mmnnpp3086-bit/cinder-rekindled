@@ -1,0 +1,51 @@
+{
+  "targets": [
+    "swap",
+    {
+      "name": "moon_visibility_a",
+      "width": 1,
+      "height": 1
+    },
+    {
+      "name": "moon_visibility_b",
+      "width": 1,
+      "height": 1
+    }
+  ],
+  "passes": [
+    {
+      "name": "polytone_shaders:moon_visibility",
+      "intarget": "minecraft:main",
+      "outtarget": "moon_visibility_b",
+      "auxtargets": [
+        {
+          "name": "History",
+          "id": "moon_visibility_a",
+          "bilinear": false
+        }
+      ]
+    },
+    {
+      "name": "polytone_shaders:copy",
+      "intarget": "moon_visibility_b",
+      "outtarget": "moon_visibility_a"
+    },
+    {
+      "name": "polytone_shaders:moonglare",
+      "intarget": "minecraft:main",
+      "outtarget": "swap",
+      "auxtargets": [
+        {
+          "name": "Visibility",
+          "id": "moon_visibility_a",
+          "bilinear": false
+        }
+      ]
+    },
+    {
+      "name": "polytone_shaders:copy",
+      "intarget": "swap",
+      "outtarget": "minecraft:main"
+    }
+  ]
+}

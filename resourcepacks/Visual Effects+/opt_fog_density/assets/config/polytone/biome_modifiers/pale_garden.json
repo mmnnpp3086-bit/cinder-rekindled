@@ -1,0 +1,7 @@
+{
+  "targets": [
+    "minecraft:pale_garden"
+  ],
+  "fog_radius": "0.5 - RAIN*0.4  + (RAIN > 0)*(PLAYER_Y < 47)*(RAIN*0.4) - (PLAYER_Y < 47)*0.35 - (PLAYER_Y <= -54)*0.4*(SKY_LIGHT == 0)",
+  "fog_fade": "(1.1 + (RENDER_DISTANCE/64)*0.5 + RAIN*0.4 - (RAIN > 0)*(PLAYER_Y < 47)*(RAIN*0.4) - (PLAYER_Y < 47)*0.1)*(7.5 + (RENDER_DISTANCE/64*2.5))"
+}

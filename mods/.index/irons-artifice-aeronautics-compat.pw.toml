@@ -1,0 +1,16 @@
+filename = 'irons-artifice-aeronautics-compat-1.0.1.jar'
+name = "Iron's Artifice Aeronautics Compat"
+side = 'both'
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-mc-versions = [ '1.21.1' ]
+x-prismlauncher-release-type = 'release'
+
+[download]
+hash = '383f04a9b0eed790986478116f0d0fba38b57cf7'
+hash-format = 'sha1'
+mode = 'metadata:curseforge'
+url = ''
+
+[update.curseforge]
+file-id = 9982382
+project-id = 1827680

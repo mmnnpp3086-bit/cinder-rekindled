@@ -1,0 +1,36 @@
+{
+  "targets": [
+    "minecraft:player"
+  ],
+  "emitters": [
+    {
+      "particle": "davidparticles:0_light_fog",
+      "max_distance": 32,
+      "chance": "(o.biome() == 'minecraft:bamboo_jungle' || o.biome() == 'minecraft:sparse_jungle' || o.biome() == 'minecraft:jungle' || o.biome() == 'minecraft:windswept_hills' || o.biome() == 'minecraft:windswept_forest' || o.biome() == 'minecraft:windswept_gravelly_hills' || o.biome() == 'minecraft:stony_shore' || o.biome() == 'minecraft:river' || o.biome() == 'minecraft:beach' || o.biome() == 'minecraft:birch_forest' || o.biome() == 'minecraft:sunflower_plains' || o.biome() == 'minecraft:flower_forest' || o.biome() == 'minecraft:old_growth_birch_forest' || o.biome() == 'minecraft:meadow' || o.biome() == 'minecraft:plains' || o.biome() == 'minecraft:forest' || o.biome() == 'minecraft:stony_peaks' || o.biome() == 'minecraft:dark_forest' || o.biome() == 'minecraft:ocean' || o.biome() == 'minecraft:deep_ocean' || o.biome() == 'minecraft:warm_ocean' || o.biome() == 'minecraft:lukewarm_ocean' || o.biome() == 'minecraft:deep_lukewarm_ocean' || o.biome() == 'minecraft:cold_ocean' || o.biome() == 'minecraft:deep_cold_ocean' || o.biome() == 'minecraft:taiga' || o.biome() == 'minecraft:old_growth_pine_taiga' || o.biome() == 'minecraft:old_growth_spruce_taiga') ? 0.1 : 0.0",
+      "count": "30",
+      "x": "r.rand(-25.0, 25.0)",
+      "y": "0",
+      "z": "r.rand(-25.0, 25.0)"
+    },
+
+    {
+      "particle": "davidparticles:0_dense_fog",
+      "max_distance": 32,
+      "chance": "(o.biome() == 'minecraft:badlands' || o.biome() == 'minecraft:eroded_badlands' || o.biome() == 'minecraft:wooded_badlands' || o.biome() == 'minecraft:cherry_grove' || o.biome() == 'minecraft:desert' || o.biome() == 'angola_worldgen:angola' || o.biome() == 'minecraft:savanna' || o.biome() == 'minecraft:savanna_plateau' || o.biome() == 'minecraft:windswept_savanna' || o.biome() == 'minecraft:snowy_plains' || o.biome() == 'minecraft:snowy_slopes' || o.biome() == 'minecraft:snowy_beach' || o.biome() == 'minecraft:snowy_taiga' || o.biome() == 'minecraft:frozen_river' || o.biome() == 'minecraft:frozen_ocean' || o.biome() == 'minecraft:frozen_peaks' || o.biome() == 'minecraft:deep_frozen_ocean' || o.biome() == 'minecraft:ice_spikes' || o.biome() == 'minecraft:jagged_peaks' || o.biome() == 'minecraft:grove' || o.biome() == 'minecraft:swamp' || o.biome() == 'minecraft:mangrove_swamp') ? 0.1 : 0.0",
+      "count": "30",
+      "x": "r.rand(-25.0, 25.0)",
+      "y": "0",
+      "z": "r.rand(-25.0, 25.0)"
+    },
+
+    {
+      "particle": "davidparticles:0_light_fog",
+      "max_distance": 32,
+      "chance": "(o.biome() == 'minecraft:the_end' || o.biome() == 'minecraft:small_end_islands' || o.biome() == 'minecraft:end_midlands' || o.biome() == 'minecraft:end_barrens' || o.biome() == 'minecraft:end_highlands') ? 0.1 : 0.0",
+      "count": "30",
+      "x": "r.rand(-25.0, 25.0)",
+      "y": "0",
+      "z": "r.rand(-25.0, 25.0)"
+    }
+  ]
+}

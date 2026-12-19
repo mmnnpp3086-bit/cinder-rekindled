@@ -1,0 +1,102 @@
+{
+        "initializer":{
+          "lifetime": "1000",
+          "alpha": "1",
+          "size": "0.25",
+          "custom": "rand()"
+        },
+        "ticker": {
+            "dx": " PLAYER_X - X",
+            "dy": " (PLAYER_Y) - Y",
+            "dz": " PLAYER_Z - Z"
+        },
+        "liquid_affinity": "any",
+        "has_physics": false,
+        "offset": [1, 0.05, 0],
+        "limit": 1,
+        "kill_when_not_in_view": false,
+        "render_type": "invisible",
+        "rotation_mode": "look_up",
+        "particle_emitters": [
+     {
+       "particle": "davidparticles:sand_mote",
+       "x": "rand()*30 - 15",
+       "y": "rand()*15 - 7.5",
+       "z": "rand()*30 - 15",
+       "chance": "(0.15)*(SKY_LIGHT == 15)",
+       "biomes": ["minecraft:desert", "angola_worldgen:angola",
+                  "minecraft:badlands",
+                  "minecraft:eroded_badlands",
+                  "minecraft:wooded_badlands",
+                  
+                  "minecraft:savanna",
+                  "minecraft:savanna_plateau",
+                  "minecraft:windswept_savanna"]
+     },
+     {
+       "particle": "davidparticles:sand_mote_emit",
+       "count": "15",
+       "chance": "(RAIN > 0.5)*0.75*(SKY_LIGHT == 15)*(POS_X < PLAYER_X)",
+       "x": "-30 + rand()*10", 
+       "z": "rand()*60 - 30",
+       "y": "-POS_Y + PLAYER_Y + 2 + rand()*6",
+       "biomes": ["minecraft:desert", "angola_worldgen:angola",
+                  "minecraft:badlands",
+                  "minecraft:eroded_badlands",
+                  "minecraft:wooded_badlands",
+                
+                "minecraft:savanna",
+                  "minecraft:savanna_plateau",
+                  "minecraft:windswept_savanna"]
+     },
+      {
+       "particle": "davidparticles:sand_mote_group",
+       "count": "5",
+       "chance": "(0.95*(RAIN == 0.5))*(SKY_LIGHT == 15)",
+       "x": "-15",
+       "y": "rand()*15 - 7.5",
+       "z": "rand()*20 - 10",
+       "biomes": ["minecraft:desert", "angola_worldgen:angola",
+                  "minecraft:badlands",
+                  "minecraft:eroded_badlands",
+                  "minecraft:wooded_badlands",
+                
+                "minecraft:savanna",
+                  "minecraft:savanna_plateau",
+                  "minecraft:windswept_savanna"]
+     },
+     {
+       "particle": "davidparticles:sand_mote_group",
+       "count": "1",
+       "chance": "(0.025)*(SKY_LIGHT == 15)",
+       "x": "-15",
+       "y": "rand()*15 - 7.5",
+       "z": "rand()*20 - 10",
+       "biomes": ["minecraft:desert", "angola_worldgen:angola",
+                  "minecraft:badlands",
+                  "minecraft:eroded_badlands",
+                  "minecraft:wooded_badlands",
+                
+                "minecraft:savanna",
+                  "minecraft:savanna_plateau",
+                  "minecraft:windswept_savanna"]
+     },
+
+     {
+       "particle": "davidparticles:dust",
+       "count": "5",
+       "x": "rand()*20 - 20",
+       "y": "-POS_Y + PLAYER_Y + 3 + rand()*4",
+       "z": "rand()*20 - 10",
+       "chance": "RAIN*0.25*(SKY_LIGHT == 15)*(POS_X < PLAYER_X)",
+       "biomes": ["minecraft:desert", "angola_worldgen:angola",
+                  "minecraft:badlands",
+                  "minecraft:eroded_badlands",
+                  "minecraft:wooded_badlands",
+                
+                 "minecraft:savanna",
+                  "minecraft:savanna_plateau",
+                  "minecraft:windswept_savanna"]
+     }
+  ]
+}

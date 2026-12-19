@@ -1,0 +1,6 @@
+{
+  "activation_condition": "g.skyType()==1 && g.rain() < 0.49",
+  "post_chain": "minecraft:vfx_moonglare_1211",
+  "use_depth_buffer": true,
+  "priority": -19
+}

@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "nomansland"
+    }
+  ],
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "nomansland:pine_logs"
+  },
+  "result": {
+    "id": "nomansland:pine_planks",
+    "count": 4
+  }
+}

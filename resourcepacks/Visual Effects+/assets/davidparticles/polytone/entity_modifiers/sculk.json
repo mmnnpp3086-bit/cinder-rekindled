@@ -1,0 +1,12 @@
+{
+   "targets": ["minecraft:player"],
+   "emitters": [
+     {
+       "particle": "davidparticles:sculk",
+       "chance": "(o.biome() == 'minecraft:deep_dark') ? 0.65 : 0.0",
+       "x": "r.rand()*20 - 10", 
+       "z": "r.rand()*20 - 10",
+       "y": "r.rand()*20 - 10"
+     }
+     ]
+}

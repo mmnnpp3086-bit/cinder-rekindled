@@ -1,0 +1,29 @@
+{
+	"id": "armoredLegacy",
+	"version": 9,
+	"capabilities": [
+		"FileFilter"
+	],
+	"conf": {
+		"defaultIronHelmet": [
+			"noVisor",
+			"visorUp",
+			"visorDown"
+		],
+		"defaultDiamondHelmet": [
+			"noVisor",
+			"visorUp",
+			"visorDown"
+		],
+		"defaultNetheriteHelmet": [
+			"noVisor",
+			"visorUp",
+			"visorDown"
+		],
+		"defaultLeatherCap": [
+			"noGoggles",
+			"gogglesOff",
+			"gogglesOn"
+		]
+	}
+}

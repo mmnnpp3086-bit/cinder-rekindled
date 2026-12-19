@@ -1,0 +1,16 @@
+filename = 'letsdo-furniture-neoforge-1.1.11.jar'
+name = "[Let's Do] Furniture"
+side = 'both'
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-mc-versions = [ '1.21.1' ]
+x-prismlauncher-release-type = 'release'
+
+[download]
+hash = 'acb631153c701957662662436820441d65e048e2038eb8c39e434827785fa766f7e433dc5c9245007fc1253680520f3533493daab08f2fc577b8dfe332e0da7e'
+hash-format = 'sha512'
+mode = 'url'
+url = 'https://cdn.modrinth.com/data/3JQDJrYW/versions/vVtpdidG/letsdo-furniture-neoforge-1.1.11.jar'
+
+[update.modrinth]
+mod-id = '3JQDJrYW'
+version = 'vVtpdidG'

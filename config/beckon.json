@@ -1,0 +1,32 @@
+{
+  "enabled": true,
+  "mode": "ALL",
+  "beamHeight": 2.5,
+  "beamWidth": 1.0,
+  "opacity": 0.8,
+  "pulse": true,
+  "groundGlow": true,
+  "labels": true,
+  "labelDistance": 8.0,
+  "despawnBlink": true,
+  "despawnWarnSeconds": 30,
+  "deathDrops": true,
+  "merge": true,
+  "maxBeams": 64,
+  "alwaysShow": [
+    "diamond",
+    "emerald",
+    "netherite_ingot",
+    "netherite_scrap",
+    "ancient_debris",
+    "diamond_block",
+    "emerald_block",
+    "netherite_block",
+    "gold_block",
+    "shulker_box",
+    "#c:shulker_boxes",
+    "#c:gems",
+    "#minecraft:music_discs"
+  ],
+  "neverShow": []
+}

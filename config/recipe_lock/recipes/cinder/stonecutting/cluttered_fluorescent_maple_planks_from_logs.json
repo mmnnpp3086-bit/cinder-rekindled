@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cluttered"
+    }
+  ],
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "cluttered:fluorescent_maple_log"
+  },
+  "result": {
+    "id": "cluttered:fluorescent_maple_planks",
+    "count": 4
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "replace": false,
+  "values": [
+    "regen_nodes:coal_ore",
+    "regen_nodes:deepslate_coal_ore",
+    "regen_nodes:copper_ore",
+    "regen_nodes:deepslate_copper_ore",
+    "regen_nodes:iron_ore",
+    "regen_nodes:deepslate_iron_ore",
+    "regen_nodes:gold_ore",
+    "regen_nodes:deepslate_gold_ore",
+    "regen_nodes:redstone_ore",
+    "regen_nodes:deepslate_redstone_ore",
+    "regen_nodes:lapis_ore",
+    "regen_nodes:deepslate_lapis_ore",
+    "regen_nodes:diamond_ore",
+    "regen_nodes:deepslate_diamond_ore",
+    "regen_nodes:emerald_ore",
+    "regen_nodes:deepslate_emerald_ore",
+    "regen_nodes:nether_gold_ore",
+    "regen_nodes:nether_quartz_ore",
+    "regen_nodes:ancient_debris",
+    { "id": "regen_nodes:zinc_ore", "required": false },
+    { "id": "regen_nodes:deepslate_zinc_ore", "required": false }
+  ]
+}

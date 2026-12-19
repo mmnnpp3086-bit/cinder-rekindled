@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "regions_unexplored"
+    }
+  ],
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "regions_unexplored:bamboo_logs"
+  },
+  "result": {
+    "id": "minecraft:bamboo_planks",
+    "count": 4
+  }
+}

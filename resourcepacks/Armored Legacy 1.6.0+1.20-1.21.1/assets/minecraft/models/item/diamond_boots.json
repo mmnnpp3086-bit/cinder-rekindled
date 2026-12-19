@@ -1,0 +1,65 @@
+{
+	"parent": "armored_legacy:item/armor/diamond_boots",
+	"overrides": [
+		{
+			"predicate": {
+				"trim_type": 0.1
+			},
+			"model": "armored_legacy:item/armor/trimmed/diamond_boots_quartz"
+		},
+		{
+			"predicate": {
+				"trim_type": 0.2
+			},
+			"model": "armored_legacy:item/armor/trimmed/diamond_boots_iron"
+		},
+		{
+			"predicate": {
+				"trim_type": 0.3
+			},
+			"model": "armored_legacy:item/armor/trimmed/diamond_boots_netherite"
+		},
+		{
+			"predicate": {
+				"trim_type": 0.4
+			},
+			"model": "armored_legacy:item/armor/trimmed/diamond_boots_redstone"
+		},
+		{
+			"predicate": {
+				"trim_type": 0.5
+			},
+			"model": "armored_legacy:item/armor/trimmed/diamond_boots_copper"
+		},
+		{
+			"predicate": {
+				"trim_type": 0.6
+			},
+			"model": "armored_legacy:item/armor/trimmed/diamond_boots_gold"
+		},
+		{
+			"predicate": {
+				"trim_type": 0.7
+			},
+			"model": "armored_legacy:item/armor/trimmed/diamond_boots_emerald"
+		},
+		{
+			"predicate": {
+				"trim_type": 0.8
+			},
+			"model": "armored_legacy:item/armor/trimmed/diamond_boots_diamond_darker"
+		},
+		{
+			"predicate": {
+				"trim_type": 0.9
+			},
+			"model": "armored_legacy:item/armor/trimmed/diamond_boots_lapis"
+		},
+		{
+			"predicate": {
+				"trim_type": 1.0
+			},
+			"model": "armored_legacy:item/armor/trimmed/diamond_boots_amethyst"
+		}
+	]
+}

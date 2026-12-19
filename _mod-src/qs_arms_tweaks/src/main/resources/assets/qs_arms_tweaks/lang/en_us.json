@@ -1,0 +1,8 @@
+{
+  "item.qs_arms_tweaks.red_illificer_spawn_egg": "Red Illificer Spawn Egg",
+  "item.qs_arms_tweaks.admiral_drowned_spawn_egg": "Admiral Drowned Spawn Egg",
+  "tooltip.qs_arms_tweaks.gun_repair": "Anvil repair: %s (+%s each)",
+  "tooltip.qs_arms_tweaks.wear": "Wear",
+  "tooltip.qs_arms_tweaks.wear_stat": "%s Wear",
+  "tooltip.qs_arms_tweaks.scattershot_full_damage": "Each bullet deals full damage"
+}

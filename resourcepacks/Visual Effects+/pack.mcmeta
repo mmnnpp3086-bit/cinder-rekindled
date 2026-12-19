@@ -1,0 +1,395 @@
+{
+  "pack": {
+    "pack_format": 34,
+    "description": "§e■ 1.3.1 : VFX+ BETA §r\n■ By dosya",
+    "supported_formats": {
+      "min_inclusive": 34,
+      "max_inclusive": 34
+    }
+  },
+  "sodium": {
+    "ignored_shaders": [
+      "lightmap.fsh"
+    ]
+  },
+  "polytone": {
+    "title": {
+      "text": "",
+      "extra": [
+        { "text": "VFX+ BETA", "color": "yellow" },
+        { "text": " v1.3.1", "color": "yellow" },
+        { "text": "\n■ By dosya", "color": "white" }
+      ]
+    },
+    "content": {
+      "text": "",
+      "extra": [
+        {
+          "text": "Enjoying the pack? Support me here <3", "color": "white"
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "text": "Ko-fi",
+          "color": "#467ceb",
+          "click_event": { "action": "open_url", "url": "https://ko-fi.com/dosya06" },
+          "hover_event": { "action": "show_text", "value": "Support the creator <3" }
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "text": "Buy me a coffee with one-time donation"
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "text": "Boosty",
+          "color": "#fc642f",
+          "click_event": { "action": "open_url", "url": "https://boosty.to/dosya06" },
+          "hover_event": { "action": "show_text", "value": "Support the creator <3" }
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "text": "Become a monthly supporter"
+        },
+        {
+          "text": "\n "
+        },
+        {
+          "text": "\n "
+        },
+        {
+          "text": "Need help or want to share screenshots?", "color": "white"
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "text": "\n "
+        },
+        {
+          "text": "Discord",
+          "color": "#5865F2",
+          "click_event": { "action": "open_url", "url": "https://discord.gg/faJjzfG97H" },
+          "hover_event": { "action": "show_text", "value": "Get help and follow the progress." }
+        },
+        {
+          "text": "\n "
+        },
+        {
+          "text": "Join the community!"
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "text": "\n"
+        }
+      ]
+    }
+  },
+
+  "overlays": {
+    "entries": [
+      {
+        "directory": "opt_glare_shaders",
+        "polytone_condition": "config('davidparticles:glare_shaders') == '§aON / §eYellow moon'",
+        "formats": [
+          34,
+          34
+        ]
+      },
+      {
+        "directory": "opt_glare_shaders_0",
+        "polytone_condition": "config('davidparticles:glare_shaders') == '§aON / §bBlue moon'",
+        "formats": [
+          34,
+          34
+        ]
+      },
+      {
+        "directory": "opt_sun_moon_texture",
+        "polytone_condition": "config('davidparticles:sun_moon_texture') == '§aON'",
+        "formats": [
+          34,
+          34
+        ]
+      },
+      {
+        "directory": "opt_clouds_shader",
+        "polytone_condition": "config('davidparticles:clouds_shader') == '§aON'",
+        "formats": [
+          34,
+          34
+        ]
+      },
+      {
+        "directory": "opt_leaves",
+        "polytone_condition": "config('davidparticles:leaves') == '§aON'",
+        "formats": [
+          34,
+          34
+        ]
+      },
+      {
+        "directory": "opt_lightrays",
+        "polytone_condition": "config('davidparticles:lightrays') == '§aON'",
+        "formats": [
+          34,
+          34
+        ]
+      },
+      {
+        "directory": "opt_tumbleweed",
+        "polytone_condition": "config('davidparticles:tumbleweed') == '§aON'",
+        "formats": [
+          34,
+          34
+        ]
+      },
+      {
+        "directory": "opt_rain_fx",
+        "polytone_condition": "config('davidparticles:rain_fx') == '§dRAIN SHADER'",
+        "formats": [
+          34,
+          34
+        ]
+      },
+      {
+        "directory": "opt_rain_fx_1",
+        "polytone_condition": "config('davidparticles:rain_fx') == '§bFULL FX'",
+        "formats": [
+          34,
+          34
+        ]
+      },
+      {
+        "directory": "opt_rain_fx_0",
+        "polytone_condition": "config('davidparticles:rain_fx') == '§6TEXTURE ONLY'",
+        "formats": [
+          34,
+          34
+        ]
+      },
+      {
+        "directory": "opt_desert_weather",
+        "polytone_condition": "config('davidparticles:desert_weather') == '§aON'",
+        "formats": [
+          34,
+          34
+        ]
+      },
+      {
+        "directory": "opt_snowy_weather",
+        "polytone_condition": "config('davidparticles:snowy_weather') == '§aON'",
+        "formats": [
+          34,
+          34
+        ]
+      },
+      {
+        "directory": "opt_soul_sand_valley_weather",
+        "polytone_condition": "config('davidparticles:soul_sand_valley_weather') == '§aON'",
+        "formats": [
+          34,
+          34
+        ]
+      },
+      {
+        "directory": "opt_lightmap",
+        "polytone_condition": "config('davidparticles:lightmap') == '§aON'",
+        "formats": [
+          34,
+          34
+        ]
+      },
+      {
+        "directory": "opt_bright_stars",
+        "polytone_condition": "config('davidparticles:bright_stars') == '§aON'",
+        "formats": [
+          34,
+          34
+        ]
+      },
+      {
+        "directory": "opt_colormaps",
+        "polytone_condition": "config('davidparticles:colormaps') == '§aON'",
+        "formats": [
+          34,
+          34
+        ]
+      },
+      {
+        "directory": "opt_fluid_colormaps",
+        "polytone_condition": "config('davidparticles:fluid_colormaps') == '§aON'",
+        "formats": [
+          34,
+          34
+        ]
+      },
+      {
+        "directory": "opt_fog_fx",
+        "polytone_condition": "config('davidparticles:fog_fx') == '§aON'",
+        "formats": [
+          34,
+          34
+        ]
+      },
+      {
+        "directory": "opt_cavedust",
+        "polytone_condition": "config('davidparticles:cavedust') == '§aON'",
+        "formats": [
+          34,
+          34
+        ]
+      },
+      {
+        "directory": "opt_logo",
+        "polytone_condition": "config('davidparticles:logo') == '§aON'",
+        "formats": [
+          34,
+          34
+        ]
+      },
+      {
+        "directory": "opt_wind",
+        "polytone_condition": "config('davidparticles:wind') == '§aON'",
+        "formats": [
+          34,
+          34
+        ]
+      },
+      {
+        "directory": "opt_lava_fx",
+        "polytone_condition": "config('davidparticles:lava') == '§aON'",
+        "formats": [
+          34,
+          34
+        ]
+      },
+      {
+        "directory": "opt_campfire_smoke",
+        "polytone_condition": "config('davidparticles:campfire_smoke') == '§aON'",
+        "formats": [
+          34,
+          34
+        ]
+      },
+      {
+        "directory": "opt_petals",
+        "polytone_condition": "config('davidparticles:petals') == '§aON'",
+        "formats": [
+          34,
+          34
+        ]
+      },
+      {
+        "directory": "opt_portal_particle",
+        "polytone_condition": "config('davidparticles:portal_particles') == '§aON'",
+        "formats": [
+          34,
+          34
+        ]
+      },
+      {
+        "directory": "opt_birds",
+        "polytone_condition": "config('davidparticles:birds') == '§aON'",
+        "formats": [
+          34,
+          34
+        ]
+      },
+      {
+        "directory": "opt_leaf_break_particles",
+        "polytone_condition": "config('davidparticles:leaf_break_particles') == '§aON'",
+        "formats": [
+          34,
+          34
+        ]
+      },
+      {
+        "directory": "opt_glow_blocks",
+        "polytone_condition": "config('davidparticles:glow_blocks') == '§aON'",
+        "formats": [
+          34,
+          34
+        ]
+      },
+      {
+        "directory": "opt_torches",
+        "polytone_condition": "config('davidparticles:torches') == '§aON'",
+        "formats": [
+          34,
+          34
+        ]
+      },
+      {
+        "directory": "opt_underwater_fx",
+        "polytone_condition": "config('davidparticles:underwater_fx') == 'FULL FX'",
+        "formats": [
+          34,
+          34
+        ]
+      },
+      {
+        "directory": "opt_underwater_fx_0",
+        "polytone_condition": "config('davidparticles:underwater_fx') == '§aON'",
+        "formats": [
+          34,
+          34
+        ]
+      },
+      {
+        "directory": "opt_lantern",
+        "polytone_condition": "config('davidparticles:lantern') == '§aON'",
+        "formats": [
+          34,
+          34
+        ]
+      },
+      {
+        "directory": "opt_end_fx",
+        "polytone_condition": "config('davidparticles:end_fx') == '§aON'",
+        "formats": [
+          34,
+          34
+        ]
+      },
+      {
+        "directory": "opt_sky_fog_colormaps",
+        "polytone_condition": "config('davidparticles:sky_fog_colormaps') == '§aON'",
+        "formats": [
+          34,
+          34
+        ]
+      },
+      {
+        "directory": "opt_fog_density",
+        "polytone_condition": "config('davidparticles:fog_expressions') == '§aON'",
+        "formats": [
+          34,
+          34
+        ]
+      },
+      {
+        "directory": "opt_run_n_jump_dust",
+        "polytone_condition": "config('davidparticles:run_n_jump_dust') == '§aON'",
+        "formats": [
+          34,
+          34
+        ]
+      }
+    ]
+  }
+}

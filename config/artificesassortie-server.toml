@@ -1,0 +1,145 @@
+[PrecisionFireModifier]
+	#Headshot damage multiplier with one modifier. 1.5 means 150% damage.
+	# Default: 1.5
+	# Range: 0.0 ~ 1000.0
+	initialHeadshotMultiplier = 1.5
+	#Headshot multiplier added per additional modifier. 0.25 means 25 percentage points.
+	# Default: 0.25
+	# Range: 0.0 ~ 1000.0
+	additionalHeadshotMultiplier = 0.25
+	#Non-headshot damage multiplier per modifier, stacked multiplicatively.
+	# Default: 0.5
+	# Range: 0.0 ~ 1.0
+	bodyshotMultiplier = 0.5
+
+[GripHoldStabilizationModifier]
+	#Movement speed multiplier while aiming, independent of modifier count.
+	# Default: 0.5
+	# Range: 0.0 ~ 1.0
+	adsMovementSpeedMultiplier = 0.5
+	#Camera recoil multiplier per modifier while aiming.
+	# Default: 0.75
+	# Range: 0.0 ~ 1.0
+	adsRecoilMultiplier = 0.75
+	#Spread added per modifier while aiming. Negative values improve accuracy.
+	# Default: -0.5
+	# Range: -1000.0 ~ 0.0
+	adsSpreadBonus = -0.5
+	#Additional residual recoil recovery in degrees per tick per modifier. 0 disables assistance.
+	# Default: 0.75
+	# Range: 0.0 ~ 1000.0
+	recoveryDegreesPerTick = 0.75
+	#Exhaustion per assisted tick per modifier. Saturation is consumed before food.
+	#0.4 corresponds to one food point per 10 assisted ticks per modifier. 0 makes assistance free.
+	# Default: 0.4
+	# Range: 0.0 ~ 40.0
+	exhaustionPerTick = 0.4
+
+[FortuneMedalModifier]
+	#Maximum number of effective fortune medals per held gun. 0 removes the limit.
+	#This limits only the medals, not existing Looting levels or bonuses added by other mods.
+	# Default: 3
+	# Range: > 0
+	maxEffectiveCount = 3
+
+[ExcavationModifier]
+	#Maximum explosion resistance used for excavation damage. 0 ignores explosion resistance.
+	#Stone has 6 explosion resistance; obsidian has 1200. This does not change ordinary breaching damage.
+	# Default: 6.0
+	# Range: 0.0 ~ 1.7976931348623157E308
+	explosionResistanceCap = 6.0
+	#Maximum number of fortune medals contributing Fortune to excavation. 0 removes the limit.
+	#Independent of FortuneMedalModifier.maxEffectiveCount, which controls Looting.
+	# Default: 3
+	# Range: > 0
+	maxFortuneCount = 3
+
+[SpellImbuementModifier]
+	#Fraction of the spell power bonus applied by the first modifier.
+	# Default: 0.5
+	# Range: 0.0 ~ 1.7976931348623157E308
+	firstModifierMultiplier = 0.5
+	#Fraction of the spell power bonus applied per additional modifier.
+	# Default: 0.15
+	# Range: 0.0 ~ 1.7976931348623157E308
+	additionalModifierMultiplier = 0.15
+	#Mana per damage before this modifier's spell power bonus, per firing.
+	# Default: 1.0
+	# Range: 0.0 ~ 1.7976931348623157E308
+	normalManaCostMultiplier = 1.0
+	#Mana per additional damage from spell power, per firing. Set both mana coefficients to 0 to disable the cost.
+	# Default: 0.25
+	# Range: 0.0 ~ 1.7976931348623157E308
+	magicManaCostMultiplier = 0.25
+
+[ModifierAugmentation]
+	#Item ID consumed alongside the augmentation kit in a smithing table.
+	#Invalid, missing, or air item IDs disable augmentation instead of falling back to the default.
+	materialItem = "irons_artifice:clockwork_components"
+
+[HealingOilModifier]
+	#Damage and healing multiplier per installed modifier. 0.9 means 90%.
+	# Default: 0.9
+	# Range: 0.0 ~ 1000.0
+	damageMultiplier = 0.9
+
+[HarmingOilModifier]
+	#Damage and healing multiplier per installed modifier. 0.9 means 90%.
+	# Default: 0.9
+	# Range: 0.0 ~ 1000.0
+	damageMultiplier = 0.9
+
+[StandingSnipeModifier]
+	#Ticks without position changes required to activate the bonus.
+	# Default: 20
+	# Range: > 1
+	stationaryTicks = 20
+	#Damage multiplier per installed modifier while stationary. 1.2 means 120%.
+	# Default: 1.2
+	# Range: 0.0 ~ 1000.0
+	damageMultiplier = 1.2
+
+[MovingFireModifier]
+	#The bonus applies before this many ticks have elapsed since movement.
+	#The effective value cannot exceed StandingSnipeModifier.stationaryTicks.
+	# Default: 5
+	# Range: > 1
+	recentMovementTicks = 5
+	#Damage multiplier per installed modifier after movement. 1.1 means 110%.
+	# Default: 1.1
+	# Range: 0.0 ~ 1000.0
+	damageMultiplier = 1.1
+
+[GyroscopeCalibrationModifier]
+	#Bullet spread reduction at normal flat-ground sprint speed per modifier after the first.
+	# Default: 1.25
+	# Range: 0.0 ~ 1.7976931348623157E308
+	sprintSpreadReduction = 1.25
+	#Maximum total bullet spread reduction from all installed gyroscopes.
+	# Default: 3.0
+	# Range: 0.0 ~ 1.7976931348623157E308
+	maxSpreadReduction = 3.0
+	#Ticks for the movement spread reduction to fade after stopping. 0 disables the fade.
+	# Default: 5
+	# Range: > 0
+	decayTicks = 5
+
+[ShockAbsorberModifier]
+	#Bullet spread removed per tick of sustained full-auto fire per installed modifier. 0 disables spread reduction.
+	# Default: 0.0625
+	# Range: 0.0 ~ 1.7976931348623157E308
+	spreadReductionPerTick = 0.0625
+	#Seconds of sustained full-auto fire to reach zero added temporary recoil with one modifier.
+	#Additional modifiers shorten this time proportionally. 0 removes added temporary recoil from the second consecutive shot.
+	# Default: 3.0
+	# Range: 0.0 ~ 1.7976931348623157E308
+	recoilSuppressionSeconds = 3.0
+
+[EnchantedMagazineModifier]
+	#Fraction of the gun's magazine capacity loaded as reserve ammo per modifier, rounded up.
+	#0 disables refilling. Existing reserve ammo can still be fired.
+	# Default: 0.15
+	# Range: 0.0 ~ 1.0
+	reserveAmmoRatio = 0.15
+	#Limit the number of effective enchanted magazines to the gun's magazine capacity.
+	limitEffectiveCountByCapacity = true

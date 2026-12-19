@@ -1,0 +1,26 @@
+{
+   "targets": ["minecraft:player"],
+   "emitters": [
+     {
+       "particle": "davidparticles:bird",
+       "chance": "0.001 * (o.skyLight() == 15 ? 1 : 0) * (g.rain() == 0 ? 1 : 0) * (g.dimensionType() == 'minecraft:overworld' ? 1 : 0)",
+       "x": "- 20", 
+       "z": "r.gaussian()*20",
+       "y": "-o.y() + p.y() + 20"
+     },
+     {
+       "particle": "davidparticles:bird_1",
+       "chance": "0.001 * (o.skyLight() == 15 ? 1 : 0) * (g.rain() == 0 ? 1 : 0) * (g.dimensionType() == 'minecraft:overworld' ? 1 : 0)",
+       "x": "-15", 
+       "z": "(r.rand()-0.5)*10",
+       "y": "-o.y() + p.y() + 20"
+     },
+     {
+       "particle": "davidparticles:bird_flock",
+       "chance": "0.001 * (o.skyLight() == 15 ? 1 : 0) * (g.rain() == 0 ? 1 : 0) * (g.dimensionType() == 'minecraft:overworld' ? 1 : 0)",
+       "x": "r.rand()*60 - 30", 
+       "z": "-20",
+       "y": "-o.y() + p.y() + 25"
+     }
+     ]
+}

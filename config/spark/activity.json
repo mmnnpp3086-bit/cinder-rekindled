@@ -1,0 +1,41 @@
+[
+  {
+    "user": {
+      "type": "player",
+      "name": "Muitle",
+      "uniqueId": "4c0605e2-99ac-4d65-b7c0-5f55944e58c4"
+    },
+    "time": 1795996806342,
+    "type": "Profiler",
+    "data": {
+      "type": "url",
+      "value": "https://spark.lucko.me/6wS4Mutkhb"
+    }
+  },
+  {
+    "user": {
+      "type": "player",
+      "name": "Muitle",
+      "uniqueId": "4c0605e2-99ac-4d65-b7c0-5f55944e58c4"
+    },
+    "time": 1795995094671,
+    "type": "Profiler",
+    "data": {
+      "type": "url",
+      "value": "https://spark.lucko.me/F9NfcMKMRD"
+    }
+  },
+  {
+    "user": {
+      "type": "player",
+      "name": "Muitle",
+      "uniqueId": "4c0605e2-99ac-4d65-b7c0-5f55944e58c4"
+    },
+    "time": 1795994582827,
+    "type": "Profiler",
+    "data": {
+      "type": "url",
+      "value": "https://spark.lucko.me/jPupxZVX2m"
+    }
+  }
+]

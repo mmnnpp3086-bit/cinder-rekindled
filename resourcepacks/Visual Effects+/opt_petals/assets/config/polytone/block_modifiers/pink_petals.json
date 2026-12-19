@@ -1,0 +1,22 @@
+{
+  "targets": [
+    "minecraft:pink_petals"
+  ],
+  "particle_emitters": [
+    {
+      "particle": "petals:pink_petals",
+      "chance": "((((o.x()-p.x())*(o.x()-p.x())+(o.y()-p.y())*(o.y()-p.y())+(o.z()-p.z())*(o.z()-p.z())) < 2.25) && p.speedSq() > 0.01) ? 1.0 : 0.0",
+      "x": "0 - o.x() + p.x() - r.gaussian()*0.25 + r.rand()*0.75",
+      "z": "0 - o.z() + p.z() - r.gaussian()*0.25 + r.rand()*0.75",
+      "y": "0.25",
+      "spawn_location": "lower_corner"
+    },
+    {
+      "particle": "petals:pink_petals",
+      "chance": "g.rain()*0.05",
+      "x": "0",
+      "z": "0",
+      "y": "-0.25"
+    }
+  ]
+}

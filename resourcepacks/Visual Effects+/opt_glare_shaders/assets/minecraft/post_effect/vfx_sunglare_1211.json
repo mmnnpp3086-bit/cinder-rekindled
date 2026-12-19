@@ -1,0 +1,7 @@
+{
+  "targets": ["vfx_swap"],
+  "passes": [
+    {"name":"vfx_sunglare_1211","intarget":"minecraft:main","outtarget":"vfx_swap","auxtargets":[{"name":"InDepth","id":"minecraft:main:depth"}]},
+    {"name":"blit","intarget":"vfx_swap","outtarget":"minecraft:main"}
+  ]
+}

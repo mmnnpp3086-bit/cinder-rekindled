@@ -1,0 +1,51 @@
+{
+  "targets": [
+    "swap",
+    {
+      "name": "sun_visibility_a",
+      "width": 1,
+      "height": 1
+    },
+    {
+      "name": "sun_visibility_b",
+      "width": 1,
+      "height": 1
+    }
+  ],
+  "passes": [
+    {
+      "name": "polytone_shaders:sun_visibility",
+      "intarget": "minecraft:main",
+      "outtarget": "sun_visibility_b",
+      "auxtargets": [
+        {
+          "name": "History",
+          "id": "sun_visibility_a",
+          "bilinear": false
+        }
+      ]
+    },
+    {
+      "name": "polytone_shaders:copy",
+      "intarget": "sun_visibility_b",
+      "outtarget": "sun_visibility_a"
+    },
+    {
+      "name": "polytone_shaders:sunglare",
+      "intarget": "minecraft:main",
+      "outtarget": "swap",
+      "auxtargets": [
+        {
+          "name": "Visibility",
+          "id": "sun_visibility_a",
+          "bilinear": false
+        }
+      ]
+    },
+    {
+      "name": "polytone_shaders:copy",
+      "intarget": "swap",
+      "outtarget": "minecraft:main"
+    }
+  ]
+}

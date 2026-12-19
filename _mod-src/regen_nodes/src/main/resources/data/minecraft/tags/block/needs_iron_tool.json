@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "regen_nodes:gold_ore",
+    "regen_nodes:deepslate_gold_ore",
+    "regen_nodes:redstone_ore",
+    "regen_nodes:deepslate_redstone_ore",
+    "regen_nodes:diamond_ore",
+    "regen_nodes:deepslate_diamond_ore",
+    "regen_nodes:emerald_ore",
+    "regen_nodes:deepslate_emerald_ore",
+    { "id": "regen_nodes:zinc_ore", "required": false },
+    { "id": "regen_nodes:deepslate_zinc_ore", "required": false }
+  ]
+}

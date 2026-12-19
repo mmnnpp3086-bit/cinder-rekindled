@@ -1,0 +1,16 @@
+{
+  "4c0605e2-99ac-4d65-b7c0-5f55944e58c4|minecraft:overworld|-77,219,-122": {
+    "centerX": -76.1758680343628,
+    "centerZ": -123.88069228082895,
+    "halfSpan": 27.452665,
+    "rotationDeg": 0.0,
+    "lockedToSublevel": false
+  },
+  "4c0605e2-99ac-4d65-b7c0-5f55944e58c4|minecraft:overworld|119,99,-127": {
+    "centerX": 113.2652788311243,
+    "centerZ": -96.87271517887712,
+    "halfSpan": 146.49347,
+    "rotationDeg": 0.0,
+    "lockedToSublevel": false
+  }
+}

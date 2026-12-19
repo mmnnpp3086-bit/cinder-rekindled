@@ -1,0 +1,216 @@
+{
+  "targets": ["minecraft:ochre_froglight", "minecraft:verdant_froglight", "minecraft:pearlescent_froglight"],
+  "particle_emitters": [
+    {
+      "particle": "davidparticles:block_glow_emitter",
+      "chance": "1",
+      "x": "0.5",
+      "y": "0.5",
+      "z": "0.5",
+      "spawn_location": "lower_corner"
+    },
+
+
+    {
+      "particle": "davidparticles:redstone_dust",
+      "chance": "0.00",
+      "spawn_location": "lower_corner",
+      "x": "0.5 + (-0.6 + 0.1*r.rand())",
+      "y": "0.5 + (r.rand()-0.5)",
+      "z": "0.5 + (r.rand()-0.5)",
+      "dx": "(r.rand()-0.5)*0.010",
+      "dy": "(r.rand()-0.5)*0.008",
+      "dz": "(r.rand()-0.5)*0.010"
+    },
+    {
+      "particle": "davidparticles:redstone_dust",
+      "chance": "0.00",
+      "spawn_location": "lower_corner",
+      "x": "0.5 + (0.5 + 0.1*r.rand())",
+      "y": "0.5 + (r.rand()-0.5)",
+      "z": "0.5 + (r.rand()-0.5)",
+      "dx": "(r.rand()-0.5)*0.010",
+      "dy": "(r.rand()-0.5)*0.008",
+      "dz": "(r.rand()-0.5)*0.010"
+    },
+    {
+      "particle": "davidparticles:redstone_dust",
+      "chance": "0.00",
+      "spawn_location": "lower_corner",
+      "x": "0.5 + (r.rand()-0.5)",
+      "y": "0.5 + (-0.6 + 0.1*r.rand())",
+      "z": "0.5 + (r.rand()-0.5)",
+      "dx": "(r.rand()-0.5)*0.010",
+      "dy": "(r.rand()-0.5)*0.008",
+      "dz": "(r.rand()-0.5)*0.010"
+    },
+    {
+      "particle": "davidparticles:redstone_dust",
+      "chance": "0.00",
+      "spawn_location": "lower_corner",
+      "x": "0.5 + (r.rand()-0.5)",
+      "y": "0.5 + (0.5 + 0.1*r.rand())",
+      "z": "0.5 + (r.rand()-0.5)",
+      "dx": "(r.rand()-0.5)*0.010",
+      "dy": "(r.rand()-0.5)*0.008",
+      "dz": "(r.rand()-0.5)*0.010"
+    },
+    {
+      "particle": "davidparticles:redstone_dust",
+      "chance": "0.00",
+      "spawn_location": "lower_corner",
+      "x": "0.5 + (r.rand()-0.5)",
+      "y": "0.5 + (r.rand()-0.5)",
+      "z": "0.5 + (-0.6 + 0.1*r.rand())",
+      "dx": "(r.rand()-0.5)*0.010",
+      "dy": "(r.rand()-0.5)*0.008",
+      "dz": "(r.rand()-0.5)*0.010"
+    },
+    {
+      "particle": "davidparticles:redstone_dust",
+      "chance": "0.00",
+      "spawn_location": "lower_corner",
+      "x": "0.5 + (r.rand()-0.5)",
+      "y": "0.5 + (r.rand()-0.5)",
+      "z": "0.5 + (0.5 + 0.1*r.rand())",
+      "dx": "(r.rand()-0.5)*0.010",
+      "dy": "(r.rand()-0.5)*0.008",
+      "dz": "(r.rand()-0.5)*0.010"
+    },
+
+    {
+      "particle": "davidparticles:redstone_dust",
+      "chance": "0.00",
+      "spawn_location": "lower_corner",
+      "x": "0.5 + (-0.6 + 0.1*r.rand())",
+      "y": "0.5 + (-0.6 + 0.1*r.rand())",
+      "z": "0.5 + (r.rand()-0.5)",
+      "dx": "(r.rand()-0.5)*0.011",
+      "dy": "(r.rand()-0.5)*0.007",
+      "dz": "(r.rand()-0.5)*0.009"
+    },
+    {
+      "particle": "davidparticles:redstone_dust",
+      "chance": "0.00",
+      "spawn_location": "lower_corner",
+      "x": "0.5 + (-0.6 + 0.1*r.rand())",
+      "y": "0.5 + (0.5 + 0.1*r.rand())",
+      "z": "0.5 + (r.rand()-0.5)",
+      "dx": "(r.rand()-0.5)*0.010",
+      "dy": "(r.rand()-0.5)*0.009",
+      "dz": "(r.rand()-0.5)*0.010"
+    },
+    {
+      "particle": "davidparticles:redstone_dust",
+      "chance": "0.00",
+      "spawn_location": "lower_corner",
+      "x": "0.5 + (0.5 + 0.1*r.rand())",
+      "y": "0.5 + (-0.6 + 0.1*r.rand())",
+      "z": "0.5 + (r.rand()-0.5)",
+      "dx": "(r.rand()-0.5)*0.010",
+      "dy": "(r.rand()-0.5)*0.008",
+      "dz": "(r.rand()-0.5)*0.011"
+    },
+    {
+      "particle": "davidparticles:redstone_dust",
+      "chance": "0.00",
+      "spawn_location": "lower_corner",
+      "x": "0.5 + (0.5 + 0.1*r.rand())",
+      "y": "0.5 + (0.5 + 0.1*r.rand())",
+      "z": "0.5 + (r.rand()-0.5)",
+      "dx": "(r.rand()-0.5)*0.009",
+      "dy": "(r.rand()-0.5)*0.008",
+      "dz": "(r.rand()-0.5)*0.012"
+    },
+
+    {
+      "particle": "davidparticles:redstone_dust",
+      "chance": "0.00",
+      "spawn_location": "lower_corner",
+      "x": "0.5 + (-0.6 + 0.1*r.rand())",
+      "y": "0.5 + (r.rand()-0.5)",
+      "z": "0.5 + (-0.6 + 0.1*r.rand())",
+      "dx": "(r.rand()-0.5)*0.010",
+      "dy": "(r.rand()-0.5)*0.009",
+      "dz": "(r.rand()-0.5)*0.010"
+    },
+    {
+      "particle": "davidparticles:redstone_dust",
+      "chance": "0.00",
+      "spawn_location": "lower_corner",
+      "x": "0.5 + (-0.6 + 0.1*r.rand())",
+      "y": "0.5 + (r.rand()-0.5)",
+      "z": "0.5 + (0.5 + 0.1*r.rand())",
+      "dx": "(r.rand()-0.5)*0.010",
+      "dy": "(r.rand()-0.5)*0.008",
+      "dz": "(r.rand()-0.5)*0.011"
+    },
+    {
+      "particle": "davidparticles:redstone_dust",
+      "chance": "0.00",
+      "spawn_location": "lower_corner",
+      "x": "0.5 + (0.5 + 0.1*r.rand())",
+      "y": "0.5 + (r.rand()-0.5)",
+      "z": "0.5 + (-0.6 + 0.1*r.rand())",
+      "dx": "(r.rand()-0.5)*0.012",
+      "dy": "(r.rand()-0.5)*0.007",
+      "dz": "(r.rand()-0.5)*0.010"
+    },
+    {
+      "particle": "davidparticles:redstone_dust",
+      "chance": "0.00",
+      "spawn_location": "lower_corner",
+      "x": "0.5 + (0.5 + 0.1*r.rand())",
+      "y": "0.5 + (r.rand()-0.5)",
+      "z": "0.5 + (0.5 + 0.1*r.rand())",
+      "dx": "(r.rand()-0.5)*0.009",
+      "dy": "(r.rand()-0.5)*0.008",
+      "dz": "(r.rand()-0.5)*0.009"
+    },
+
+    {
+      "particle": "davidparticles:redstone_dust",
+      "chance": "0.00",
+      "spawn_location": "lower_corner",
+      "x": "0.5 + (r.rand()-0.5)",
+      "y": "0.5 + (-0.6 + 0.1*r.rand())",
+      "z": "0.5 + (-0.6 + 0.1*r.rand())",
+      "dx": "(r.rand()-0.5)*0.011",
+      "dy": "(r.rand()-0.5)*0.006",
+      "dz": "(r.rand()-0.5)*0.010"
+    },
+    {
+      "particle": "davidparticles:redstone_dust",
+      "chance": "0.00",
+      "spawn_location": "lower_corner",
+      "x": "0.5 + (r.rand()-0.5)",
+      "y": "0.5 + (-0.6 + 0.1*r.rand())",
+      "z": "0.5 + (0.5 + 0.1*r.rand())",
+      "dx": "(r.rand()-0.5)*0.010",
+      "dy": "(r.rand()-0.5)*0.008",
+      "dz": "(r.rand()-0.5)*0.010"
+    },
+    {
+      "particle": "davidparticles:redstone_dust",
+      "chance": "0.00",
+      "spawn_location": "lower_corner",
+      "x": "0.5 + (r.rand()-0.5)",
+      "y": "0.5 + (0.5 + 0.1*r.rand())",
+      "z": "0.5 + (-0.6 + 0.1*r.rand())",
+      "dx": "(r.rand()-0.5)*0.010",
+      "dy": "(r.rand()-0.5)*0.009",
+      "dz": "(r.rand()-0.5)*0.010"
+    },
+    {
+      "particle": "davidparticles:redstone_dust",
+      "chance": "0.00",
+      "spawn_location": "lower_corner",
+      "x": "0.5 + (r.rand()-0.5)",
+      "y": "0.5 + (0.5 + 0.1*r.rand())",
+      "z": "0.5 + (0.5 + 0.1*r.rand())",
+      "dx": "(r.rand()-0.5)*0.010",
+      "dy": "(r.rand()-0.5)*0.008",
+      "dz": "(r.rand()-0.5)*0.012"
+    }
+  ]
+}

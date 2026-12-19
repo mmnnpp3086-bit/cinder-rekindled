@@ -1,0 +1,40 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="cinder_arms"
+version="1.0.0"
+displayName="Cinder Arms"
+authors="Cinder"
+description='''
+Zusätzliche Iron's-Artifice-Waffen für Cinder (Clockwork SMG).
+'''
+
+[[dependencies.cinder_arms]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.cinder_arms]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.21.1]"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.cinder_arms]]
+    modId="irons_artifice"
+    type="required"
+    versionRange="[1.21.1-1.2.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.cinder_arms]]
+    modId="geckolib"
+    type="required"
+    versionRange="[4.9,)"
+    ordering="AFTER"
+    side="BOTH"

@@ -1,0 +1,1014 @@
+{
+ "shrieker.shriek": {
+  "subtitle": "subtitles.block.sculk_shrieker.shriek",
+  "sounds": [
+   {
+    "name": "minecraft:block/sculk_shrieker/shriek1"
+   },
+   {
+    "name": "minecraft:block/sculk_shrieker/shriek2"
+   },
+   {
+    "name": "minecraft:block/sculk_shrieker/shriek3"
+   },
+   {
+    "name": "minecraft:block/sculk_shrieker/shriek4"
+   },
+   {
+    "name": "minecraft:block/sculk_shrieker/shriek5"
+   }
+  ]
+ },
+ "shrieker.shriek_reverb": {
+  "sounds": [
+   {
+    "name": "cinder_arms:shrieker/shriek_reverb_1"
+   },
+   {
+    "name": "cinder_arms:shrieker/shriek_reverb_2"
+   },
+   {
+    "name": "cinder_arms:shrieker/shriek_reverb_3"
+   },
+   {
+    "name": "cinder_arms:shrieker/shriek_reverb_4"
+   },
+   {
+    "name": "cinder_arms:shrieker/shriek_reverb_5"
+   }
+  ]
+ },
+ "gun.bornheim_no_3_0": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/bornheim_no_3_0"
+   }
+  ]
+ },
+ "gun.bornheim_no_3_100": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/bornheim_no_3_100"
+   }
+  ]
+ },
+ "gun.bornheim_no_3_1000": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/bornheim_no_3_1000"
+   }
+  ]
+ },
+ "gun.bornheim_no_3_20": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/bornheim_no_3_20"
+   }
+  ]
+ },
+ "gun.bornheim_no_3_200": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/bornheim_no_3_200"
+   }
+  ]
+ },
+ "gun.bornheim_no_3_350": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/bornheim_no_3_350"
+   }
+  ]
+ },
+ "gun.bornheim_no_3_5": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/bornheim_no_3_5"
+   }
+  ]
+ },
+ "gun.bornheim_no_3_50": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/bornheim_no_3_50"
+   }
+  ]
+ },
+ "gun.bornheim_no_3_500": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/bornheim_no_3_500"
+   }
+  ]
+ },
+ "gun.bornheim_no_3_silencer_0": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/bornheim_no_3_silencer_0"
+   }
+  ]
+ },
+ "gun.bornheim_no_3_silencer_100": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/bornheim_no_3_silencer_100"
+   }
+  ]
+ },
+ "gun.bornheim_no_3_silencer_20": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/bornheim_no_3_silencer_20"
+   }
+  ]
+ },
+ "gun.bornheim_no_3_silencer_5": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/bornheim_no_3_silencer_5"
+   }
+  ]
+ },
+ "gun.bornheim_no_3_silencer_50": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/bornheim_no_3_silencer_50"
+   }
+  ]
+ },
+ "gun.centennial_0": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/centennial_0"
+   }
+  ]
+ },
+ "gun.centennial_100": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/centennial_100"
+   }
+  ]
+ },
+ "gun.centennial_1000": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/centennial_1000"
+   }
+  ]
+ },
+ "gun.centennial_20": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/centennial_20"
+   }
+  ]
+ },
+ "gun.centennial_200": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/centennial_200"
+   }
+  ]
+ },
+ "gun.centennial_350": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/centennial_350"
+   }
+  ]
+ },
+ "gun.centennial_5": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/centennial_5"
+   }
+  ]
+ },
+ "gun.centennial_50": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/centennial_50"
+   }
+  ]
+ },
+ "gun.centennial_500": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/centennial_500"
+   }
+  ]
+ },
+ "gun.centennial_shorty_silencer_0": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/centennial_shorty_silencer_0"
+   }
+  ]
+ },
+ "gun.centennial_shorty_silencer_100": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/centennial_shorty_silencer_100"
+   }
+  ]
+ },
+ "gun.centennial_shorty_silencer_20": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/centennial_shorty_silencer_20"
+   }
+  ]
+ },
+ "gun.centennial_shorty_silencer_5": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/centennial_shorty_silencer_5"
+   }
+  ]
+ },
+ "gun.centennial_shorty_silencer_50": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/centennial_shorty_silencer_50"
+   }
+  ]
+ },
+ "gun.frontier_73c_0": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/frontier_73c_0"
+   }
+  ]
+ },
+ "gun.frontier_73c_100": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/frontier_73c_100"
+   }
+  ]
+ },
+ "gun.frontier_73c_1000": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/frontier_73c_1000"
+   }
+  ]
+ },
+ "gun.frontier_73c_20": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/frontier_73c_20"
+   }
+  ]
+ },
+ "gun.frontier_73c_200": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/frontier_73c_200"
+   }
+  ]
+ },
+ "gun.frontier_73c_350": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/frontier_73c_350"
+   }
+  ]
+ },
+ "gun.frontier_73c_5": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/frontier_73c_5"
+   }
+  ]
+ },
+ "gun.frontier_73c_50": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/frontier_73c_50"
+   }
+  ]
+ },
+ "gun.frontier_73c_500": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/frontier_73c_500"
+   }
+  ]
+ },
+ "gun.frontier_73c_silencer_0": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/frontier_73c_silencer_0"
+   }
+  ]
+ },
+ "gun.frontier_73c_silencer_100": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/frontier_73c_silencer_100"
+   }
+  ]
+ },
+ "gun.frontier_73c_silencer_20": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/frontier_73c_silencer_20"
+   }
+  ]
+ },
+ "gun.frontier_73c_silencer_5": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/frontier_73c_silencer_5"
+   }
+  ]
+ },
+ "gun.frontier_73c_silencer_50": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/frontier_73c_silencer_50"
+   }
+  ]
+ },
+ "gun.homestead_78_0": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/homestead_78_0"
+   }
+  ]
+ },
+ "gun.homestead_78_100": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/homestead_78_100"
+   }
+  ]
+ },
+ "gun.homestead_78_1000": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/homestead_78_1000"
+   }
+  ]
+ },
+ "gun.homestead_78_20": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/homestead_78_20"
+   }
+  ]
+ },
+ "gun.homestead_78_200": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/homestead_78_200"
+   }
+  ]
+ },
+ "gun.homestead_78_350": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/homestead_78_350"
+   }
+  ]
+ },
+ "gun.homestead_78_5": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/homestead_78_5"
+   }
+  ]
+ },
+ "gun.homestead_78_50": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/homestead_78_50"
+   }
+  ]
+ },
+ "gun.homestead_78_500": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/homestead_78_500"
+   }
+  ]
+ },
+ "gun.krag_0": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/krag_0"
+   }
+  ]
+ },
+ "gun.krag_100": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/krag_100"
+   }
+  ]
+ },
+ "gun.krag_1000": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/krag_1000"
+   }
+  ]
+ },
+ "gun.krag_20": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/krag_20"
+   }
+  ]
+ },
+ "gun.krag_200": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/krag_200"
+   }
+  ]
+ },
+ "gun.krag_350": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/krag_350"
+   }
+  ]
+ },
+ "gun.krag_5": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/krag_5"
+   }
+  ]
+ },
+ "gun.krag_50": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/krag_50"
+   }
+  ]
+ },
+ "gun.krag_500": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/krag_500"
+   }
+  ]
+ },
+ "gun.krag_silencer_0": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/krag_silencer_0"
+   }
+  ]
+ },
+ "gun.krag_silencer_100": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/krag_silencer_100"
+   }
+  ]
+ },
+ "gun.krag_silencer_20": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/krag_silencer_20"
+   }
+  ]
+ },
+ "gun.krag_silencer_5": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/krag_silencer_5"
+   }
+  ]
+ },
+ "gun.krag_silencer_50": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/krag_silencer_50"
+   }
+  ]
+ },
+ "gun.maynard_sniper_silencer_0": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/maynard_sniper_silencer_0"
+   }
+  ]
+ },
+ "gun.maynard_sniper_silencer_100": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/maynard_sniper_silencer_100"
+   }
+  ]
+ },
+ "gun.maynard_sniper_silencer_20": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/maynard_sniper_silencer_20"
+   }
+  ]
+ },
+ "gun.maynard_sniper_silencer_5": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/maynard_sniper_silencer_5"
+   }
+  ]
+ },
+ "gun.maynard_sniper_silencer_50": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/maynard_sniper_silencer_50"
+   }
+  ]
+ },
+ "gun.scottfield_0": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/scottfield_0"
+   }
+  ]
+ },
+ "gun.scottfield_100": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/scottfield_100"
+   }
+  ]
+ },
+ "gun.scottfield_1000": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/scottfield_1000"
+   }
+  ]
+ },
+ "gun.scottfield_20": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/scottfield_20"
+   }
+  ]
+ },
+ "gun.scottfield_200": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/scottfield_200"
+   }
+  ]
+ },
+ "gun.scottfield_350": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/scottfield_350"
+   }
+  ]
+ },
+ "gun.scottfield_5": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/scottfield_5"
+   }
+  ]
+ },
+ "gun.scottfield_50": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/scottfield_50"
+   }
+  ]
+ },
+ "gun.scottfield_500": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/scottfield_500"
+   }
+  ]
+ },
+ "gun.sparks_0": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/sparks_0"
+   }
+  ]
+ },
+ "gun.sparks_100": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/sparks_100"
+   }
+  ]
+ },
+ "gun.sparks_1000": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/sparks_1000"
+   }
+  ]
+ },
+ "gun.sparks_20": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/sparks_20"
+   }
+  ]
+ },
+ "gun.sparks_200": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/sparks_200"
+   }
+  ]
+ },
+ "gun.sparks_350": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/sparks_350"
+   }
+  ]
+ },
+ "gun.sparks_5": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/sparks_5"
+   }
+  ]
+ },
+ "gun.sparks_50": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/sparks_50"
+   }
+  ]
+ },
+ "gun.sparks_500": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/sparks_500"
+   }
+  ]
+ },
+ "gun.sparks_pistol_0": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/sparks_pistol_0"
+   }
+  ]
+ },
+ "gun.sparks_pistol_100": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/sparks_pistol_100"
+   }
+  ]
+ },
+ "gun.sparks_pistol_1000": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/sparks_pistol_1000"
+   }
+  ]
+ },
+ "gun.sparks_pistol_20": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/sparks_pistol_20"
+   }
+  ]
+ },
+ "gun.sparks_pistol_200": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/sparks_pistol_200"
+   }
+  ]
+ },
+ "gun.sparks_pistol_350": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/sparks_pistol_350"
+   }
+  ]
+ },
+ "gun.sparks_pistol_5": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/sparks_pistol_5"
+   }
+  ]
+ },
+ "gun.sparks_pistol_50": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/sparks_pistol_50"
+   }
+  ]
+ },
+ "gun.sparks_pistol_500": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/sparks_pistol_500"
+   }
+  ]
+ },
+ "gun.sparks_pistol_silencer_0": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/sparks_pistol_silencer_0"
+   }
+  ]
+ },
+ "gun.sparks_pistol_silencer_100": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/sparks_pistol_silencer_100"
+   }
+  ]
+ },
+ "gun.sparks_pistol_silencer_20": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/sparks_pistol_silencer_20"
+   }
+  ]
+ },
+ "gun.sparks_pistol_silencer_5": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/sparks_pistol_silencer_5"
+   }
+  ]
+ },
+ "gun.sparks_pistol_silencer_50": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/sparks_pistol_silencer_50"
+   }
+  ]
+ },
+ "gun.sparks_silencer_0": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/sparks_silencer_0"
+   }
+  ]
+ },
+ "gun.sparks_silencer_100": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/sparks_silencer_100"
+   }
+  ]
+ },
+ "gun.sparks_silencer_20": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/sparks_silencer_20"
+   }
+  ]
+ },
+ "gun.sparks_silencer_5": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/sparks_silencer_5"
+   }
+  ]
+ },
+ "gun.sparks_silencer_50": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/sparks_silencer_50"
+   }
+  ]
+ },
+ "silent": {
+  "sounds": [
+   {
+    "name": "cinder_arms:silent"
+   }
+  ]
+ },
+ "gun.carbine_1865_aperture_0": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/carbine_1865_aperture_0"
+   }
+  ]
+ },
+ "gun.carbine_1865_aperture_5": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/carbine_1865_aperture_5"
+   }
+  ]
+ },
+ "gun.carbine_1865_aperture_20": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/carbine_1865_aperture_20"
+   }
+  ]
+ },
+ "gun.carbine_1865_aperture_50": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/carbine_1865_aperture_50"
+   }
+  ]
+ },
+ "gun.carbine_1865_aperture_100": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/carbine_1865_aperture_100"
+   }
+  ]
+ },
+ "gun.carbine_1865_aperture_200": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/carbine_1865_aperture_200"
+   }
+  ]
+ },
+ "gun.carbine_1865_aperture_350": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/carbine_1865_aperture_350"
+   }
+  ]
+ },
+ "gun.carbine_1865_aperture_500": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/carbine_1865_aperture_500"
+   }
+  ]
+ },
+ "gun.carbine_1865_aperture_1000": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/carbine_1865_aperture_1000"
+   }
+  ]
+ },
+ "gun.carbine_1865_silencer_0": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/carbine_1865_silencer_0"
+   }
+  ]
+ },
+ "gun.carbine_1865_silencer_5": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/carbine_1865_silencer_5"
+   }
+  ]
+ },
+ "gun.carbine_1865_silencer_20": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/carbine_1865_silencer_20"
+   }
+  ]
+ },
+ "gun.carbine_1865_silencer_50": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/carbine_1865_silencer_50"
+   }
+  ]
+ },
+ "gun.carbine_1865_silencer_100": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/carbine_1865_silencer_100"
+   }
+  ]
+ },
+ "gun.sparks_pistol_self": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/sparks_pistol_self"
+   }
+  ]
+ },
+ "gun.sparks_self": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/sparks_self"
+   }
+  ]
+ },
+ "gun.homestead_78_self": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/homestead_78_self"
+   }
+  ]
+ },
+ "gun.scottfield_self": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/scottfield_self"
+   }
+  ]
+ },
+ "gun.bornheim_no_3_self": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/bornheim_no_3_self"
+   }
+  ]
+ },
+ "gun.centennial_self": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/centennial_self"
+   }
+  ]
+ },
+ "gun.carbine_1865_aperture_self": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/carbine_1865_aperture_self"
+   }
+  ]
+ },
+ "gun.frontier_73c_self": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/frontier_73c_self"
+   }
+  ]
+ },
+ "gun.krag_self": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/krag_self"
+   }
+  ]
+ },
+ "gun.sparks_pistol_silencer_self": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/sparks_pistol_silencer_self"
+   }
+  ]
+ },
+ "gun.sparks_silencer_self": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/sparks_silencer_self"
+   }
+  ]
+ },
+ "gun.krag_silencer_self": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/krag_silencer_self"
+   }
+  ]
+ },
+ "gun.maynard_sniper_silencer_self": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/maynard_sniper_silencer_self"
+   }
+  ]
+ },
+ "gun.bornheim_no_3_silencer_self": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/bornheim_no_3_silencer_self"
+   }
+  ]
+ },
+ "gun.centennial_shorty_silencer_self": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/centennial_shorty_silencer_self"
+   }
+  ]
+ },
+ "gun.carbine_1865_silencer_self": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/carbine_1865_silencer_self"
+   }
+  ]
+ },
+ "gun.frontier_73c_silencer_self": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/frontier_73c_silencer_self"
+   }
+  ]
+ }
+}

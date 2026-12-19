@@ -1,0 +1,7 @@
+{
+  "targets": ["vfx_stars_swap"],
+  "passes": [
+    {"name":"vfx_bright_stars_1211","intarget":"minecraft:main","outtarget":"vfx_stars_swap"},
+    {"name":"blit","intarget":"vfx_stars_swap","outtarget":"minecraft:main"}
+  ]
+}

@@ -1,0 +1,27 @@
+{
+        "initializer":{
+          "lifetime": "50 + rand()*24",
+          "alpha": "0",
+          "size": "3.5 + rand()*1",
+          "custom": "rand()"
+        },
+        "ticker": {
+
+            "dx": "0.4 + CUSTOM*0.1",
+
+            "alpha": "( 0.1 + CUSTOM * 0.3) * min(max(AGE / 8, 0), 1) * min(max((LIFETIME - AGE) / 8, 0), 1)"
+        },
+        "liquid_affinity": "non_liquids",
+        "render_type": "additive_translucent",
+        "has_physics": true,
+        "force_spawn": true,
+        "random_sprite": false,
+        "kill_when_not_in_view": false,
+        "kill_on_contact": true,
+        "kill_when_still": false,
+        "lit": true,
+        "light_level": 5,
+        "exclusion_radius": 3,
+        "rotation_mode": "look_at_x"
+
+}

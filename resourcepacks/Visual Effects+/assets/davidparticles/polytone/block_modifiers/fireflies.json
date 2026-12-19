@@ -1,0 +1,27 @@
+{
+  "targets": [
+    "minecraft:grass_block"
+  ],
+  "particle_emitters": [
+    {
+      "particle": "davidparticles:fireflies_emitter",
+      "chance": "(g.dayTime() > 13000 && g.dayTime() < 23500 && g.rain() == 0 && p.y() >= 47) ? 0.00025 : 0.0",
+      "x": "120 * cos((25 * g.time()))",
+      "z": "120 * cos((25 * g.time()))",
+      "y": "3",
+      "biomes": [
+        "minecraft:forest",
+        "minecraft:flower_forest",
+        "minecraft:birch_forest",
+        "minecraft:old_growth_birch_forest",
+        "minecraft:cherry_grove",
+        "minecraft:dark_forest",
+        "minecraft:jungle",
+        "minecraft:sparse_jungle",
+        "minecraft:bamboo_jungle",
+        "minecraft:plains"
+      ],
+      "spawn_location": "lower_corner"
+    }
+  ]
+}

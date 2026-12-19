@@ -1,0 +1,27 @@
+{
+  "targets": [
+    "minecraft:windswept_hills",
+    "minecraft:windswept_forest",
+    "minecraft:windswept_gravelly_hills",
+    "minecraft:stony_shore",
+    "minecraft:river",
+    "minecraft:beach",
+    "minecraft:birch_forest",
+    "minecraft:sunflower_plains",
+    "minecraft:flower_forest",
+    "minecraft:old_growth_birch_forest",
+    "minecraft:meadow",
+    "minecraft:plains",
+    "minecraft:forest",
+    "minecraft:stony_peaks",
+    "minecraft:dark_forest",
+    "minecraft:ocean",
+    "minecraft:deep_ocean",
+    "minecraft:warm_ocean",
+    "minecraft:lukewarm_ocean",
+    "minecraft:deep_lukewarm_ocean",
+    "minecraft:cold_ocean",
+    "minecraft:deep_cold_ocean"
+  ],
+  "water_fog_color": "1a68b7"
+}

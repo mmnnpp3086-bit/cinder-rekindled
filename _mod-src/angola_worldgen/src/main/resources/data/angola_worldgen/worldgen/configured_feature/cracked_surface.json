@@ -1,0 +1,25 @@
+{
+  "type": "angola_worldgen:cracked_surface",
+  "config": {
+    "surface_block": "minecraft:sand",
+    "cell_size": 63,
+    "jitter": 0.85,
+    "warp_strength": 7.5,
+    "warp_scale": 0.02,
+    "crack_half_width": 2.2,
+    "ridge_half_width": 1.2,
+    "crack_block": { "Name": "minecraft:granite" },
+    "ridge_block": { "Name": "minecraft:granite_slab", "Properties": { "type": "bottom", "waterlogged": "false" } },
+    "secondary_block": "minecraft:smooth_sandstone",
+    "secondary_chance": 0.33,
+    "plant_chance": 0.47,
+    "plants": [
+      { "block": "regions_unexplored:short_sandy_grass", "weight": 424 },
+      { "block": "regions_unexplored:short_dead_grass",  "weight": 264, "on": ["minecraft:sand"] },
+      { "block": "regions_unexplored:tall_sandy_grass",  "weight": 138 },
+      { "block": "minecraft:dead_bush",                  "weight": 89,  "on": ["minecraft:sand"] },
+      { "block": "regions_unexplored:tall_dead_grass",   "weight": 88,  "on": ["minecraft:sand"] },
+      { "block": "regions_unexplored:barrel_cactus",     "weight": 19 }
+    ]
+  }
+}

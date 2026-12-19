@@ -1,0 +1,41 @@
+# Whitelist: everything in the instance folder is ignored except what is listed here.
+# (saves, logs, backups, screenshots, options.txt, servers.dat etc. stay local)
+/*
+!/.gitignore
+!/.gitattributes
+!/mods/
+!/config/
+!/defaultconfigs/
+!/kubejs/
+!/moonlight-global-datapacks/
+!/resourcepacks/
+!/shaderpacks/
+!/_mod-src/
+
+# Backups and OS clutter
+*.bak
+*.bak-*
+*.bak_*
+*.old
+Thumbs.db
+desktop.ini
+
+# Mod sources: no build output, no old jars
+/_mod-src/**/build/
+/_mod-src/**/.gradle/
+/_mod-src/**/run/
+/_mod-src/_jar_backups/
+/_mod-src/*_backup_*/
+
+# Unpacked copy of a mod jar, not loaded by the game
+/mods/irons_artifice-1.21.1-1.2.0-3slots/
+
+# Generated or personal files inside config
+/config/tanshugetrees/dev/
+/config/juxtui/
+/config/last-world-panorama/
+/config/worldedit/.archive-unpack/
+/config/worldedit/sessions/
+/config/jei/world/
+/config/voicechat/username-cache.json
+/config/voicechat/player-volumes.properties

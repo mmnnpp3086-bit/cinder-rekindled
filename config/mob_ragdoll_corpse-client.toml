@@ -1,0 +1,4 @@
+#Client config
+[ClientConfig]
+	#Blood..
+	"blood effects" = false

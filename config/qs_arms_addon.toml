@@ -1,0 +1,150 @@
+#Combat and weapon controls settings
+[combat]
+	#Приоритет стрельбы если есть улучшения на оружии.
+	#Whether shooting takes priority over weapon modifiers (such as scope or bayonet) on right-click.
+	#true: Right-click fires weapons instead of scoping or charging bayonet.
+	#false: Weapon modifiers (scoping/bayonet) take priority over firing.
+	prioritizeShootingWithModifiers = true
+	#Инверсия стрельбы лкм и пкм при экипировке сразу двух оружий.
+	#Invert LMB and RMB firing when dual-wielding weapons.
+	#true: Right-Click (RMB) fires main hand (right), Left-Click (LMB) fires offhand (left).
+	#false: Left-Click (LMB) fires main hand, Right-Click (RMB) fires offhand.
+	invertDualWieldFiring = true
+	#Блокировка стрельбы из второй руки при использовании предмета из основной руки.
+	#Block offhand firing while actively using an item in the main hand (eating food, blocking with shield, etc.).
+	#true: Offhand firing is blocked while using main hand item.
+	#false: You can shoot from offhand even while using main hand item.
+	blockOffhandFiringWhileUsingMainHandItem = true
+
+#Gold Coin mechanics, targeting and damage settings
+[coins]
+	#Монетки никогда не атакуют других игроков (PvE режим для монеток).
+	#Whether coins should completely ignore other players when redirecting bullets and flying.
+	#true: Coins will never target, ricochet into, or damage other players.
+	#false: Coins can target other players according to normal combat and team rules.
+	coinsNeverAttackPlayers = false
+	#Максимальный дополнительный урон для монеток (множитель бонуса к урону оружия).
+	#Maximum extra bonus damage multiplier accumulated from coin ricochets, punches, and combos.
+	#Example: 5.0 means cap of +500% damage (+5x base weapon damage). Default: 5.0.
+	# Default: 5.0
+	# Range: 0.0 ~ 100.0
+	maxCoinBonusDamage = 5.0
+	#Чёрный список мобов, которых монетка будет игнорировать при автонаведении и рикошетах.
+	#List of entity type registry IDs (e.g. 'minecraft:villager', 'minecraft:allay') or tags prefixed with '#' (e.g. '#minecraft:raiders') that coins will completely ignore.
+	#Example: ["minecraft:villager", "minecraft:allay", "minecraft:iron_golem"]
+	coinTargetBlacklist = []
+	#Атаковать ли нейтральных и мирных мобов (животных/питомцев), если поблизости нет врагов.
+	#Whether coins are allowed to ricochet into passive animals or neutral mobs when no hostile enemies are found.
+	#true: Coins can target passive mobs (cows, sheep, pets, etc.) as lowest priority.
+	#false: Coins strictly target only hostile mobs, enemies, or aggroed mobs, protecting pets and farm animals.
+	coinTargetPassiveMobs = true
+	#Радиус поиска целей для рикошета монетки (в блоках).
+	#Search radius in blocks within which coins detect targets for ricochets. Default: 32.0.
+	# Default: 32.0
+	# Range: 8.0 ~ 128.0
+	coinAutoAimRadius = 32.0
+	#Отображение графического комбо-индикатора попаданий по монетке (HUD).
+	#Whether to render the coin combo hit counter overlay on screen.
+	#true: Combo counter is displayed.
+	#false: Combo counter is hidden.
+	enableCoinComboHud = true
+
+#Visual effects and easter eggs
+[effects]
+	#Эффект четвёртой стены (разбивание экрана трещинами при выстреле на камеру от 3-го лица спереди).
+	#Whether shooting towards the camera in third-person front view triggers the 4th wall cracked glass screen effect.
+	#true: Screen break effect is enabled.
+	#false: Screen break effect is disabled.
+	enableFourthWallBreak = true
+	#Аура при активации способностей элитных головных уборов (Шериф, Адмирал, Ювелир).
+	#Whether to render animated pixel auras around the player when elite hat abilities are active.
+	#true: Aura is enabled.
+	#false: Aura is disabled.
+	enableShowdownAura = true
+
+#Weapon modifiers and equipment balance
+[equipment]
+	#Бонусный урон на расстоянии у Монокля.
+	#Whether the Monocle (+25% max) grants distance-based bonus damage.
+	#true: Distance bonus damage is enabled.
+	#false: Distance bonus damage is disabled.
+	enableMonocleDistanceDamage = true
+	#Длительность сигнала редстоуна от электрической пули в тиках (20 тиков = 1 секунда).
+	#Duration of redstone signal emitted by electric bullets in ticks (20 ticks = 1 second). Default: 20.
+	# Default: 20
+	# Range: 1 ~ 200
+	electricBulletRedstoneTicks = 20
+	#Поджигание динамита огненными пулями при прямом попадании.
+	#Whether incendiary/fire bullets ignite TNT blocks on direct hit.
+	#true: Fire bullets ignite TNT.
+	#false: Fire bullets do not ignite TNT.
+	fireBulletsIgniteTnt = true
+	#Поджигание динамита взрывными пулями (при прямом попадании и в радиусе взрыва).
+	#Whether explosive bullets ignite TNT blocks on impact and within their explosion radius.
+	#true: Explosive bullets ignite TNT.
+	#false: Explosive bullets do not ignite TNT.
+	explosiveBulletsIgniteTnt = true
+
+#Special ultimate abilities for elite headgear (Sheriff's Hat, Admiral's Tricorne, Jeweler's Monocle)
+[hat_abilities]
+	#Количество выпущенных пуль за последнюю минуту для активации способности Шляпы Шерифа.
+	#Number of fired bullets required within the time window to activate the Sheriff's Hat Showdown ability.
+	# Default: 60
+	# Range: 1 ~ 1000
+	cowboyHatRequiredShots = 60
+	#Длительность действия способности Шляпы Шерифа в секундах.
+	#Duration of the Sheriff's Hat Showdown ability in seconds.
+	# Default: 5
+	# Range: 1 ~ 600
+	cowboyHatDurationSeconds = 5
+	#Время перезарядки (кд) способности Шляпы Шерифа в секундах после применения.
+	#Cooldown in seconds of the Sheriff's Hat Showdown ability after it ends.
+	# Default: 5
+	# Range: 0 ~ 600
+	cowboyHatCooldownSeconds = 5
+	#Окно времени для учета выстрелов в секундах (по умолчанию 60 секунд = 1 минута).
+	#Time window in seconds to track fired bullets.
+	# Default: 60
+	# Range: 5 ~ 600
+	cowboyHatWindowSeconds = 60
+	#Задержка в секундах без выстрелов перед началом спада шкалы прогресса.
+	#Delay in seconds without shooting before the ability charge begins to decay.
+	# Default: 1
+	# Range: 0 ~ 60
+	cowboyHatDecayDelaySeconds = 1
+	#Время в секундах до сброса штрафа серии ультимейта Шляпы Шерифа (по умолчанию 180 = 3 минуты).
+	#Time in seconds before the Sheriff Hat streak penalty resets (default 180 = 3 minutes).
+	# Default: 180
+	# Range: 10 ~ 3600
+	sheriffHatStreakResetSeconds = 180
+
+#Crafting recipe availability for each mod item
+[recipes]
+	#Наличие крафта для Большого патронташа (Bigger Bullet Box).
+	#true: Crafting recipe is enabled.
+	#false: Crafting recipe is disabled.
+	enableBiggerBulletBoxCrafting = true
+	#Наличие крафта для Автоперезарядчика (Mechanical Reloader modifier).
+	#true: Crafting recipe is enabled.
+	#false: Crafting recipe is disabled.
+	enableMechanicalReloaderCrafting = true
+	#Наличие крафта для Бура (Drill modifier).
+	#true: Crafting recipe is enabled.
+	#false: Crafting recipe is disabled.
+	enableDrillModifierCrafting = true
+	#Наличие крафта для Монокля (Monocle).
+	#true: Crafting recipe is enabled.
+	#false: Crafting recipe is disabled (monocle must be obtained from Illificer drop).
+	enableMonocleCrafting = false
+	#Наличие крафта для Золотой монеты (Gold Coin).
+	#true: Crafting recipe is enabled.
+	#false: Crafting recipe is disabled.
+	enableGoldCoinCrafting = true
+
+#Drop rates and loot settings
+[drops]
+	#Шанс выпадения монокля из Иллифисера (Illificer).
+	#Chance value between 0.0 (0%) and 1.0 (100%). Default: 0.1 (10%).
+	# Default: 0.1
+	# Range: 0.0 ~ 1.0
+	monocleDropChance = 0.1

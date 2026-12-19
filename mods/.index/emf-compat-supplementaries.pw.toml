@@ -1,0 +1,16 @@
+filename = 'emf_compat_supplementaries_neoforge_1.21.1_1.1.2.jar'
+name = 'EMF Compat: Supplementaries'
+side = 'client'
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-mc-versions = [ '1.21.1' ]
+x-prismlauncher-release-type = 'release'
+
+[download]
+hash = 'ca53fc1bf7c660faaa1150f46b946c1578e033eb'
+hash-format = 'sha1'
+mode = 'metadata:curseforge'
+url = ''
+
+[update.curseforge]
+file-id = 9524717
+project-id = 1605189

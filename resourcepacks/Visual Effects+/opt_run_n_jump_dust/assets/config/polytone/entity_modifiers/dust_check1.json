@@ -1,0 +1,19 @@
+{
+   "targets": ["minecraft:player"],
+   "emitters": [
+     {
+       "particle": "davidparticles:dust_check1",
+       "chance": "p.onGround() && p.speedSq() > 0.025 ? 1.0 : 0.0",
+       "x": "0 - o.x() + p.x() - r.gaussian()*0.15", 
+       "z": "0 - o.z() + p.z() - r.gaussian()*0.15",
+       "y": "0.25"
+     },
+     {
+       "particle": "davidparticles:dust_check1_1",
+       "chance": "p.onGround() && p.speedSq() > 0.025 ? 1.0 : 0.0",
+       "x": "0 - o.x() + p.x() + r.gaussian()*0.15", 
+       "z": "0 - o.z() + p.z() + r.gaussian()*0.15",
+       "y": "0.25"
+     }
+     ]
+}

@@ -1,0 +1,65 @@
+{
+	"parent": "armored_legacy:item/armor/trimmed/leather_helmet_untrimmed",
+	"overrides": [
+		{
+			"predicate": {
+				"trim_type": 0.1
+			},
+			"model": "armored_legacy:item/armor/trimmed/leather_helmet_quartz"
+		},
+		{
+			"predicate": {
+				"trim_type": 0.2
+			},
+			"model": "armored_legacy:item/armor/trimmed/leather_helmet_iron"
+		},
+		{
+			"predicate": {
+				"trim_type": 0.3
+			},
+			"model": "armored_legacy:item/armor/trimmed/leather_helmet_netherite"
+		},
+		{
+			"predicate": {
+				"trim_type": 0.4
+			},
+			"model": "armored_legacy:item/armor/trimmed/leather_helmet_redstone"
+		},
+		{
+			"predicate": {
+				"trim_type": 0.5
+			},
+			"model": "armored_legacy:item/armor/trimmed/leather_helmet_copper"
+		},
+		{
+			"predicate": {
+				"trim_type": 0.6
+			},
+			"model": "armored_legacy:item/armor/trimmed/leather_helmet_gold"
+		},
+		{
+			"predicate": {
+				"trim_type": 0.7
+			},
+			"model": "armored_legacy:item/armor/trimmed/leather_helmet_emerald"
+		},
+		{
+			"predicate": {
+				"trim_type": 0.8
+			},
+			"model": "armored_legacy:item/armor/trimmed/leather_helmet_diamond"
+		},
+		{
+			"predicate": {
+				"trim_type": 0.9
+			},
+			"model": "armored_legacy:item/armor/trimmed/leather_helmet_lapis"
+		},
+		{
+			"predicate": {
+				"trim_type": 1.0
+			},
+			"model": "armored_legacy:item/armor/trimmed/leather_helmet_amethyst"
+		}
+	]
+}

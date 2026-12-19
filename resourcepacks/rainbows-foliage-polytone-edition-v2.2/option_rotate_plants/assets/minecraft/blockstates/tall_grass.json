@@ -1,0 +1,144 @@
+{
+  "variants": {
+    "half=lower": [
+      {
+        "model": "minecraft:block/tall_grass_bottom",
+        "y": -40
+      },
+      {
+        "model": "minecraft:block/tall_grass_bottom",
+        "y": -35
+      },
+      {
+        "model": "minecraft:block/tall_grass_bottom",
+        "y": -30
+      },
+      {
+        "model": "minecraft:block/tall_grass_bottom",
+        "y": -25
+      },
+      {
+        "model": "minecraft:block/tall_grass_bottom",
+        "y": -20
+      },
+      {
+        "model": "minecraft:block/tall_grass_bottom",
+        "y": -15
+      },
+      {
+        "model": "minecraft:block/tall_grass_bottom",
+        "y": -10
+      },
+      {
+        "model": "minecraft:block/tall_grass_bottom",
+        "y": -5
+      },
+      {
+        "model": "minecraft:block/tall_grass_bottom",
+        "y": 0
+      },
+      {
+        "model": "minecraft:block/tall_grass_bottom",
+        "y": 5
+      },
+      {
+        "model": "minecraft:block/tall_grass_bottom",
+        "y": 10
+      },
+      {
+        "model": "minecraft:block/tall_grass_bottom",
+        "y": 15
+      },
+      {
+        "model": "minecraft:block/tall_grass_bottom",
+        "y": 20
+      },
+      {
+        "model": "minecraft:block/tall_grass_bottom",
+        "y": 25
+      },
+      {
+        "model": "minecraft:block/tall_grass_bottom",
+        "y": 30
+      },
+      {
+        "model": "minecraft:block/tall_grass_bottom",
+        "y": 35
+      },
+      {
+        "model": "minecraft:block/tall_grass_bottom",
+        "y": 40
+      }
+    ],
+    "half=upper": [
+      {
+        "model": "minecraft:block/tall_grass_top",
+        "y": -40
+      },
+      {
+        "model": "minecraft:block/tall_grass_top",
+        "y": -35
+      },
+      {
+        "model": "minecraft:block/tall_grass_top",
+        "y": -30
+      },
+      {
+        "model": "minecraft:block/tall_grass_top",
+        "y": -25
+      },
+      {
+        "model": "minecraft:block/tall_grass_top",
+        "y": -20
+      },
+      {
+        "model": "minecraft:block/tall_grass_top",
+        "y": -15
+      },
+      {
+        "model": "minecraft:block/tall_grass_top",
+        "y": -10
+      },
+      {
+        "model": "minecraft:block/tall_grass_top",
+        "y": -5
+      },
+      {
+        "model": "minecraft:block/tall_grass_top",
+        "y": 0
+      },
+      {
+        "model": "minecraft:block/tall_grass_top",
+        "y": 5
+      },
+      {
+        "model": "minecraft:block/tall_grass_top",
+        "y": 10
+      },
+      {
+        "model": "minecraft:block/tall_grass_top",
+        "y": 15
+      },
+      {
+        "model": "minecraft:block/tall_grass_top",
+        "y": 20
+      },
+      {
+        "model": "minecraft:block/tall_grass_top",
+        "y": 25
+      },
+      {
+        "model": "minecraft:block/tall_grass_top",
+        "y": 30
+      },
+      {
+        "model": "minecraft:block/tall_grass_top",
+        "y": 35
+      },
+      {
+        "model": "minecraft:block/tall_grass_top",
+        "y": 40
+      }
+    ]
+  }
+}

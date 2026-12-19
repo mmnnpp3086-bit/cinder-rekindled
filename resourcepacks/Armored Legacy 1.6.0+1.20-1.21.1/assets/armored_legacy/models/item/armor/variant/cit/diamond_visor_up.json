@@ -1,0 +1,65 @@
+{
+	"parent": "armored_legacy:item/armor/variant/diamond_visor_up",
+	"overrides": [
+		{
+			"predicate": {
+				"trim_type": 0.1
+			},
+			"model": "armored_legacy:item/armor/trimmed/diamond_visor_up_quartz_variant"
+		},
+		{
+			"predicate": {
+				"trim_type": 0.2
+			},
+			"model": "armored_legacy:item/armor/trimmed/diamond_visor_up_iron_variant"
+		},
+		{
+			"predicate": {
+				"trim_type": 0.3
+			},
+			"model": "armored_legacy:item/armor/trimmed/diamond_visor_up_netherite_variant"
+		},
+		{
+			"predicate": {
+				"trim_type": 0.4
+			},
+			"model": "armored_legacy:item/armor/trimmed/diamond_visor_up_redstone_variant"
+		},
+		{
+			"predicate": {
+				"trim_type": 0.5
+			},
+			"model": "armored_legacy:item/armor/trimmed/diamond_visor_up_copper_variant"
+		},
+		{
+			"predicate": {
+				"trim_type": 0.6
+			},
+			"model": "armored_legacy:item/armor/trimmed/diamond_visor_up_gold_variant"
+		},
+		{
+			"predicate": {
+				"trim_type": 0.7
+			},
+			"model": "armored_legacy:item/armor/trimmed/diamond_visor_up_emerald_variant"
+		},
+		{
+			"predicate": {
+				"trim_type": 0.8
+			},
+			"model": "armored_legacy:item/armor/trimmed/diamond_visor_up_diamond_darker_variant"
+		},
+		{
+			"predicate": {
+				"trim_type": 0.9
+			},
+			"model": "armored_legacy:item/armor/trimmed/diamond_visor_up_lapis_variant"
+		},
+		{
+			"predicate": {
+				"trim_type": 1.0
+			},
+			"model": "armored_legacy:item/armor/trimmed/diamond_visor_up_amethyst_variant"
+		}
+	]
+}

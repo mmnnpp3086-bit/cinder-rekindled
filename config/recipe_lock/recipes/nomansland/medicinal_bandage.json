@@ -1,0 +1,14 @@
+{
+  "type": "cinder:shapeless_keep",
+  "group": "bandages",
+  "ingredients": [
+    { "item": "nomansland:bandage" },
+    { "item": "nomansland:maple_syrup_bottle" },
+    { "item": "minecraft:charcoal" }
+  ],
+  "keep": { "item": "nomansland:maple_syrup_bottle" },
+  "result": {
+    "id": "nomansland:medicinal_bandage",
+    "count": 1
+  }
+}

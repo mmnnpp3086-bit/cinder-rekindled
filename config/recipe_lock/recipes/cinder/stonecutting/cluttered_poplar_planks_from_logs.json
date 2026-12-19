@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cluttered"
+    }
+  ],
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "cluttered:poplar_log"
+  },
+  "result": {
+    "id": "cluttered:poplar_planks",
+    "count": 4
+  }
+}

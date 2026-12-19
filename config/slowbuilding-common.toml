@@ -1,0 +1,4 @@
+#Blocks that require holding right-click to place, each with its own hold duration.
+#Format: namespace:block_id=ticks (20 ticks = 1 second, range 1-100).
+#Example: minecraft:dirt=40
+blockHoldTicks = ["minecraft:scaffolding=60", "minecraft:ladder=20"]

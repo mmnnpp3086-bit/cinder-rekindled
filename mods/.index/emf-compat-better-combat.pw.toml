@@ -1,0 +1,16 @@
+filename = 'emf_compat_better_combat_neoforge_1.21.1_2.1.2.jar'
+name = 'EMF Compat: Better Combat'
+side = 'client'
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-mc-versions = [ '1.21.1' ]
+x-prismlauncher-release-type = 'release'
+
+[download]
+hash = '577e4ae73f715e6e0cdb1ddcc73535d54bd7845d'
+hash-format = 'sha1'
+mode = 'metadata:curseforge'
+url = ''
+
+[update.curseforge]
+file-id = 9524653
+project-id = 1605147

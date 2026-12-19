@@ -1,0 +1,51 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "${mod_id}"
+version = "${mod_version}"
+displayName = "Cinder"
+description = '''Cinder gamemode: four teams (Red, Blue, Lime, Orange), team waystones that count as game points, and a top-center score HUD. Zones (pvpadventure, savezone, pvpraid) editable with //cinderzone via WorldEdit.'''
+
+[[mixins]]
+config = "${mod_id}.mixins.json"
+
+# Xaero's Minimap / World Map tweaks (only applied when Xaero is installed)
+[[mixins]]
+config = "${mod_id}.xaero.mixins.json"
+
+[[dependencies.${mod_id}]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.21.2)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "waystones"
+type = "required"
+versionRange = "*"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "balm"
+type = "required"
+versionRange = "*"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "worldedit"
+type = "optional"
+versionRange = "*"
+ordering = "AFTER"
+side = "BOTH"

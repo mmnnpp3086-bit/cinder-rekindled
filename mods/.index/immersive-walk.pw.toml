@@ -1,0 +1,16 @@
+filename = 'immersivewalk-1.0.3.jar'
+name = 'Immersive Walk'
+side = 'client'
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-mc-versions = [ '1.21.1' ]
+x-prismlauncher-release-type = 'release'
+
+[download]
+hash = '6e04431945a5eaeaaea9208b4b7133710cf4fc3e8255cddee308baa9c7cdb1162c4fe1aba5735a603bca654e56ee11d6abf45b29d350e212ad3f37eb7697348b'
+hash-format = 'sha512'
+mode = 'url'
+url = 'https://cdn.modrinth.com/data/OPhHeUGj/versions/5rULaZ6o/immersivewalk-1.0.3.jar'
+
+[update.modrinth]
+mod-id = 'OPhHeUGj'
+version = '5rULaZ6o'

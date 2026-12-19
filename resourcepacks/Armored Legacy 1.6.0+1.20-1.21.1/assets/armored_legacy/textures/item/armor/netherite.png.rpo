@@ -1,0 +1,7 @@
+{
+	"condition": "defaultNetheriteHelmet.noVisor",
+	"fallback": [
+		"assets/armored_legacy/textures/item/armor/respackopts/netherite_visor_up.png",
+		"assets/armored_legacy/textures/item/armor/respackopts/netherite_visor_down.png"
+	]
+}

@@ -1,0 +1,40 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "${mod_id}"
+version = "${mod_version}"
+displayName = "Q's Arms Tweaks"
+description = '''Tweaks for Q's Arms Addon: hides off-hand items next to two-handed guns, spawn eggs for Red Illificer and Admiral Drowned.'''
+
+[[mixins]]
+config = "qs_arms_tweaks.mixins.json"
+
+[[dependencies.qs_arms_tweaks]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.qs_arms_tweaks]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.21.2)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.qs_arms_tweaks]]
+modId = "qs_arms_addon"
+type = "required"
+versionRange = "*"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.qs_arms_tweaks]]
+modId = "irons_artifice"
+type = "required"
+versionRange = "*"
+ordering = "AFTER"
+side = "BOTH"

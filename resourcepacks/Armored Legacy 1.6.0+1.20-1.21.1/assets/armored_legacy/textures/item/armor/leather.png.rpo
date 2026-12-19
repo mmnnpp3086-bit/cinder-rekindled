@@ -1,0 +1,7 @@
+{
+	"condition": "defaultLeatherCap.noGoggles",
+	"fallback": [
+		"assets/armored_legacy/textures/item/armor/respackopts/leather_goggles_off.png",
+		"assets/armored_legacy/textures/item/armor/respackopts/leather_goggles_on.png"
+	]
+}

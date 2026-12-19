@@ -1,0 +1,16 @@
+filename = 'easy_npc_bundle-neoforge-1.21.1-7.21.0.jar'
+name = 'Easy NPC: Bundle'
+side = 'both'
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-mc-versions = [ '1.21.1' ]
+x-prismlauncher-release-type = 'release'
+
+[download]
+hash = '7d926cff30aee1302cb582179bb8a3acabebc372e2cb7f8bb76c3426e22b527aa3c5820ca9b6a0ec56c78635cdf258c9e516d16a79d2f4f180c23a69391d836d'
+hash-format = 'sha512'
+mode = 'url'
+url = 'https://cdn.modrinth.com/data/CgGEe1h3/versions/U8PAARpi/easy_npc_bundle-neoforge-1.21.1-7.21.0.jar'
+
+[update.modrinth]
+mod-id = 'CgGEe1h3'
+version = 'U8PAARpi'

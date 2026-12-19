@@ -1,0 +1,16 @@
+filename = 'blockoutlinebegone-neoforge-1.21.1-1.0.0.jar'
+name = 'Block Outline Begone'
+side = 'client'
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-mc-versions = [ '1.21.1' ]
+x-prismlauncher-release-type = 'release'
+
+[download]
+hash = 'a1115ee1ee0ea42719412f0c6fb4b822bae8ff2857a9682d6b2e34d6a779ca800a02e55902b11b3c1b5cabc6c93603e8f355218da23a73878beb735dc2275336'
+hash-format = 'sha512'
+mode = 'url'
+url = 'https://cdn.modrinth.com/data/jH8wJ265/versions/qUKnBH02/blockoutlinebegone-neoforge-1.21.1-1.0.0.jar'
+
+[update.modrinth]
+mod-id = 'jH8wJ265'
+version = 'qUKnBH02'

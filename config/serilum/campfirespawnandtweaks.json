@@ -1,0 +1,51 @@
+{
+	"//": "These settings are easier to change in-game! Mod List -> Campfire Spawn and Tweaks -> Config",
+	"Enable Campfire Spawn and Tweaks": {
+		"//": "Whether Campfire Spawn and Tweaks is enabled. When disabled, none of its features run and its other settings are hidden. Takes effect after a restart.",
+		"value": true
+	},
+	"campfiresStartUnlit": {
+		"//": "When enabled, a newly placed campfire will be unlit.",
+		"value": true
+	},
+	"crouchRightClickCampfireToUnset": {
+		"//": "Crouching and right-clicking on a campfire unsets the campfire spawn point.",
+		"value": true
+	},
+	"onlySetSpawnWhenCrouching": {
+		"//": "When enabled, only crouch + right-clicking a campfire sets the spawn point. Crouch + right-clicking your own spawn campfire unsets it.",
+		"value": false
+	},
+	"dimensionsWithoutCampfireSpawns": {
+		"//": "Dimensions in which campfires can't be used as a spawn point, separated by a comma. For example: 'minecraft:the_nether,minecraft:the_end'.",
+		"value": ""
+	},
+	"bedsOverrideCampfireSpawn": {
+		"//": "When enabled, crouch + right-clicking a bed will override the campfire spawn point.",
+		"value": true
+	},
+	"createAirPocketIfBlocksAboveCampfire": {
+		"//": "When enabled, the mod breaks the blocks above a campfire on respawn if it would somehow be blocked.",
+		"value": true
+	},
+	"sendMessageOnNewCampfireSpawnSet": {
+		"//": "When enabled, a message will be sent to the player whenever a new campfire spawn point is set.",
+		"value": true
+	},
+	"sendMessageOnCampfireSpawnUnset": {
+		"//": "When enabled, a message will be sent to the player whenever a campfire spawn point is unset.",
+		"value": true
+	},
+	"sendMessageOnCampfireSpawnMissing": {
+		"//": "When enabled, a message will be sent to the player whenever a campfire spawn point is missing on respawn.",
+		"value": true
+	},
+	"sendMessageOnCampfireSpawnOverride": {
+		"//": "When enabled, a message will be sent to the player whenever a campfire spawn point is overridden by the PlayerSetSpawnEvent.",
+		"value": true
+	},
+	"fireResitanceDurationOnRespawnInMs": {
+		"//": "The duration of fire resistance when a player respawns at a campfire. A value of 0 disables this feature, and places the player next to the campfire instead. min: 0, max: 3,600,000",
+		"value": 10000
+	}
+}

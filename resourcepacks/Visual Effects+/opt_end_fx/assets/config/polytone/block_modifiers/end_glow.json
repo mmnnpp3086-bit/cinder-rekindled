@@ -1,0 +1,21 @@
+{
+  "targets": [
+    "minecraft:air"
+  ],
+  "particle_emitters": [
+    {
+      "particle": "davidparticles:end_gradient",
+      "chance": "(((o.x()-p.x())*(o.x()-p.x())+(o.y()-p.y())*(o.y()-p.y())+(o.z()-p.z())*(o.z()-p.z())) < 1.0) ? 1.0 : 0.0",
+      "x": "0 - o.x() + p.x()",
+      "z": "0 - o.z() + p.z()",
+      "y": "0 - o.y() + p.y()",
+      "biomes": [
+        "minecraft:the_end",
+        "minecraft:end_barrens",
+        "minecraft:end_midlands",
+        "minecraft:end_highlands",
+        "minecraft:small_end_islands"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "local.cinder.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BandageItemMixin",
+    "BlockEntityTypeMixin",
+    "ChunkMapAccessor",
+    "DisplayStandBlockMixin",
+    "EnchantmentMixin",
+    "MobDropChanceAccessor",
+    "PlayerMixin",
+    "ServerGamePacketListenerAccessor",
+    "TrialSpawnerMixin",
+    "TrialSpawnerDataAccessor",
+    "TrialSpawnerStateMixin"
+  ],
+  "client": [
+    "client.BlockMarkerMixin",
+    "client.ClientLevelMarkerMixin",
+    "client.ShopPaymentItemDepthMixin",
+    "client.WaystoneButtonCooldownMixin",
+    "client.WaystoneSelectionSortMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
+

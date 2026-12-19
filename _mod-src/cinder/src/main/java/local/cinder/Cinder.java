@@ -1,0 +1,117 @@
+package local.cinder;
+
+import local.cinder.client.CinderClient;
+import net.blay09.mods.balm.api.Balm;
+import net.blay09.mods.waystones.api.event.BuildWaystoneSelectionMenuEvent;
+import net.blay09.mods.waystones.api.event.WaystoneTeleportEvent;
+import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+
+@Mod(Cinder.MOD_ID)
+public class Cinder {
+    public static final String MOD_ID = "cinder";
+
+    public Cinder(IEventBus modBus, ModContainer container) {
+        container.registerConfig(ModConfig.Type.COMMON, BannerIncome.SPEC);
+        CinderRegistry.register(modBus);
+        modBus.addListener(Cinder::registerPayloads);
+
+        NeoForge.EVENT_BUS.addListener(Cinder::onServerStarted);
+        NeoForge.EVENT_BUS.addListener(Cinder::onServerTick);
+        NeoForge.EVENT_BUS.addListener(Cinder::onLogin);
+        NeoForge.EVENT_BUS.addListener(Cinder::onLogout);
+        NeoForge.EVENT_BUS.addListener(Cinder::onRespawn);
+        NeoForge.EVENT_BUS.addListener(GameManager::onIncomingDamage);
+        NeoForge.EVENT_BUS.addListener(ZoneCommand::register);
+        BannerEvents.register();
+        NoBlockDrops.register();
+        LootTableOnlyDrops.register();
+        Insurance.register();
+        if (net.neoforged.fml.ModList.get().isLoaded(ShopQuickBuy.SHOPS_MOD_ID)) {
+            ShopQuickBuy.register();
+        }
+
+        Balm.getEvents().onEvent(WaystoneTeleportEvent.Pre.class, GameManager::onTeleportPre);
+        Balm.getEvents().onEvent(WaystoneTeleportEvent.Post.class, GameManager::onTeleportPost);
+        Balm.getEvents().onEvent(BuildWaystoneSelectionMenuEvent.class, GameManager::onBuildSelectionMenu);
+        GameManager.registerWarpConditions();
+        RagToBandage.register();
+        SprintMomentum.register();
+        TrialReset.register();
+        TrialSpawnerWaypoints.register();
+        boolean powerGrid = net.neoforged.fml.ModList.get().isLoaded(WireSlide.POWERGRID);
+        if (powerGrid) {
+            WireSlide.register();
+            WireCleanup.register();
+        }
+
+        if (FMLEnvironment.dist == Dist.CLIENT) {
+            CinderClient.init(modBus);
+            ZoneTitleOverlay.init(modBus);
+            if (powerGrid) {
+                local.cinder.client.WireSlideClient.init();
+                local.cinder.client.WireGhostClient.init();
+                local.cinder.client.WireDebugCommand.init();
+            }
+        }
+    }
+
+    private static void registerPayloads(RegisterPayloadHandlersEvent event) {
+        event.registrar("1").optional()
+                .playToClient(ScoresPayload.TYPE, ScoresPayload.CODEC, ScoresPayload::handle)
+                .playToClient(ZoneTitlePayload.TYPE, ZoneTitlePayload.CODEC, ZoneTitlePayload::handle)
+                .playToClient(CameraLockPayload.TYPE, CameraLockPayload.CODEC, CameraLockPayload::handle)
+                .playToClient(WaystoneCooldownPayload.TYPE, WaystoneCooldownPayload.CODEC, WaystoneCooldownPayload::handle)
+                .playToClient(DirectionalSoundPayload.TYPE, DirectionalSoundPayload.CODEC, DirectionalSoundPayload::handle)
+                .playToClient(WireGonePayload.TYPE, WireGonePayload.CODEC, WireGonePayload::handle)
+                .playToClient(BannerStonesPayload.TYPE, BannerStonesPayload.CODEC, BannerStonesPayload::handle)
+                .playToClient(TrialSpawnerWaypoints.Payload.TYPE, TrialSpawnerWaypoints.Payload.CODEC, TrialSpawnerWaypoints.Payload::handle)
+                .playToServer(WireSlidePayload.TYPE, WireSlidePayload.CODEC, WireSlidePayload::handle);
+    }
+
+    private static void onServerStarted(ServerStartedEvent event) {
+        GameManager.setupTeams(event.getServer());
+    }
+
+    /** Re-sync once per second so /scoreboard edits of cinder_points show up on the HUD too. */
+    private static void onServerTick(ServerTickEvent.Post event) {
+        int tick = event.getServer().getTickCount();
+        if (tick % 20 == 0) {
+            GameManager.syncScores(event.getServer());
+        }
+        if (tick % 5 == 0) {
+            GameManager.updateBanners(event.getServer());
+            BannerStonesPayload.syncIfChanged(event.getServer());
+            BannerIncome.update(event.getServer());
+            GameManager.updateZones(event.getServer());
+        }
+    }
+
+    private static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            PacketDistributor.sendToPlayer(player, GameManager.snapshot(player.server));
+            WaystoneCooldowns.sync(player);
+            BannerStonesPayload.sendTo(player);
+        }
+    }
+
+    private static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        GameManager.forgetPlayer(event.getEntity().getUUID());
+    }
+
+    /** Show the zone title again after respawning (e.g. back in Wild Territory at spawn). */
+    private static void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
+        GameManager.forgetPlayer(event.getEntity().getUUID());
+    }
+}

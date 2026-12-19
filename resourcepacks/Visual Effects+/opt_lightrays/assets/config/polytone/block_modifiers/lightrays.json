@@ -1,0 +1,15 @@
+{
+  "targets": [
+    "#minecraft:leaves"
+  ],
+  "particle_emitters": [
+    {
+      "particle": "davidparticles:lightray_emitter_emitter",
+      "chance": "((((o.x()-p.x())*(o.x()-p.x())+(o.y()-p.y())*(o.y()-p.y())+(o.z()-p.z())*(o.z()-p.z())) < 400.0) && g.rain() == 0) ? 0.5 : 0.0",
+      "x": "0",
+      "z": "0",
+      "y": "-3",
+      "spawn_location": "lower_corner"
+    }
+  ]
+}

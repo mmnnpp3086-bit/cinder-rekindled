@@ -1,0 +1,29 @@
+{
+  "targets": [
+    "minecraft:the_end"
+  ],
+  "sky_type": "NONE",
+  "has_ground": false,
+  "no_weather_fog_darken": true,
+  "no_weather_sky_darken": true,
+  "fog_colormap": {
+    "biomes": {
+      "minecraft:the_end": "1e0028",
+      "minecraft:small_end_islands": "1e0028",
+      "minecraft:end_midlands": "1e0028",
+      "minecraft:end_barrens": "1e0028",
+      "minecraft:end_highlands": "1e0028"
+    },
+    "default": "1e0028"
+  },
+  "sky_colormap": {
+    "biomes": {
+      "minecraft:the_end": "421d4e",
+      "minecraft:small_end_islands": "421d4e",
+      "minecraft:end_midlands": "421d4e",
+      "minecraft:end_barrens": "421d4e",
+      "minecraft:end_highlands": "421d4e"
+    },
+    "default": "421d4e"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "initializer": {
+    "lifetime": "(88 + r.rand(28)) * 5.0",
+    "alpha": "0",
+    "size": "0.82 + r.rand(0.22)",
+    "hitbox_size": "0.5",
+    "friction": "1.0",
+    "roll": "r.rand() * TAU",
+    "custom": "r.rand()"
+  },
+
+  "ticker": {
+    "dx": "timer=floor(o.custom()); phase=o.custom()-timer; blend=min(1,timer/8.0); normal_dx=0.085+g.rain()*0.15+0.025*sin(o.age()*0.09+phase*TAU); climb_dx=0.075+g.rain()*0.12; base_dx=normal_dx*(1-blend)+climb_dx*blend; rx=o.x()-p.x(); rz=o.z()-p.z(); pd2=rx*rx+rz*rz; pd=sqrt(max(pd2,0.0001)); proximity=min(max(2.0-pd,0),1); smooth_push=proximity*proximity*(3-2*proximity); vertical=min(max(2.0-abs(o.y()-p.y()),0),1); push=0.12*smooth_push*vertical; dir_x=pd2>0.0001 ? rx/pd : cos(phase*TAU); base_dx+dir_x*push",
+    
+    "dy": "timer=floor(o.custom()); o.age()<2 ? -0.06 : (timer>=25 ? 0.20 : (abs(o.yd())<0.00001 ? 0.04 : max(-0.16,o.yd()-0.018)))",
+    
+    "dz": "timer=floor(o.custom()); phase=o.custom()-timer; blend=min(1,timer/8.0); normal_dz=0.035*sin(o.age()*0.055+phase*TAU); climb_dz=phase<0.5 ? 0.055+g.rain()*0.03 : -0.055-g.rain()*0.03; base_dz=normal_dz*(1-blend)+climb_dz*blend; rx=o.x()-p.x(); rz=o.z()-p.z(); pd2=rx*rx+rz*rz; pd=sqrt(max(pd2,0.0001)); proximity=min(max(2.0-pd,0),1); smooth_push=proximity*proximity*(3-2*proximity); vertical=min(max(2.0-abs(o.y()-p.y()),0),1); push=0.12*smooth_push*vertical; dir_z=pd2>0.0001 ? rz/pd : sin(phase*TAU); base_dz+dir_z*push",
+
+    "roll": "timer=floor(o.custom()); phase=o.custom()-timer; next_timer=o.age()>1&&abs(o.xd())<0.001&&timer<=0 ? 25 : max(0,timer-1); o.custom(phase+next_timer); blend=min(1,next_timer/8.0); normal_spin=o.xd(); climb_spin=(0.075+g.rain()*0.12)*0.5; spin=normal_spin*(1-blend)+climb_spin*blend; o.roll()-spin*(1.35+0.18*sin(o.age()*0.10+phase*TAU))",
+
+    "size": "timer=floor(o.custom()); phase=o.custom()-timer; 0.86+phase*0.18+0.025*sin(o.age()*0.20+phase*TAU)",
+
+    "alpha": "dxp=o.x()-p.x(); dyp=o.y()-p.y(); dzp=o.z()-p.z(); d2=dxp*dxp+dyp*dyp+dzp*dzp; max(0,min(1,(900-d2)/260))*min(max(o.age()/6,0),1)*min(max((o.life()-o.age())/8,0),1)",
+
+    "remove_condition": "SKY_LIGHT < 13"
+  },
+
+  "liquid_affinity": "non_liquids",
+  "render_type": "opaque",
+
+  "rotation_mode": {
+    "x_rot": "timer=floor(o.custom()); phase=o.custom()-timer; 0.18*sin(o.age()*0.10+phase*TAU)",
+    "y_rot": "o.zd()*(-6.0)",
+    "z_rot": "o.roll()"
+  },
+
+  "model": "davidparticles:block/tumbleweed",
+
+  "has_physics": true,
+  "kill_on_contact": false,
+  "kill_when_still": false,
+  "kill_when_not_in_view": false,
+  "sticky": false,
+
+  "exclusion_radius": 4,
+  "limit": 12,
+  "offset": [0, 0.42, 0]
+}

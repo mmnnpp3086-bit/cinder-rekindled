@@ -1,0 +1,9 @@
+[stoneIncome]
+	#Captured Banner Stones a team needs for each tier (ascending).
+	stoneThresholds = [1, 2, 4, 8, 16, 32]
+	#Emeralds per intervalSeconds for each tier (same order as stoneThresholds; last = max). Paid out one by one, evenly spread.
+	emeraldsPerMinute = [1, 2, 4, 8, 16, 32]
+	#Time span in seconds that emeraldsPerMinute refers to (60 = per minute).
+	# Default: 60
+	# Range: 1 ~ 3600
+	intervalSeconds = 60

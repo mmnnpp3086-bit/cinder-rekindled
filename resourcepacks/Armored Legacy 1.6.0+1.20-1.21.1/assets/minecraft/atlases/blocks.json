@@ -1,0 +1,30 @@
+{
+	"sources": [
+		{
+			"type": "minecraft:paletted_permutations",
+			"palette_key": "minecraft:trims/color_palettes/trim_palette",
+			"permutations": {
+				"amethyst": "minecraft:trims/color_palettes/amethyst",
+				"copper": "minecraft:trims/color_palettes/copper",
+				"diamond": "minecraft:trims/color_palettes/diamond",
+				"emerald": "minecraft:trims/color_palettes/emerald",
+				"gold": "minecraft:trims/color_palettes/gold",
+				"iron": "minecraft:trims/color_palettes/iron",
+				"lapis": "minecraft:trims/color_palettes/lapis",
+				"netherite": "minecraft:trims/color_palettes/netherite",
+				"quartz": "minecraft:trims/color_palettes/quartz",
+				"redstone": "minecraft:trims/color_palettes/redstone",
+				"diamond_darker": "minecraft:trims/color_palettes/diamond_darker",
+				"gold_darker": "minecraft:trims/color_palettes/gold_darker",
+				"iron_darker": "minecraft:trims/color_palettes/iron_darker",
+				"netherite_darker": "minecraft:trims/color_palettes/netherite_darker"
+			},
+			"textures": [
+				"armored_legacy:item/trim/generic/helmet",
+				"armored_legacy:item/trim/generic/chestplate",
+				"armored_legacy:item/trim/generic/leggings",
+				"armored_legacy:item/trim/generic/boots"
+			]
+		}
+	]
+}

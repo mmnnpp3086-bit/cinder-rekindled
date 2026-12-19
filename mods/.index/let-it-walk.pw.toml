@@ -1,0 +1,16 @@
+filename = 'let_it_walk-1.0.0.jar'
+name = 'Let it Walk!'
+side = 'both'
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-mc-versions = [ '1.21.1' ]
+x-prismlauncher-release-type = 'beta'
+
+[download]
+hash = 'dd12570531aa60466067c677ae0da29bb7200ca5'
+hash-format = 'sha1'
+mode = 'metadata:curseforge'
+url = ''
+
+[update.curseforge]
+file-id = 9867986
+project-id = 1780503

@@ -1,0 +1,19 @@
+{
+	"rpo.armoredLegacy": "Armored Legacy",
+	"rpo.armoredLegacy.defaultIronHelmet": "Default Iron Helmet",
+	"rpo.armoredLegacy.defaultIronHelmet.noVisor": "No Visor",
+	"rpo.armoredLegacy.defaultIronHelmet.visorUp": "Visor Up",
+	"rpo.armoredLegacy.defaultIronHelmet.visorDown": "Visor Down",
+	"rpo.armoredLegacy.defaultDiamondHelmet": "Default Diamond Helmet",
+	"rpo.armoredLegacy.defaultDiamondHelmet.noVisor": "No Visor",
+	"rpo.armoredLegacy.defaultDiamondHelmet.visorUp": "Visor Up",
+	"rpo.armoredLegacy.defaultDiamondHelmet.visorDown": "Visor Down",
+	"rpo.armoredLegacy.defaultNetheriteHelmet": "Default Netherite Helmet",
+	"rpo.armoredLegacy.defaultNetheriteHelmet.noVisor": "No Visor",
+	"rpo.armoredLegacy.defaultNetheriteHelmet.visorUp": "Visor Up",
+	"rpo.armoredLegacy.defaultNetheriteHelmet.visorDown": "Visor Down",
+	"rpo.armoredLegacy.defaultLeatherCap": "Default Leather Cap",
+	"rpo.armoredLegacy.defaultLeatherCap.noGoggles": "No Goggles",
+	"rpo.armoredLegacy.defaultLeatherCap.gogglesOff": "Goggles Off",
+	"rpo.armoredLegacy.defaultLeatherCap.gogglesOn": "Goggles On"
+}

@@ -1,0 +1,7 @@
+{
+	"condition": "defaultIronHelmet.noVisor",
+	"fallback": [
+		"assets/minecraft/textures/models/armor/respackopts/iron_visor_up.png",
+		"assets/minecraft/textures/models/armor/respackopts/iron_visor_down.png"
+	]
+}

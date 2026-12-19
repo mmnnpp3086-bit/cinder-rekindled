@@ -1,0 +1,8 @@
+{
+  "targets": [
+    "minecraft:savanna",
+    "minecraft:savanna_plateau",
+    "minecraft:windswept_savanna"
+  ],
+  "water_fog_color": "1f4046"
+}

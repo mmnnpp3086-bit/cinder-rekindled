@@ -1,0 +1,8 @@
+{
+  "targets": [
+    "minecraft:badlands",
+    "minecraft:eroded_badlands",
+    "minecraft:wooded_badlands"
+  ],
+  "water_fog_color": "274c44"
+}

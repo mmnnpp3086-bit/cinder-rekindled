@@ -1,0 +1,43 @@
+RECIPE LOCK
+===========
+
+Standardmäßig sind ALLE Crafting-Rezepte (Werkbank + 2x2-Inventar, auch die von Mods
+und Create Mechanical Crafter) deaktiviert. Öfen, Create-Maschinen usw. funktionieren normal.
+
+Änderungen wirken nach /reload im Spiel (oder beim nächsten Welt-Start).
+
+
+1) config.json
+--------------
+"disabled_types"  : Welche Rezept-Arten komplett entfernt werden.
+                    z.B. "minecraft:crafting", "minecraft:smelting", "minecraft:blasting",
+                         "minecraft:smoking", "minecraft:campfire_cooking",
+                         "minecraft:stonecutting", "minecraft:smithing",
+                         "create:mixing", "create:pressing", "create:crushing" ...
+                    Leere Liste [] = nichts wird deaktiviert.
+
+"keep_recipes"    : Einzelne Original-Rezepte, die trotzdem bleiben sollen.
+                    z.B. ["minecraft:oak_planks", "minecraft:stick", "minecraft:torch"]
+                    (Die ID siehst du in JEI/EMI mit F3+H an, oder im Mod-Jar unter data/<mod>/recipe/)
+
+"keep_namespaces" : Alle Rezepte einer Mod bleiben erhalten.
+                    z.B. ["create", "sophisticatedbackpacks"]
+
+
+2) Eigene / geänderte Rezepte
+-----------------------------
+Lege JSON-Dateien in   recipes/<namespace>/<name>.json   ab.
+Die Rezept-ID ist dann  <namespace>:<name>. Eigene Rezepte bleiben IMMER aktiv.
+
+- Neues Rezept:      recipes/cinder/mein_rezept.json      (Namespace frei wählbar, nur a-z 0-9 _)
+- Rezept ändern:     gleiche ID wie das Original verwenden, z.B.
+                     recipes/minecraft/crafting_table.json   ersetzt das Vanilla-Rezept.
+
+Beispiele liegen im Ordner "beispiele" (der ist NICHT aktiv). Zum Aktivieren einfach
+z.B. beispiele/minecraft  nach  recipes/minecraft  kopieren.
+
+Format = normales Minecraft 1.21.1 Rezept-JSON (wie in Datapacks), z.B.:
+  minecraft:crafting_shaped, minecraft:crafting_shapeless, minecraft:smelting,
+  create:mixing, ...
+
+Fehler (kaputtes JSON, falsche Item-ID) stehen in logs/latest.log mit "[recipe_lock]".

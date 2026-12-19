@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:pillager",
+    "minecraft:vindicator",
+    "minecraft:evoker",
+    "minecraft:vex",
+    "minecraft:ravager",
+    "minecraft:witch",
+    { "id": "takesapillage:archer", "required": false },
+    { "id": "takesapillage:skirmisher", "required": false },
+    { "id": "takesapillage:legioner", "required": false },
+    { "id": "irons_artifice:illificer", "required": false },
+    { "id": "qs_arms_addon:red_illificer", "required": false }
+  ]
+}

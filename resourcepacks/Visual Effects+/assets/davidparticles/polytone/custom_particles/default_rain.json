@@ -1,0 +1,38 @@
+{
+        "type": "gpu",
+        "texture": "davidparticles:textures/particle/weather/rain_spritesheet.png",
+
+        "initializer":{
+          "red": 0.4353,
+          "green": 0.6471,
+          "blue": 0.8784,
+          "lifetime": "100",
+          "alpha": "0.15",
+          "size": "1.5"
+        },
+        "force_spawn": true,
+        "gravity": 0.1,
+         "fade": [
+          0.4,
+          0.2
+        ],
+        "area": {
+          "size": [
+            6,
+            6,
+            6
+          ],
+          "count": 2
+        },
+
+
+        "frames": 4,
+        "random_sprite": true,
+
+
+        "lit": true,
+        "light_level": 5,
+        "kill_below_heightmap": true,
+        "render_type": "additive_translucent",
+        "rotation_mode": "movement_aligned"
+}

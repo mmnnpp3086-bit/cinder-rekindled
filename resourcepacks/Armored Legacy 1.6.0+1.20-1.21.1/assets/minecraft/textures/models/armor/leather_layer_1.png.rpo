@@ -1,0 +1,7 @@
+{
+	"condition": "defaultLeatherCap.noGoggles",
+	"fallback": [
+		"assets/minecraft/textures/models/armor/respackopts/leather_goggles_off.png",
+		"assets/minecraft/textures/models/armor/respackopts/leather_goggles_on.png"
+	]
+}

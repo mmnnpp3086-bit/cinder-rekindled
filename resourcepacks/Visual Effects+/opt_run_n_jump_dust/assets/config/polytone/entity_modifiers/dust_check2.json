@@ -1,0 +1,12 @@
+{
+   "targets": ["minecraft:player"],
+   "emitters": [
+     {
+       "particle": "davidparticles:jump_dust_emitter",
+       "chance": "1",
+       "x": "0 - o.x() + p.x()", 
+       "z": "0 - o.z() + p.z()",
+       "y": "1.01"
+     }
+     ]
+}

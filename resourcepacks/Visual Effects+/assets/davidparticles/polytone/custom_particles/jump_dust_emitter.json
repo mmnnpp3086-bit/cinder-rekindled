@@ -1,0 +1,30 @@
+{
+        "initializer":{
+          "lifetime": "1000",
+          "alpha": "0",
+          "size": "0.25",
+          "green": "0",
+          "custom": "rand()"
+        },
+        "ticker": {
+            "dx": " PLAYER_X - X",
+            "dy": " (PLAYER_Y - 1.5) - Y",
+            "dz": " PLAYER_Z - Z",
+            "remove_condition": "DISTANCE_SQUARED > 900"
+        },
+        "liquid_affinity": "any",
+        "has_physics": false,
+        "offset": [0, 1.5, 0],
+        "limit": 1,
+
+        "kill_when_not_in_view": false,
+        "render_type": "invisible",
+        "rotation_mode": "look_up",
+        "particle_emitters": [
+     {
+       "particle": "davidparticles:dust_check2_1",
+       "chance": "p.speedSq() > 0.03 && !o.canSeeSky() && !p.onGround() ? 1.0 : 0.0",
+       "y": "0.51"
+     }
+  ]
+}

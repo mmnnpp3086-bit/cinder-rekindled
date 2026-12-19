@@ -1,0 +1,79 @@
+[general]
+	#Enable lowering/tilting guns while sprinting.
+	enabled = true
+	#How fast the weapon moves into/out of the sprint pose (fraction per tick, 0.05 = slow, 1.0 = instant).
+	# Default: 0.2
+	# Range: 0.01 ~ 1.0
+	transitionSpeed = 0.2
+	#Also apply the sprint pose while reloading.
+	whileReloading = false
+	#Per-weapon sprint pose.
+	#Format: "<item id or 'default'> = lower, pitch, yaw, roll, inward, back"
+	#lower/inward/back in blocks, pitch/yaw/roll in degrees.
+	#'default' applies to every gun without its own entry (e.g. guns from addons).
+	weapons = ["default = 0.10, 22, 15, 12, 0.03, 0.0", "irons_artifice:flintlock = 0.14, 38, 8, 10, 0.0, 0.0", "irons_artifice:six_shooter = 0.14, 38, 8, 10, 0.0, 0.0", "irons_artifice:blackpowder_revolver = 0.14, 38, 8, 10, 0.0, 0.0", "irons_artifice:musket = 0.10, 20, 25, 22, 0.08, 0.05", "irons_artifice:arquebus = 0.10, 20, 25, 22, 0.08, 0.05", "irons_artifice:clockwork_rifle = 0.10, 20, 25, 22, 0.08, 0.05", "irons_artifice:blunderbuss = 0.12, 26, 20, 16, 0.05, 0.03"]
+	#Prevent firing guns while sprinting (and while the gun is still mostly lowered).
+	blockFireWhileSprinting = true
+	#Prevent sprinting while a gun is being reloaded.
+	blockSprintWhileReloading = true
+	#Disable view bobbing while any GUI/inventory screen is open (e.g. when moving with InvMove).
+	noBobbingInScreens = true
+	#Spatial GUI: release the camera target lock as soon as the GUI is closed, instead of after the close animation.
+	releaseSpatialGuiLockOnClose = true
+	#Just Zoom: disable the zoom key while holding a gun.
+	blockJustZoomWithGuns = true
+	#Disable the vanilla hand swing (the gun being flung around) when right-clicking blocks/entities with a gun.
+	noGunSwing = true
+
+[jumpPenalty]
+	#CS-style jump penalty: each jump in quick succession is lower than the last.
+	enabled = true
+	#How much jump power is lost per consecutive jump (0.1 = 10%).
+	# Default: 0.1
+	# Range: 0.0 ~ 1.0
+	penaltyPerJump = 0.1
+	#Lowest jump power multiplier the penalty can reach (0.6 = 60% of a normal jump).
+	# Default: 0.6
+	# Range: 0.0 ~ 1.0
+	minMultiplier = 0.6
+	#Seconds without jumping until the penalty is fully reset.
+	# Default: 1.5
+	# Range: 0.05 ~ 60.0
+	resetSeconds = 0.75
+	#How much horizontal jump speed is lost per consecutive jump (0.1 = 10%). 0 disables the speed penalty.
+	# Default: 0.1
+	# Range: 0.0 ~ 1.0
+	speedPenaltyPerJump = 0.25
+	#Lowest horizontal speed multiplier the speed penalty can reach (0.6 = 60%).
+	# Default: 0.6
+	# Range: 0.0 ~ 1.0
+	minSpeedMultiplier = 0.4
+	#Stop sprinting after this many consecutive jumps; sprinting stays blocked until the penalty resets. 0 disables.
+	# Default: 3
+	# Range: 0 ~ 100
+	stopSprintAfterJumps = 4
+
+[thirdPerson]
+	#Lower the gun arm(s) of every player model in third person while that player sprints (client side only).
+	enabled = true
+	#Degrees the holding arm is lowered for one-handed (pistol pose) guns.
+	# Default: 50.0
+	# Range: 0.0 ~ 120.0
+	pistolPitch = 50.0
+	#Degrees both arms are lowered for two-handed (rifle pose) guns.
+	# Default: 40.0
+	# Range: 0.0 ~ 120.0
+	riflePitch = 40.0
+	#Degrees the lowered arm(s) turn toward the body center.
+	# Default: 15.0
+	# Range: -90.0 ~ 90.0
+	inwardYaw = 15.0
+
+[lowerKey]
+	#Iron's attachment key (default G): tap = lower/raise the gun (sprint pose, no firing while lowered),
+	#hold = lower the gun and open the attachment screen (gun stays lowered until you fire).
+	enabled = true
+	#How long the key must be held to open the attachment screen (ticks, 20 = 1 second).
+	# Default: 6
+	# Range: 1 ~ 100
+	holdTicks = 6

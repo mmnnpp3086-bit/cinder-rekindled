@@ -1,0 +1,9 @@
+{
+  "lightDistance": 100.0,
+  "lightBrightness": 0.9,
+  "lightAngle": 0.7,
+  "lightSize": 0.04,
+  "batteryMaxPower": 1800,
+  "batteryDrainIntervalTicks": 20,
+  "batteryDrainAmount": 1
+}

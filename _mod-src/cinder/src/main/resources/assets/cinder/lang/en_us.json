@@ -1,0 +1,22 @@
+{
+  "itemGroup.cinder": "Cinder",
+  "item.cinder.raid_potion": "Raid Potion",
+  "effect.cinder.raid": "Raid",
+  "block.cinder.blue_waystone": "Blue Waystone",
+  "block.cinder.red_waystone": "Red Waystone",
+  "block.cinder.lime_waystone": "Lime Waystone",
+  "block.cinder.orange_waystone": "Orange Waystone",
+  "block.cinder.blue_portstone": "Blue Portstone",
+  "block.cinder.red_portstone": "Red Portstone",
+  "block.cinder.lime_portstone": "Lime Portstone",
+  "block.cinder.orange_portstone": "Orange Portstone",
+  "block.cinder.mid_waystone": "Mid Waystone",
+  "block.cinder.banner_stone": "Banner Stone",
+  "item.cinder.blue_team_banner": "Blue Team Banner",
+  "item.cinder.red_team_banner": "Red Team Banner",
+  "item.cinder.lime_team_banner": "Lime Team Banner",
+  "item.cinder.orange_team_banner": "Orange Team Banner",
+  "item.cinder.enemy_team_banner": "Enemy Banner",
+  "enchantment.cinder.insurance": "Insurance",
+  "enchantment.cinder.insurance.desc": "The item is not dropped on death and stays in your inventory."
+}

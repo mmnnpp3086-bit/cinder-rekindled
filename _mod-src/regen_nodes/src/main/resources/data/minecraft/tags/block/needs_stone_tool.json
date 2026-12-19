@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "regen_nodes:copper_ore",
+    "regen_nodes:deepslate_copper_ore",
+    "regen_nodes:iron_ore",
+    "regen_nodes:deepslate_iron_ore",
+    "regen_nodes:lapis_ore",
+    "regen_nodes:deepslate_lapis_ore"
+  ]
+}

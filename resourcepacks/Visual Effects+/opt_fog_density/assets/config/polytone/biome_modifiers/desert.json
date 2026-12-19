@@ -1,0 +1,7 @@
+{
+  "targets": [
+    "minecraft:desert", "angola_worldgen:angola"
+  ],
+  "fog_radius": "1 - RAIN*0.9 + (RAIN > 0)*(PLAYER_Y < 47)*(RAIN*0.9) - (PLAYER_Y < 47)*0.35 - (PLAYER_Y <= -54)*0.4*(SKY_LIGHT == 0)",
+  "fog_fade": "(1.1 + (RENDER_DISTANCE/64)*0.5 + RAIN*0.25 - (RAIN > 0)*(PLAYER_Y < 47)*(RAIN*0.25) - (PLAYER_Y < 47)*0.1)*(7.5 + (RENDER_DISTANCE/64*2.5))"
+}

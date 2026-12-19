@@ -1,0 +1,21 @@
+{
+  "type": "gpu",
+  "texture": "davidparticles:textures/particle/fog/fog_1.png",
+  "shader": "davidparticles:fog_gpu",
+
+  "limit": 512,
+  "render_type": "translucent",
+  "light_level": 1,
+
+  "initializer": {
+    "lifetime": "100 + r.rand() * 80",
+    "size": 4.0,
+    "alpha": 0.1,
+    "roll": "r.rand() * 6.28",
+    "custom": "r.rand()",
+
+    "red": 1.0,
+    "green": 1.0,
+    "blue": 1.0
+  }
+}

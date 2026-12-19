@@ -1,0 +1,20 @@
+{
+  "targets": [
+    "minecraft:grass_block",
+    "minecraft:water",
+    "minecraft:mud"
+  ],
+  "particle_emitters": [
+    {
+      "particle": "davidparticles:swamp_rain",
+      "chance": "g.rain() == 0 ? 0.005 : 0.0",
+      "x": "r.rand() - 0.5",
+      "z": "r.rand() - 0.5",
+      "y": "19.5",
+      "biomes": [
+        "minecraft:swamp",
+        "minecraft:mangrove_swamp"
+      ]
+    }
+  ]
+}

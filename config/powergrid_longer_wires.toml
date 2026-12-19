@@ -1,0 +1,27 @@
+#Maximum wire lengths for Create: Power Grid.
+#Valid range: 1-4096 blocks.
+#Default ranges provided by Longer Wires.
+#Maximum length of Copper Wire.
+# Default: 32
+# Range: 1 ~ 4096
+copper_wire = 32
+#Maximum length of Insulated Copper Wire.
+# Default: 24
+# Range: 1 ~ 4096
+insulated_copper_wire = 24
+#Maximum length of Iron Wire.
+# Default: 128
+# Range: 1 ~ 4096
+iron_wire = 128
+#Maximum length of Golden Wire.
+# Default: 20
+# Range: 1 ~ 4096
+golden_wire = 20
+#Maximum length of Copper Cord.
+# Default: 24
+# Range: 1 ~ 4096
+copper_cord = 24
+#Maximum length of String Light Cord.
+# Default: 24
+# Range: 1 ~ 4096
+string_light_cord = 24

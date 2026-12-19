@@ -1,0 +1,42 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "${mod_id}"
+version = "${mod_version}"
+displayName = "Angola Worldgen"
+description = '''World type "Angola": a very flat, dried-out desert plain on granite with a cracked-mud surface pattern and Regions Unexplored desert plants.'''
+
+[[mixins]]
+config = "${mod_id}.mixins.json"
+
+[[dependencies.${mod_id}]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.21.2)"
+ordering = "NONE"
+side = "BOTH"
+
+# Plants come from Regions Unexplored; without it they are simply skipped.
+[[dependencies.${mod_id}]]
+modId = "regions_unexplored"
+type = "optional"
+versionRange = "*"
+ordering = "NONE"
+side = "BOTH"
+
+# Client mixins make Atmospherics treat the Angola biome as desert; skipped without it.
+[[dependencies.${mod_id}]]
+modId = "atmospherics"
+type = "optional"
+versionRange = "*"
+ordering = "NONE"
+side = "CLIENT"

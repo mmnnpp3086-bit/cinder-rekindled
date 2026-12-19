@@ -1,0 +1,202 @@
+[doors]
+	#Locked doors can't be broken by players in survival. Pick the lock first.
+	protect_locked_doors = true
+	#Picking a door's lock swings the door open. Otherwise it stays shut, unlocked.
+	open_when_picked = false
+
+[chests]
+	#Locked chests can't be broken by players in survival. Pick the lock first.
+	protect_locked_chests = true
+	#Picking a chest's lock opens the chest for the picker once the minigame closes.
+	open_when_picked = false
+
+[lockpicking]
+	#Taking damage ends the lockpicking minigame.
+	interrupt_on_damage = true
+	#Picking needs you up close: from near enough, you step in front of the lock and face it
+	#before the minigame opens. Off: pick from anywhere you can reach.
+	walk_to_lock = true
+	#How far, in blocks, you may be from where you'd stand to pick and still step there yourself.
+	#Further away, you're told to get closer.
+	# Default: 1.0
+	# Range: 0.0 ~ 4.0
+	walk_distance = 1.0
+
+	[lockpicking.very_easy]
+		#Width in degrees of the pick position that opens the lock. The pick sweeps 180 degrees.
+		# Default: 36.0
+		# Range: 0.5 ~ 180.0
+		sweet_spot_degrees = 36.0
+		#Width in degrees of the zone either side of the sweet spot where the lock turns part way.
+		# Default: 40.0
+		# Range: 0.0 ~ 180.0
+		partial_zone_degrees = 40.0
+		#Seconds of full force on a jammed lock before the pick snaps. A light touch lasts longer.
+		# Default: 3.0
+		# Range: 0.05 ~ 60.0
+		pick_break_seconds = 3.0
+
+	[lockpicking.easy]
+		#Width in degrees of the pick position that opens the lock. The pick sweeps 180 degrees.
+		# Default: 24.0
+		# Range: 0.5 ~ 180.0
+		sweet_spot_degrees = 24.0
+		#Width in degrees of the zone either side of the sweet spot where the lock turns part way.
+		# Default: 32.0
+		# Range: 0.0 ~ 180.0
+		partial_zone_degrees = 32.0
+		#Seconds of full force on a jammed lock before the pick snaps. A light touch lasts longer.
+		# Default: 2.2
+		# Range: 0.05 ~ 60.0
+		pick_break_seconds = 2.2
+
+	[lockpicking.average]
+		#Width in degrees of the pick position that opens the lock. The pick sweeps 180 degrees.
+		# Default: 15.0
+		# Range: 0.5 ~ 180.0
+		sweet_spot_degrees = 15.0
+		#Width in degrees of the zone either side of the sweet spot where the lock turns part way.
+		# Default: 26.0
+		# Range: 0.0 ~ 180.0
+		partial_zone_degrees = 26.0
+		#Seconds of full force on a jammed lock before the pick snaps. A light touch lasts longer.
+		# Default: 1.6
+		# Range: 0.05 ~ 60.0
+		pick_break_seconds = 1.6
+
+	[lockpicking.hard]
+		#Width in degrees of the pick position that opens the lock. The pick sweeps 180 degrees.
+		# Default: 9.0
+		# Range: 0.5 ~ 180.0
+		sweet_spot_degrees = 9.0
+		#Width in degrees of the zone either side of the sweet spot where the lock turns part way.
+		# Default: 20.0
+		# Range: 0.0 ~ 180.0
+		partial_zone_degrees = 20.0
+		#Seconds of full force on a jammed lock before the pick snaps. A light touch lasts longer.
+		# Default: 1.1
+		# Range: 0.05 ~ 60.0
+		pick_break_seconds = 1.1
+
+	[lockpicking.very_hard]
+		#Width in degrees of the pick position that opens the lock. The pick sweeps 180 degrees.
+		# Default: 5.0
+		# Range: 0.5 ~ 180.0
+		sweet_spot_degrees = 5.0
+		#Width in degrees of the zone either side of the sweet spot where the lock turns part way.
+		# Default: 14.0
+		# Range: 0.0 ~ 180.0
+		partial_zone_degrees = 14.0
+		#Seconds of full force on a jammed lock before the pick snaps. A light touch lasts longer.
+		# Default: 0.75
+		# Range: 0.05 ~ 60.0
+		pick_break_seconds = 0.75
+
+[kicking]
+	#Players can kick doors (default key G).
+	enabled = true
+	#Ticks between kicks. The kick animation lasts 14.
+	# Default: 16
+	# Range: 14 ~ 200
+	cooldown_ticks = 16
+	#How far in blocks, along the ground, a door can be from the kicker.
+	# Default: 1.0
+	# Range: 0.5 ~ 6.0
+	reach = 1.0
+
+	[kicking.very_easy]
+		#Kicks that break this lock and burst the door open. 0: the lock can't be kicked in.
+		# Default: 1
+		# Range: 0 ~ 100
+		kicks_to_break = 1
+
+	[kicking.easy]
+		#Kicks that break this lock and burst the door open. 0: the lock can't be kicked in.
+		# Default: 2
+		# Range: 0 ~ 100
+		kicks_to_break = 2
+
+	[kicking.average]
+		#Kicks that break this lock and burst the door open. 0: the lock can't be kicked in.
+		# Default: 3
+		# Range: 0 ~ 100
+		kicks_to_break = 3
+
+	[kicking.hard]
+		#Kicks that break this lock and burst the door open. 0: the lock can't be kicked in.
+		# Default: 0
+		# Range: 0 ~ 100
+		kicks_to_break = 0
+
+	[kicking.very_hard]
+		#Kicks that break this lock and burst the door open. 0: the lock can't be kicked in.
+		# Default: 0
+		# Range: 0 ~ 100
+		kicks_to_break = 0
+
+#Player locks: fitting one hands you its key (or, with a cut key in your off hand, takes that key, so one
+#key works several locks). Blank keys are crafted, and a cut key with blank keys copies it.
+[keys]
+	#INVENTORY: carrying the key lets you through a locked player lock; sneak and use it with the key
+	#in hand to leave it unlocked, or lock it again. RIGHT_CLICK: use the lock with the key in hand to
+	#unlock it, and again to lock it; carrying the key does nothing on its own.
+	#Allowed Values: INVENTORY, RIGHT_CLICK
+	mode = "INVENTORY"
+	#How hard a player lock is to pick, and to kick in (from the lockpicking and kicking settings).
+	#Allowed Values: VERY_EASY, EASY, AVERAGE, HARD, VERY_HARD
+	player_lock_difficulty = "AVERAGE"
+	#Someone carrying the key can break a door or chest their locked player lock protects.
+	key_holders_break = true
+
+#Locks on doors and chests in newly generated chunks. Lock lists are weights such as
+#"copper:4, iron:2, hard:1": a material (copper, iron, gold, diamond, netherite, modern) or a
+#difficulty (very_easy, easy, average, hard, very_hard, meaning any material of it), each with a weight.
+[generation]
+	#Generate locks at all.
+	enabled = true
+	#Chance, 0 to 1, that a door gets a lock when no structure rule says otherwise.
+	# Default: 0.1
+	# Range: 0.0 ~ 1.0
+	door_chance = 0.1
+	#Chance, 0 to 1, that a chest gets a lock when no structure or loot table rule says otherwise.
+	# Default: 0.1
+	# Range: 0.0 ~ 1.0
+	chest_chance = 0.1
+	#Chests with no loot (no loot table and nothing inside) can get a lock too.
+	lock_empty_chests = false
+	#Which locks generate when no structure or loot table rule says otherwise.
+	locks = ["copper:4", "gold:3", "iron:3", "diamond:1"]
+	#Rules for doors and chests inside structures, the first match winning:
+	#"<structure> | doors=<chance> | chests=<chance> | locks=<weights>". The structure is an id,
+	#an id with * wildcards, or #tag. Leave a part out to use the global value for it.
+	structures = ["#minecraft:village | doors=0.1 | chests=0.25 | locks=copper:4, gold:2, iron:2", "minecraft:stronghold | doors=0.4 | chests=0.5 | locks=iron:3, gold:2, diamond:1", "minecraft:mansion | doors=0.5 | chests=0.6 | locks=iron:2, diamond:2, modern:1", "minecraft:pillager_outpost | chests=0.6 | locks=iron:3, diamond:1", "minecraft:igloo | chests=0.5 | locks=copper:2, iron:1", "minecraft:fortress | chests=0.3 | locks=gold:2, iron:2", "minecraft:bastion_remnant | chests=0.4 | locks=gold:3, netherite:1", "minecraft:ancient_city | chests=0.5 | locks=diamond:2, netherite:1", "minecraft:end_city | chests=0.5 | locks=diamond:2, netherite:1"]
+	#Rules for chests by loot table, the first match winning and overriding structure rules:
+	#"<loot table> | chance=<chance> | locks=<weights>". The loot table is an id or an id with * wildcards.
+	loot_tables = ["minecraft:chests/end_city_treasure | chance=0.7 | locks=diamond:1, netherite:1", "minecraft:chests/bastion_treasure | chance=0.8 | locks=netherite:1", "minecraft:chests/woodland_mansion | locks=diamond:1, modern:1", "minecraft:chests/simple_dungeon | chance=0.25"]
+
+	#Pick a chest's lock difficulty from how good its loot is, rolled ahead from its loot table. The lock
+	#is the one of that difficulty in the chest's lock weights, or copper, gold, iron, diamond or netherite
+	#if the weights have none of it.
+	[generation.loot_quality]
+		#Use loot quality for chests with loot: a loot table, or items already inside.
+		enabled = false
+		#Loot score from which chests get a easy lock.
+		# Default: 4.0
+		# Range: 0.0 ~ 100000.0
+		easy = 4.0
+		#Loot score from which chests get a average lock.
+		# Default: 10.0
+		# Range: 0.0 ~ 100000.0
+		average = 10.0
+		#Loot score from which chests get a hard lock.
+		# Default: 22.0
+		# Range: 0.0 ~ 100000.0
+		hard = 22.0
+		#Loot score from which chests get a very_hard lock.
+		# Default: 45.0
+		# Range: 0.0 ~ 100000.0
+		very_hard = 45.0
+		#What items are worth, per item, the first match winning: "<item>=<value>", where the item
+		#is an id, an id with * wildcards, or #tag. Other items are worth 0.05 if common, 1 if uncommon, 3 if
+		#rare and 8 if epic, and every enchantment level adds 1.
+		item_values = ["minecraft:netherite_block=180", "minecraft:netherite_ingot=20", "minecraft:netherite_*=24", "minecraft:ancient_debris=8", "minecraft:enchanted_golden_apple=30", "minecraft:elytra=60", "minecraft:totem_of_undying=20", "minecraft:heart_of_the_sea=15", "minecraft:diamond_block=36", "minecraft:diamond=4", "minecraft:diamond_*=6", "minecraft:emerald_block=13", "minecraft:emerald=1.5", "minecraft:gold_block=9", "minecraft:gold_ingot=1", "minecraft:golden_apple=5", "minecraft:iron_block=4.5", "minecraft:iron_ingot=0.5", "minecraft:echo_shard=3", "minecraft:name_tag=3", "minecraft:saddle=3", "#minecraft:music_discs=6", "minecraft:*_smithing_template=4"]

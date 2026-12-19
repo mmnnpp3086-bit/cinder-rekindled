@@ -1,0 +1,16 @@
+filename = 'firelight-neoforge-1.0.3-mc1.21-1.21.1.jar'
+name = 'Firelight - Flickering Torches, Campfires & Other Fires'
+side = 'client'
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-mc-versions = [ '1.21', '1.21.1' ]
+x-prismlauncher-release-type = 'release'
+
+[download]
+hash = '383d5b6d49174076df25a60298c805140dbf373f'
+hash-format = 'sha1'
+mode = 'metadata:curseforge'
+url = ''
+
+[update.curseforge]
+file-id = 9482916
+project-id = 1744339

@@ -1,0 +1,9 @@
+{
+   "targets": ["minecraft:player"],
+   "emitters": [
+    {
+       "particle": "davidparticles:desert_weather_emitter",
+       "chance": "((o.biome() == 'minecraft:desert' || o.biome() == 'angola_worldgen:angola' || o.biome() == 'minecraft:badlands' || o.biome() == 'minecraft:eroded_badlands' || o.biome() == 'minecraft:wooded_badlands' || o.biome() == 'minecraft:savanna' || o.biome() == 'minecraft:savanna_plateau' || o.biome() == 'minecraft:windswept_savanna')) ? 1 : 0"
+     }
+    ] 
+}

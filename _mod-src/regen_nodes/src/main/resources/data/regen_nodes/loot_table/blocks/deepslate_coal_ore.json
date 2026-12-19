@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        { "type": "minecraft:loot_table", "value": "minecraft:blocks/deepslate_coal_ore" }
+      ]
+    }
+  ],
+  "random_sequence": "regen_nodes:blocks/deepslate_coal_ore"
+}

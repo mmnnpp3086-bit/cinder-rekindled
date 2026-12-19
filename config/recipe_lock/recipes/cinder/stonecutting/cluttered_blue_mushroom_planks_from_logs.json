@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cluttered"
+    }
+  ],
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "cluttered:blue_mushroom_log"
+  },
+  "result": {
+    "id": "cluttered:blue_mushroom_planks",
+    "count": 4
+  }
+}

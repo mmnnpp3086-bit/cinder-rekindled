@@ -1,0 +1,43 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.+'
+}
+
+version = mod_version
+group = 'local.qsarmstweaks'
+
+base {
+    archivesName = mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = neo_version
+
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+dependencies {
+    compileOnly files('../../mods/qs_arms_addon-1.3.0.jar')
+    compileOnly files('../../mods/irons_artifice-1.21.1-1.2.0-3slots.jar', '../../mods/irons_lib-1.21.1-2.4.0.jar')
+    compileOnly files('../../mods/geckolib-neoforge-1.21.1-4.9.4.jar')
+    // Create Aeronautics / Sable (Schiffe): Kugel-Kollision + Streuung auf Schiffen
+    compileOnly files('../../mods/sable-neoforge-1.21.1-2.0.6.jar', 'libs/sable-companion-common-1.21.1-1.6.0.jar')
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+processResources {
+    def props = [mod_id: mod_id, mod_version: mod_version]
+    inputs.properties props
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand props
+    }
+}

@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "defaultConfig": {
+    "sneakHeight": 0.6,
+    "sprintHeight": 1.25,
+    "stepMode": "false",
+    "stepHeight": 1.25
+  },
+  "worlds": {
+    "world:Cinder Angola": {
+      "sneakHeight": 0.6,
+      "sprintHeight": 1.25,
+      "stepMode": "step",
+      "stepHeight": 1.25
+    },
+    "world:New Angola (1)": {
+      "sneakHeight": 0.6,
+      "sprintHeight": 1.25,
+      "stepMode": "step",
+      "stepHeight": 1.25
+    },
+    "world:New World": {
+      "sneakHeight": 0.6,
+      "sprintHeight": 1.25,
+      "stepMode": "step",
+      "stepHeight": 1.25
+    },
+    "world:New World (1)": {
+      "sneakHeight": 0.6,
+      "sprintHeight": 1.25,
+      "stepMode": "step",
+      "stepHeight": 1.25
+    },
+    "world:Angola": {
+      "sneakHeight": 0.6,
+      "sprintHeight": 1.25,
+      "stepMode": "step",
+      "stepHeight": 1.25
+    },
+    "world:§aMosslorn v4.0_java 1.21+": {
+      "sneakHeight": 0.6,
+      "sprintHeight": 1.25,
+      "stepMode": "step",
+      "stepHeight": 1.25
+    },
+    "world:Angola (1)": {
+      "sneakHeight": 0.6,
+      "sprintHeight": 1.25,
+      "stepMode": "step",
+      "stepHeight": 1.25
+    },
+    "world:New Angola": {
+      "sneakHeight": 0.6,
+      "sprintHeight": 1.25,
+      "stepMode": "step",
+      "stepHeight": 1.25
+    },
+    "server:Minecraft Server": {
+      "sneakHeight": 0.6,
+      "sprintHeight": 1.25,
+      "stepMode": "step",
+      "stepHeight": 1.25
+    }
+  }
+}

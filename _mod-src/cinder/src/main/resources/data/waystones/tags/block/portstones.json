@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "cinder:blue_portstone",
+    "cinder:red_portstone",
+    "cinder:lime_portstone",
+    "cinder:orange_portstone"
+  ]
+}

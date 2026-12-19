@@ -1,0 +1,40 @@
+{
+  "type": "gpu",
+  "texture": "davidparticles:textures/particle/weather/rain_spritesheet.png",
+  "shader": "davidparticles:rain_gpu",
+
+  "limit": 32768,
+  "render_type": "additive_translucent",
+  "light_level": 5,
+
+  "initializer": {
+    "lifetime": "40",
+    "alpha": "0.05",
+    "size": "1.5",
+    "custom": "r.rand()"
+  },
+
+  "force_spawn": true,
+
+  "area": {
+          "size": [
+            6,
+            6,
+            6
+          ],
+          "count": 3
+        },
+
+  "fade": [0.125, 0.0],
+
+  "frames": 4,
+  "random_sprite": true,
+
+  "kill_below_heightmap": true,
+
+  "uniforms": {
+    "RainStrength": "g.rain()",
+    "PlayerRelativeX": "p.x() - c.x()",
+    "PlayerRelativeZ": "p.z() - c.z()"
+  }
+}

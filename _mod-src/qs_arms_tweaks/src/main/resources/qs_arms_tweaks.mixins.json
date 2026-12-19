@@ -1,0 +1,28 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "local.qsarmstweaks.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "GunplayManagerMixin",
+    "GunItemBarMixin",
+    "GunProfileCapacityMixin",
+    "MovementSpreadMixin",
+    "ClockworkPauseMixin",
+    "QsBulletClipMixin",
+    "ShipSpreadMixin",
+    "ScattershotModifierMixin",
+    "ValueStackModifierMixin"
+  ],
+  "client": [
+    "GunArmPosesMixin",
+    "GunInHandRendererMixin",
+    "ItemInHandLayerMixin",
+    "PlayerRendererMixin",
+    "GunItemWearTooltipMixin",
+    "ModifierItemWearTooltipMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

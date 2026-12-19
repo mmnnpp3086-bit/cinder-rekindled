@@ -1,0 +1,7 @@
+{
+	"condition": "defaultIronHelmet.noVisor",
+	"fallback": [
+		"assets/armored_legacy/textures/item/armor/respackopts/iron_visor_up.png",
+		"assets/armored_legacy/textures/item/armor/respackopts/iron_visor_down.png"
+	]
+}

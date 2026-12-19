@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "": { "model": "regen_nodes:block/depleted_diamond_ore" }
+  }
+}

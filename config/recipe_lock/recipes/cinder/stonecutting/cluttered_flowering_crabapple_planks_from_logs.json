@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cluttered"
+    }
+  ],
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "cluttered:flowering_crabapple_log"
+  },
+  "result": {
+    "id": "cluttered:flowering_crabapple_planks",
+    "count": 4
+  }
+}

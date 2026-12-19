@@ -1,0 +1,6 @@
+{
+  "targets": [
+    "minecraft:desert", "angola_worldgen:angola"
+  ],
+  "water_fog_color": "1c7a6f"
+}

@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "regions_unexplored"
+    }
+  ],
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "regions_unexplored:baobab_logs"
+  },
+  "result": {
+    "id": "regions_unexplored:baobab_planks",
+    "count": 4
+  }
+}

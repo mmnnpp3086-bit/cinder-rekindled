@@ -1,0 +1,7 @@
+{
+  "configVersion": 1,
+  "booleans": {
+    "touchnmotion.enabled": true
+  },
+  "numbers": {}
+}

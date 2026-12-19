@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "cinder:blue_waystone",
+    "cinder:red_waystone",
+    "cinder:lime_waystone",
+    "cinder:orange_waystone"
+  ]
+}

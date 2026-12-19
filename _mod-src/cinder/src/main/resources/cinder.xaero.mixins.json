@@ -1,0 +1,16 @@
+{
+  "required": false,
+  "minVersion": "0.8.5",
+  "package": "local.cinder.mixin.xaero",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "XaeroConfigLockMixin",
+    "XaeroWaypointColorMixin",
+    "XaeroWorldWaypointIconMixin",
+    "XaeroMapWaypointIconMixin",
+    "XaeroWaystoneSupportMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

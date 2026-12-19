@@ -1,0 +1,15 @@
+{
+  "pack": {
+    "description": "§b§lFluid & Foolish§r brings §b§lSilly Moves§r back\non §e§lPunchy API§r, Move fluid, act foolish!",
+    "pack_format": 15,
+    "supported_formats": [
+      15,
+      97
+    ],
+    "min_format": 15,
+    "max_format": [
+      97,
+      1
+    ]
+  }
+}

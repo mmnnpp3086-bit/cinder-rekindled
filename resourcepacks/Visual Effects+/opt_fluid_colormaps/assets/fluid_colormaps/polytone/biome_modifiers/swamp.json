@@ -1,0 +1,7 @@
+{
+  "targets": [
+    "minecraft:swamp",
+    "minecraft:mangrove_swamp"
+  ],
+  "water_fog_color": "20362d"
+}

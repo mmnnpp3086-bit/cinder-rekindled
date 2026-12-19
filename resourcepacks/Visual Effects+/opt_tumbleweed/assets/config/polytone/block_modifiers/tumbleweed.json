@@ -1,0 +1,16 @@
+{
+   "targets": ["minecraft:sand", "minecraft:red_sand"],
+   "particle_emitters": [
+     {
+       "particle": "davidparticles:tumbleweed",
+       "chance": "(1/8000 + g.rain()/8000)",
+       "x": "r.rand() - 0.5", 
+       "z": "r.rand() - 0.5",
+       "y": "1",
+       "biomes": ["minecraft:desert", "angola_worldgen:angola",
+                  "minecraft:badlands",
+                  "minecraft:eroded_badlands",
+                  "minecraft:wooded_badlands"]
+     }
+     ]
+}

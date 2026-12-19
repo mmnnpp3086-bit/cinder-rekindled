@@ -1,0 +1,65 @@
+{
+	"parent": "armored_legacy:item/armor/iron_chestplate",
+	"overrides": [
+		{
+			"predicate": {
+				"trim_type": 0.1
+			},
+			"model": "armored_legacy:item/armor/trimmed/iron_chestplate_quartz"
+		},
+		{
+			"predicate": {
+				"trim_type": 0.2
+			},
+			"model": "armored_legacy:item/armor/trimmed/iron_chestplate_iron_darker"
+		},
+		{
+			"predicate": {
+				"trim_type": 0.3
+			},
+			"model": "armored_legacy:item/armor/trimmed/iron_chestplate_netherite"
+		},
+		{
+			"predicate": {
+				"trim_type": 0.4
+			},
+			"model": "armored_legacy:item/armor/trimmed/iron_chestplate_redstone"
+		},
+		{
+			"predicate": {
+				"trim_type": 0.5
+			},
+			"model": "armored_legacy:item/armor/trimmed/iron_chestplate_copper"
+		},
+		{
+			"predicate": {
+				"trim_type": 0.6
+			},
+			"model": "armored_legacy:item/armor/trimmed/iron_chestplate_gold"
+		},
+		{
+			"predicate": {
+				"trim_type": 0.7
+			},
+			"model": "armored_legacy:item/armor/trimmed/iron_chestplate_emerald"
+		},
+		{
+			"predicate": {
+				"trim_type": 0.8
+			},
+			"model": "armored_legacy:item/armor/trimmed/iron_chestplate_diamond"
+		},
+		{
+			"predicate": {
+				"trim_type": 0.9
+			},
+			"model": "armored_legacy:item/armor/trimmed/iron_chestplate_lapis"
+		},
+		{
+			"predicate": {
+				"trim_type": 1.0
+			},
+			"model": "armored_legacy:item/armor/trimmed/iron_chestplate_amethyst"
+		}
+	]
+}

@@ -1,0 +1,31 @@
+[ModifierAugmentation]
+	#Maximum number of compatible guns shown while holding Shift over an augmentation kit.
+	# Default: 10
+	# Range: 1 ~ 30
+	maxDisplayedAugmentableGuns = 10
+
+[ExcavationModifier]
+	#Maximum number of excavated blocks producing debris per impact, nearest to the impact first. 0 disables debris; -1 plays all.
+	# Default: 32
+	# Range: > -1
+	particleBlockLimit = 32
+	#Maximum number of excavated blocks producing break sounds per impact, nearest to the impact first. 0 disables break sounds; -1 plays all. Blackpowder explosion sounds are unaffected.
+	# Default: 4
+	# Range: > -1
+	soundBlockLimit = 4
+
+[StandingSnipeModifier]
+	#Play a sound when Standing Snipe becomes ready while its HUD is visible.
+	playReadySound = true
+	#Standing Snipe ready sound volume multiplier. 1.0 is the default volume.
+	# Default: 1.0
+	# Range: 0.0 ~ 5.0
+	readySoundVolume = 1.0
+
+[EnchantedMagazineModifier]
+	#Show the Enchanted Magazine reserve row and adjust the empty-magazine flash for usable reserve ammo.
+	showReserveHud = true
+	#Vertical offset of the Enchanted Magazine reserve row in GUI pixels. Positive values move it down.
+	# Default: 0
+	# Range: > -2147483648
+	reserveHudYOffset = 0

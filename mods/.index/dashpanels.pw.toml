@@ -1,0 +1,16 @@
+filename = 'dashpanels-2.1+neoforge1.21.1.jar'
+name = 'Dashpanels'
+side = 'both'
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-mc-versions = [ '1.21.1' ]
+x-prismlauncher-release-type = 'release'
+
+[download]
+hash = '2d8b1f07b0ef3f24610324ec3e594edf356b8f36'
+hash-format = 'sha1'
+mode = 'metadata:curseforge'
+url = ''
+
+[update.curseforge]
+file-id = 8592505
+project-id = 1585610

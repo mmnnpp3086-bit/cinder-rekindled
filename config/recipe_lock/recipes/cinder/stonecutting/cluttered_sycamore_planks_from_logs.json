@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cluttered"
+    }
+  ],
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "cluttered:sycamore_log"
+  },
+  "result": {
+    "id": "cluttered:sycamore_planks",
+    "count": 4
+  }
+}

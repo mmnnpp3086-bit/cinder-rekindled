@@ -1,0 +1,117 @@
+"Max Stamina" = 20.0
+#Every Tick
+"Regen Stamina" = 0.125
+
+	[Mods."Combat Roll"]
+		Enabled = true
+		#Every Roll
+		"Stamina Cost" = 3.7
+		"Stamina Regen Cooldown" = 35.0
+
+			[Mods."Combat Roll"."Enchantment Endurance"."Level 1"]
+				"Stamina Cost" = 2.8
+
+			[Mods."Combat Roll"."Enchantment Endurance"."Level 2"]
+				"Stamina Cost" = 1.9
+
+			[Mods."Combat Roll"."Enchantment Endurance"."Level 3"]
+				"Stamina Cost" = 1.1
+
+	[Effects.Slowness]
+		Enabled = true
+		Level = 1.0
+
+	[Effects.Weakness]
+		Enabled = true
+		Level = 0.0
+
+	[Effects."Mining Fatigue"]
+		Enabled = true
+		Level = 1.0
+
+	[Actions.Sprinting]
+		Enabled = true
+		#Every Tick
+		"Stamina Cost" = 0.045
+		#Every Tick
+		"Stamina Regen Cooldown" = 35.0
+
+			[Actions.Sprinting."Enchantment Endurance"."Level 1"]
+				"Stamina Cost" = 0.028
+
+			[Actions.Sprinting."Enchantment Endurance"."Level 2"]
+				"Stamina Cost" = 0.02
+
+			[Actions.Sprinting."Enchantment Endurance"."Level 3"]
+				"Stamina Cost" = 0.009
+
+	[Actions.Jump]
+		Enabled = true
+		#Every Jump
+		"Stamina Cost" = 0.35
+		#Jump Cooldown When Tired
+		"Jump Cooldown" = 20.0
+		#Every Jump
+		"Stamina Regen Cooldown" = 35.0
+
+		[Actions.Jump."Sprinting Jump"]
+			Enabled = true
+			#Every Jump When Sprinting
+			"Stamina Cost" = 0.2
+
+			[Actions.Jump."Enchantment Endurance"."Level 1"]
+				#Every Jump
+				"Stamina Cost" = 0.24
+
+				[Actions.Jump."Enchantment Endurance"."Level 1"."Sprinting Jump"]
+					#Every Jump When Sprinting
+					"Stamina Cost" = 0.12
+
+			[Actions.Jump."Enchantment Endurance"."Level 2"]
+				#Every Jump
+				"Stamina Cost" = 0.19
+
+				[Actions.Jump."Enchantment Endurance"."Level 2"."Sprinting Jump"]
+					#Every Jump When Sprinting
+					"Stamina Cost" = 0.09
+
+			[Actions.Jump."Enchantment Endurance"."Level 3"]
+				#Every Jump
+				"Stamina Cost" = 0.11
+
+				[Actions.Jump."Enchantment Endurance"."Level 3"."Sprinting Jump"]
+					#Every Jump When Sprinting
+					"Stamina Cost" = 0.03
+
+	[Actions."Destroyed Block"]
+		Enabled = true
+		"Stamina Cost" = 1.1
+		"Default Stamina Regen Cooldown" = 30.0
+
+			[Actions."Destroyed Block".Blocks."Ancient Debris"]
+				Enabled = true
+				"Stamina Cost" = 24.25
+				"Stamina Regen Cooldown" = 70.0
+
+			[Actions."Destroyed Block".Blocks.Plants]
+				Enabled = true
+				"Stamina Cost" = 0.5
+				"Stamina Regen Cooldown" = 12.0
+
+			[Actions."Destroyed Block".Blocks."Non Solid Blocks"]
+				"Stamina Cost" = 0.6
+				"Stamina Regen Cooldown" = 25.0
+
+	[Actions."Hitted Entity"]
+		Enabled = true
+		#Every Hit
+		"Stamina Cost" = 1.4
+		#Every Hit
+		"Stamina Regen Cooldown" = 35.0
+
+	[Actions."Crited Entity"]
+		Enabled = true
+		#Every Crit
+		"Stamina Cost" = 0.85
+		#Every Crit
+		"Stamina Regen Cooldown" = 35.0

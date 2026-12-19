@@ -1,0 +1,27 @@
+{
+  "targets": [
+    "minecraft:the_nether"
+  ],
+  "no_weather_fog_darken": true,
+  "no_weather_sky_darken": true,
+  "fog_colormap": {
+    "biomes": {
+      "minecraft:basalt_deltas": "b8aba7",
+      "minecraft:crimson_forest": "bf2626",
+      "minecraft:nether_wastes": "80160d",
+      "minecraft:soul_sand_valley": "0a9da3",
+      "minecraft:warped_forest": "4cb1a8"
+    },
+    "default": "davidparticles:colormap_nether_n_end_fog"
+  },
+  "sky_colormap": {
+    "biomes": {
+      "minecraft:basalt_deltas": "b8aba7",
+      "minecraft:crimson_forest": "bf2626",
+      "minecraft:nether_wastes": "80160d",
+      "minecraft:soul_sand_valley": "0a9da3",
+      "minecraft:warped_forest": "4cb1a8"
+    },
+    "default": "davidparticles:colormap_nether_n_end_fog"
+  }
+}

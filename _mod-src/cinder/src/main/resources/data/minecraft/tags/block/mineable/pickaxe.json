@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "cinder:blue_waystone",
+    "cinder:red_waystone",
+    "cinder:lime_waystone",
+    "cinder:orange_waystone",
+    "cinder:blue_portstone",
+    "cinder:red_portstone",
+    "cinder:lime_portstone",
+    "cinder:orange_portstone",
+    "cinder:mid_waystone",
+    "cinder:banner_stone"
+  ]
+}

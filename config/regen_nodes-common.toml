@@ -1,0 +1,10 @@
+[ores]
+	#Seconds a depleted ore stays stone/deepslate/netherrack before it regenerates.
+	#Note: the timer only runs while the chunk is loaded.
+	# Default: 60
+	# Range: 1 ~ 86400
+	cooldownSeconds = 60
+	#How often a regenerating ore can be mined in survival/adventure before it is depleted.
+	# Default: 3
+	# Range: 1 ~ 16
+	minesBeforeDepleted = 3

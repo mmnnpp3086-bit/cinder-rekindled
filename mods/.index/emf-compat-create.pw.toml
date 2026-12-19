@@ -1,0 +1,16 @@
+filename = 'emf_compat_create_neoforge_1.21.1_2.1.1.jar'
+name = 'EMF Compat: Create'
+side = 'client'
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-mc-versions = [ '1.21.1' ]
+x-prismlauncher-release-type = 'release'
+
+[download]
+hash = '53d602150942c5c2460892795fae04b70927028f'
+hash-format = 'sha1'
+mode = 'metadata:curseforge'
+url = ''
+
+[update.curseforge]
+file-id = 9524683
+project-id = 1605167

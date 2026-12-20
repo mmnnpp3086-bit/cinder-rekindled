@@ -35,6 +35,8 @@ public class Cinder {
         NeoForge.EVENT_BUS.addListener(GameManager::onIncomingDamage);
         NeoForge.EVENT_BUS.addListener(ZoneCommand::register);
         BannerEvents.register();
+        BellAlarm.register();
+        EnderPearlCompass.register();
         NoBlockDrops.register();
         LootTableOnlyDrops.register();
         Insurance.register();
@@ -74,6 +76,7 @@ public class Cinder {
                 .playToClient(CameraLockPayload.TYPE, CameraLockPayload.CODEC, CameraLockPayload::handle)
                 .playToClient(WaystoneCooldownPayload.TYPE, WaystoneCooldownPayload.CODEC, WaystoneCooldownPayload::handle)
                 .playToClient(DirectionalSoundPayload.TYPE, DirectionalSoundPayload.CODEC, DirectionalSoundPayload::handle)
+                .playToClient(BellGlowPayload.TYPE, BellGlowPayload.CODEC, BellGlowPayload::handle)
                 .playToClient(WireGonePayload.TYPE, WireGonePayload.CODEC, WireGonePayload::handle)
                 .playToClient(BannerStonesPayload.TYPE, BannerStonesPayload.CODEC, BannerStonesPayload::handle)
                 .playToClient(TrialSpawnerWaypoints.Payload.TYPE, TrialSpawnerWaypoints.Payload.CODEC, TrialSpawnerWaypoints.Payload::handle)

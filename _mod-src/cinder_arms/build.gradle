@@ -24,6 +24,8 @@ neoForge {
 dependencies {
     compileOnly files('../../mods/irons_artifice-1.21.1-1.2.0-3slots.jar', '../../mods/irons_lib-1.21.1-2.4.0.jar')
     compileOnly files('../../mods/geckolib-neoforge-1.21.1-4.9.4.jar')
+    // Create Aeronautics / Sable: Glocken auf Schiffen (optional zur Laufzeit)
+    compileOnly files('../../mods/sable-neoforge-1.21.1-2.0.6.jar', '../qs_arms_tweaks/libs/sable-companion-common-1.21.1-1.6.0.jar')
 }
 
 tasks.withType(JavaCompile).configureEach {

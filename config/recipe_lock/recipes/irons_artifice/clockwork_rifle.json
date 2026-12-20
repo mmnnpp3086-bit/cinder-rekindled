@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "H": {
+      "item": "minecraft:hopper"
+    },
+    "I": {
+      "tag": "c:ingots/netherite"
+    },
+    "L": {
+      "item": "minecraft:oak_planks"
+    },
+    "M": {
+      "item": "irons_artifice:clockwork_components"
+    },
+    "R": {
+      "item": "minecraft:repeater"
+    }
+  },
+  "pattern": [
+    "I  ",
+    " HR",
+    " LM"
+  ],
+  "result": {
+    "count": 1,
+    "id": "irons_artifice:clockwork_rifle"
+  }
+}

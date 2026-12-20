@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "L": {
+      "item": "minecraft:oak_planks"
+    },
+    "M": {
+      "item": "irons_artifice:simple_mechanical_components"
+    }
+  },
+  "pattern": [
+    "MI ",
+    "IMI",
+    " IL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "irons_artifice:blunderbuss"
+  }
+}

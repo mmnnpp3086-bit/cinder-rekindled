@@ -31,6 +31,7 @@ public final class CinderClient {
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> {
             ScoresPayload.clientScores = null;
             CameraLockPayload.clientLocked = false;
+            local.cinder.BellGlowPayload.clearClient();
             WaystoneIcons.save();
             local.cinder.BannerStonesPayload.clientStones = java.util.List.of();
             local.cinder.BannerStonesPayload.clientVersion++;

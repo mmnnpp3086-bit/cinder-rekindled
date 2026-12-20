@@ -1,4 +1,19 @@
 {
+ "bell.desk": {
+  "subtitle": "create.subtitle.desk_bell",
+  "sounds": [
+   {
+    "name": "cinder_arms:bell/desk_bell"
+   }
+  ]
+ },
+ "bell.desk_reverb": {
+  "sounds": [
+   {
+    "name": "cinder_arms:bell/desk_bell_reverb"
+   }
+  ]
+ },
  "shrieker.shriek": {
   "subtitle": "subtitles.block.sculk_shrieker.shriek",
   "sounds": [

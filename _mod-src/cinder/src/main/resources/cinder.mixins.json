@@ -7,6 +7,7 @@
     "BandageItemMixin",
     "BlockEntityTypeMixin",
     "ChunkMapAccessor",
+    "DeskBellBlockMixin",
     "DisplayStandBlockMixin",
     "EnchantmentMixin",
     "MobDropChanceAccessor",
@@ -19,6 +20,7 @@
   "client": [
     "client.BlockMarkerMixin",
     "client.ClientLevelMarkerMixin",
+    "client.EntityBellGlowMixin",
     "client.ShopPaymentItemDepthMixin",
     "client.WaystoneButtonCooldownMixin",
     "client.WaystoneSelectionSortMixin"

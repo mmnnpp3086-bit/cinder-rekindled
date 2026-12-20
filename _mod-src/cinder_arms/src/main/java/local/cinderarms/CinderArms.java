@@ -34,7 +34,9 @@ public final class CinderArms {
         ITEMS.register(modBus);
         modBus.addListener(CinderArms::onBuildCreativeTabs);
         GunSounds.register(modBus);
+        DistanceSounds.register();
         ShriekSounds.register();
+        BellSounds.register();
         if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()) local.cinderarms.client.ShriekSound.register();
         modBus.addListener(CinderArms::registerPayloads);
     }
@@ -42,7 +44,8 @@ public final class CinderArms {
     private static void registerPayloads(net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent event) {
         event.registrar("1").optional()
                 .playToClient(FarShotPayload.TYPE, FarShotPayload.CODEC, FarShotPayload::handle)
-                .playToClient(ShriekPayload.TYPE, ShriekPayload.CODEC, ShriekPayload::handle);
+                .playToClient(ShriekPayload.TYPE, ShriekPayload.CODEC, ShriekPayload::handle)
+                .playToClient(BellPayload.TYPE, BellPayload.CODEC, BellPayload::handle);
     }
 
     public static void onBuildCreativeTabs(BuildCreativeModeTabContentsEvent event) {

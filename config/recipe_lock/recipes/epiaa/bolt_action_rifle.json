@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "L": {
+      "item": "minecraft:oak_planks"
+    },
+    "H": {
+      "item": "minecraft:hopper"
+    },
+    "M": {
+      "item": "irons_artifice:clockwork_components"
+    }
+  },
+  "pattern": [
+    "I  ",
+    "LHM",
+    " LI"
+  ],
+  "result": {
+    "id": "epiaa:bolt_action_rifle",
+    "count": 1
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "irons_artifice:blackpowder"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "L": {
+      "item": "minecraft:oak_planks"
+    },
+    "M": {
+      "item": "irons_artifice:clockwork_components"
+    }
+  },
+  "pattern": [
+    "I  ",
+    " IM",
+    " LB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "irons_artifice:arquebus"
+  }
+}

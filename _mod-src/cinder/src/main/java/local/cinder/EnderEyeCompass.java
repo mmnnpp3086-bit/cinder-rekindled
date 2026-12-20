@@ -22,23 +22,23 @@ import javax.annotation.Nullable;
 import java.lang.reflect.Field;
 
 /**
- * Ender pearls no longer teleport. Thrown, they fly like an Eye of Ender towards the nearest team
+ * Eyes of Ender do not search strongholds any more: thrown, they fly towards the nearest team
  * waystone of another team (same dimension) and are always used up (never drop back).
  */
-public final class EnderPearlCompass {
+public final class EnderEyeCompass {
     private static Field surviveField;
 
-    private EnderPearlCompass() {
+    private EnderEyeCompass() {
     }
 
     public static void register() {
-        NeoForge.EVENT_BUS.addListener(EnderPearlCompass::onRightClickItem);
+        NeoForge.EVENT_BUS.addListener(EnderEyeCompass::onRightClickItem);
     }
 
     private static void onRightClickItem(PlayerInteractEvent.RightClickItem event) {
         ItemStack stack = event.getItemStack();
-        if (!stack.is(Items.ENDER_PEARL)) return;
-        // never the vanilla pearl throw/teleport, on both sides (no client prediction either)
+        if (!stack.is(Items.ENDER_EYE)) return;
+        // never the vanilla throw (stronghold search), on both sides (no client prediction either)
         event.setCanceled(true);
         Player player = event.getEntity();
         if (player.getCooldowns().isOnCooldown(stack.getItem())) {
@@ -102,7 +102,7 @@ public final class EnderPearlCompass {
             }
             surviveField.setBoolean(eye, value);
         } catch (ReflectiveOperationException e) {
-            // field missing: the eye might drop back as a pearl, nothing else breaks
+            // field missing: the eye might drop back as an item, nothing else breaks
         }
     }
 }

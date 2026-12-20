@@ -1,0 +1,5 @@
+# LOD Server Support, client side. Only the values that differ from the mod's defaults are listed.
+config_version: 1
+integrations:
+  map_ingestion:
+    enabled: false # distant terrain must not reveal Xaero's map

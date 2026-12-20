@@ -1,0 +1,20 @@
+# LOD Server Support, server side (dedicated server, or the host when a world is opened to LAN).
+# Only the values that differ from the mod's defaults are listed.
+config_version: 1
+lod:
+  distance:
+    default_chunks: 128 # = Voxy section_render_distance 4 (2048 blocks)
+    by_dimension:
+      "minecraft:overworld": 128
+      "minecraft:the_nether": 64
+      "minecraft:the_end": 128
+generation:
+  enabled: false # send existing terrain only, never generate new chunks
+updates:
+  dirty_broadcast_interval_ticks: 100 # changed chunks are announced every 5 seconds
+privacy:
+  request_no_map_ingestion: true # distant terrain must not reveal Xaero's map
+far_players:
+  mode: "required" # everyone is visible, nobody can hide (fair for PvP)
+  distance:
+    max_blocks: 2048

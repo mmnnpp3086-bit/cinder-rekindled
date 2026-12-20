@@ -27,6 +27,7 @@ desktop.ini
 /_mod-src/**/build/
 /_mod-src/**/.gradle/
 /_mod-src/**/run/
+/_mod-src/**/backup/
 /_mod-src/_jar_backups/
 /_mod-src/*_backup_*/
 

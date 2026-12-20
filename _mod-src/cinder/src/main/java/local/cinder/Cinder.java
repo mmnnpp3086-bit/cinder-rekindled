@@ -36,7 +36,7 @@ public class Cinder {
         NeoForge.EVENT_BUS.addListener(ZoneCommand::register);
         BannerEvents.register();
         BellAlarm.register();
-        EnderPearlCompass.register();
+        EnderEyeCompass.register();
         NoBlockDrops.register();
         LootTableOnlyDrops.register();
         Insurance.register();

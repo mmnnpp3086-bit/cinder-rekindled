@@ -1,2 +1,6 @@
 # Keep every file byte for byte as it is (no line ending conversion)
 * -text
+
+# options.txt is committed without window size, mouse sensitivity, last server and sound device.
+# Needs the local git filter "cinder-options" (git config filter.cinder-options.clean)
+/options.txt filter=cinder-options

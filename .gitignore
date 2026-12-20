@@ -1,5 +1,5 @@
 # Whitelist: everything in the instance folder is ignored except what is listed here.
-# (saves, logs, backups, screenshots, options.txt, servers.dat etc. stay local)
+# (saves, logs, backups, screenshots, servers.dat etc. stay local)
 /*
 !/.gitignore
 !/.gitattributes
@@ -11,6 +11,9 @@
 !/resourcepacks/
 !/shaderpacks/
 !/_mod-src/
+# Shared game options (private lines are stripped on commit, see .gitattributes)
+!/options.txt
+!/polytone_options.json
 
 # Backups and OS clutter
 *.bak

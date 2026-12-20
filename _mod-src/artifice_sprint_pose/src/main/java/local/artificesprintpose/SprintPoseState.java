@@ -108,6 +108,7 @@ public final class SprintPoseState {
 
     static void onClientTick(ClientTickEvent.Post event) {
         WeaponLower.tick();
+        WeaponLower.sync();
         LocalPlayer player = Minecraft.getInstance().player;
         float speed = SprintPoseConfig.TRANSITION_SPEED.get().floatValue();
         for (int i = 0; i < 2; i++) {

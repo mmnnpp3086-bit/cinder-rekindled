@@ -16,6 +16,8 @@ public class SprintPoseMod {
         modBus.addListener(SprintPoseConfig::onLoad);
         modBus.addListener(SprintPoseConfig::onReload);
         NeoForge.EVENT_BUS.addListener(SprintPoseState::onClientTick);
+        NeoForge.EVENT_BUS.addListener(WeaponLower::onLoggingIn);
+        NeoForge.EVENT_BUS.addListener(WeaponLower::onLoggingOut);
         NeoForge.EVENT_BUS.addListener(ModifierTooltipColors::onTooltip);
         NeoForge.EVENT_BUS.addListener(NoGunSwing::onInteractionKey);
     }

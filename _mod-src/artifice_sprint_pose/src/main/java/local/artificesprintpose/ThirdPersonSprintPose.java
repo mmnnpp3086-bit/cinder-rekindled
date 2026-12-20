@@ -14,8 +14,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * Third-person sprint pose: lowers the gun arm(s) of every player model while that player sprints.
- * Purely client side; uses the synced sprint flag of each player.
+ * Third-person sprint pose: lowers the gun arm(s) of every player model while that player sprints
+ * or has manually lowered the gun. Uses the synced sprint flag and the state shared by LoweredSync.
  */
 public final class ThirdPersonSprintPose {
     /** entityId -> {prev, cur} */
@@ -36,8 +36,10 @@ public final class ThirdPersonSprintPose {
     }
 
     private static boolean wantsPose(Player player) {
-        // manual lowering (attachment key) is only known for the local player
-        boolean lowered = player == Minecraft.getInstance().player && WeaponLower.isLowered();
+        // manual lowering (attachment key): own state directly, other players via LoweredSync
+        boolean lowered = player == Minecraft.getInstance().player
+                ? WeaponLower.isLowered()
+                : LoweredSync.isOtherLowered(player.getId());
         if (!(player.isSprinting() || lowered) || player.isSpectator() || player.isSwimming() || player.isFallFlying()) return false;
         if (GunItem.isScoping(player) || GunItem.isChargingBayonet(player)) return false;
         return gunWantsPose(player, player.getMainHandItem()) || gunWantsPose(player, player.getOffhandItem());

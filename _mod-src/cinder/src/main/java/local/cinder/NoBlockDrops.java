@@ -26,6 +26,7 @@ import net.neoforged.neoforge.event.level.BlockDropsEvent;
  *  - Block-Tag minecraft:shulker_boxes
  *  - Block-Tag cinder:keeps_drops (per Datapack/KubeJS erweiterbar)
  *  - alle Bloecke aus KEEP_NAMESPACES (regen_nodes)
+ *  - Blaetter, wenn sie mit einer Schere abgebaut werden (ohne Schere weiterhin nichts)
  *  - Bloecke deren Block-Entity Items haelt (Container oder Item-Handler, z.B. Kisten, Faesser, Ofen, Mod-Lager)
  * Gesperrt per Tag cinder:never_drops (hat Vorrang vor der Container-Regel, nicht vor dem Shulker-/keeps_drops-Tag).
  * Inhalte von Containern droppen weiterhin wie in Vanilla.
@@ -71,9 +72,20 @@ public final class NoBlockDrops {
         event.getDrops().add(item);
     }
 
+    /** Alle Blaetter inkl. Mods: Tag minecraft:leaves oder von LeavesBlock abgeleitet. */
+    private static boolean isLeaves(BlockState state) {
+        return state.is(BlockTags.LEAVES) || state.getBlock() instanceof net.minecraft.world.level.block.LeavesBlock;
+    }
+
+    private static boolean isShears(ItemStack tool) {
+        return tool.canPerformAction(net.neoforged.neoforge.common.ItemAbilities.SHEARS_DIG)
+                || tool.is(net.neoforged.neoforge.common.Tags.Items.TOOLS_SHEAR);
+    }
+
     private static boolean keepsDrops(BlockDropsEvent event) {
         BlockState state = event.getState();
         if (state.is(BlockTags.SHULKER_BOXES) || state.is(KEEPS_DROPS)) return true;
+        if (isLeaves(state) && isShears(event.getTool())) return true;
         if (KEEP_NAMESPACES.contains(BuiltInRegistries.BLOCK.getKey(state.getBlock()).getNamespace())) return true;
         BlockEntity be = event.getBlockEntity();
         // Team-/Feind-Banner droppen immer (vor never_drops)

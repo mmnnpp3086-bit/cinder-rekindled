@@ -34,7 +34,7 @@ discrete_mouse_scroll:false
 invertYMouse:false
 realmsNotifications:true
 showSubtitles:false
-directionalAudio:false
+directionalAudio:true
 touchscreen:false
 bobView:true
 toggleCrouch:false
@@ -253,13 +253,13 @@ key_justzoom.keybinds.keybind.zoom:key.keyboard.z
 key_justzoom.keybinds.keybind.zoom_in:key.mouse.9
 key_justzoom.keybinds.keybind.zoom_out:key.mouse.10
 key_justzoom.keybinds.keybind.open_options:key.keyboard.b
-key_key.dashpanels.hold_to_open_wiki:key.keyboard.v
 key_key.dashpanels.hold_move_camera:key.keyboard.r
+key_key.dashpanels.hold_to_open_wiki:key.keyboard.v
 key_key.presencefootsteps.settings:key.keyboard.f10
 key_key.entityculling.toggle:key.keyboard.unknown
 key_keybind.invmove.toggleMove:key.keyboard.unknown
-key_key.punchy.triggerable.punchy_sword_inspect_old:key.keyboard.j
 key_key.punchy.triggerable.punchy_sword_inspect_rework:key.keyboard.g
+key_key.punchy.triggerable.punchy_sword_inspect_old:key.keyboard.j
 soundCategory_master:0.3170529801324503
 soundCategory_music:0.0
 soundCategory_record:1.0

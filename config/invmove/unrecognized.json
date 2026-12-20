@@ -109,7 +109,18 @@
     "de.maxhenkel.voicechat.gui.onboarding.SkipOnboardingScreen": true,
     "de.maxhenkel.voicechat.gui.group.JoinGroupScreen": true,
     "xaero.common.gui.GuiAddWaypoint": true,
-    "xaero.common.gui.GuiMinimapMain": true
+    "xaero.common.gui.GuiMinimapMain": true,
+    "xaero.common.gui.GuiWaypoints": true,
+    "com.simibubi.create.content.redstone.link.controller.LinkedControllerScreen": true,
+    "moth.boxxed.panels.api.wiki.WikiScreen": true,
+    "net.neoforged.neoforge.client.gui.ConfigurationScreen$ConfigurationSectionScreen": true,
+    "net.neoforged.neoforge.client.gui.ConfigurationScreen$ConfigurationListScreen": true,
+    "net.minecraft.client.gui.screens.options.MouseSettingsScreen": true,
+    "de.maxhenkel.voicechat.gui.VoiceChatScreen": true,
+    "de.maxhenkel.voicechat.gui.VoiceChatSettingsScreen": true,
+    "de.maxhenkel.voicechat.gui.audiodevice.SelectSpeakerScreen": true,
+    "de.maxhenkel.voicechat.gui.audiodevice.SelectMicrophoneScreen": true,
+    "com.codinglitch.simpleradio.client.core.registry.screens.RadiosmitherScreen": true
   },
   "hideBackground": {
     "net.blay09.mods.waystones.client.gui.screen.WaystoneEditScreen": true,
@@ -176,6 +187,10 @@
     "dev.simulated_team.simulated.content.blocks.redstone.linked_typewriter.screen.LinkedTypewriterScreen": true,
     "rbasamoyai.createbigcannons.munitions.autocannon.ammo_container.AutocannonAmmoContainerScreen": true,
     "xaero.map.gui.GuiWorldMapSettings": true,
-    "xaero.common.gui.GuiAddWaypoint": true
+    "xaero.common.gui.GuiAddWaypoint": true,
+    "xaero.common.gui.GuiWaypoints": true,
+    "com.simibubi.create.content.contraptions.elevator.ElevatorContactScreen": true,
+    "com.simibubi.create.content.redstone.link.controller.LinkedControllerScreen": true,
+    "com.codinglitch.simpleradio.client.core.registry.screens.RadiosmitherScreen": true
   }
 }

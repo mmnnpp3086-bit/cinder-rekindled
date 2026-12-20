@@ -5,6 +5,7 @@ import io.redspace.irons_artifice.item.GunItem;
 import io.redspace.irons_artifice.network.packets.ServerboundOpenModifierMenuPacket;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
@@ -15,7 +16,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
  *       closing the screen until the attack key is pressed, which raises it.</li>
  * </ul>
  * Uses the exact same pose / transition as the sprint lowering (SprintPoseState / ThirdPersonSprintPose).
- * Client side only; other players do not see the manual lowering.
+ * The lowered state is sent to the server (LoweredSync), which shows it to the other players.
  */
 public final class WeaponLower {
     public enum Mode { RAISED, TOGGLED, MENU }
@@ -29,6 +30,9 @@ public final class WeaponLower {
     private static boolean menuOpened = false;
     private static int heldTicks = 0;
     private static int lastSlot = -1;
+
+    /** Last state sent to the current server; the server assumes "raised" after login. */
+    private static boolean lastSent = false;
 
     private WeaponLower() {}
 
@@ -65,6 +69,25 @@ public final class WeaponLower {
         menuOpened = false;
         heldTicks = 0;
         lastSlot = -1;
+    }
+
+    static void onLoggingIn(ClientPlayerNetworkEvent.LoggingIn event) {
+        lastSent = false;
+    }
+
+    static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
+        LoweredSync.clearClient();
+    }
+
+    /** Tells the server when the state changed; called after every tick. */
+    static void sync() {
+        LocalPlayer player = Minecraft.getInstance().player;
+        if (player == null) return;
+        boolean lowered = isLowered();
+        if (lowered == lastSent) return;
+        if (!player.connection.hasChannel(LoweredSync.SetLowered.TYPE)) return; // server without this mod version
+        lastSent = lowered;
+        PacketDistributor.sendToServer(new LoweredSync.SetLowered(lowered));
     }
 
     static void tick() {

@@ -54,7 +54,7 @@ chatLineSpacing:0.0
 textBackgroundOpacity:0.5
 backgroundForChatOnly:true
 hideServerAddress:false
-advancedItemTooltips:true
+advancedItemTooltips:false
 pauseOnLostFocus:true
 chatHeightFocused:1.0
 chatDelay:0.0
@@ -253,8 +253,9 @@ key_justzoom.keybinds.keybind.zoom:key.keyboard.z
 key_justzoom.keybinds.keybind.zoom_in:key.mouse.9
 key_justzoom.keybinds.keybind.zoom_out:key.mouse.10
 key_justzoom.keybinds.keybind.open_options:key.keyboard.b
-key_key.dashpanels.hold_move_camera:key.keyboard.r
 key_key.dashpanels.hold_to_open_wiki:key.keyboard.v
+key_key.dashpanels.hold_move_camera:key.keyboard.r
+key_key.simpleradio.use_handheld:key.keyboard.z
 key_key.presencefootsteps.settings:key.keyboard.f10
 key_key.entityculling.toggle:key.keyboard.unknown
 key_keybind.invmove.toggleMove:key.keyboard.unknown
@@ -262,7 +263,7 @@ key_key.punchy.triggerable.punchy_sword_inspect_rework:key.keyboard.g
 key_key.punchy.triggerable.punchy_sword_inspect_old:key.keyboard.j
 soundCategory_master:0.3170529801324503
 soundCategory_music:0.0
-soundCategory_record:1.0
+soundCategory_record:0.10035211267605634
 soundCategory_weather:1.0
 soundCategory_block:1.0
 soundCategory_hostile:1.0

@@ -21,6 +21,8 @@
     "client.BlockMarkerMixin",
     "client.ClientLevelMarkerMixin",
     "client.EntityBellGlowMixin",
+    "client.HandsRenderMixin",
+    "client.HungerBarMixin",
     "client.ShopPaymentItemDepthMixin",
     "client.WaystoneButtonCooldownMixin",
     "client.WaystoneSelectionSortMixin"

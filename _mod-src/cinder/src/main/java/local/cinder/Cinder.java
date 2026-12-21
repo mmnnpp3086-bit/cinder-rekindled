@@ -50,6 +50,7 @@ public class Cinder {
         GameManager.registerWarpConditions();
         RagToBandage.register();
         SprintMomentum.register();
+        EcologicalSuccession.register();
         TrialReset.register();
         TrialSpawnerWaypoints.register();
         boolean powerGrid = net.neoforged.fml.ModList.get().isLoaded(WireSlide.POWERGRID);
@@ -61,6 +62,8 @@ public class Cinder {
         if (FMLEnvironment.dist == Dist.CLIENT) {
             CinderClient.init(modBus);
             ZoneTitleOverlay.init(modBus);
+            local.cinder.client.SuccessionOverlay.init(modBus);
+            local.cinder.client.GasMaskClient.init(modBus);
             if (powerGrid) {
                 local.cinder.client.WireSlideClient.init();
                 local.cinder.client.WireGhostClient.init();
@@ -74,6 +77,7 @@ public class Cinder {
                 .playToClient(ScoresPayload.TYPE, ScoresPayload.CODEC, ScoresPayload::handle)
                 .playToClient(ZoneTitlePayload.TYPE, ZoneTitlePayload.CODEC, ZoneTitlePayload::handle)
                 .playToClient(CameraLockPayload.TYPE, CameraLockPayload.CODEC, CameraLockPayload::handle)
+                .playToClient(SuccessionPayload.TYPE, SuccessionPayload.CODEC, SuccessionPayload::handle)
                 .playToClient(WaystoneCooldownPayload.TYPE, WaystoneCooldownPayload.CODEC, WaystoneCooldownPayload::handle)
                 .playToClient(DirectionalSoundPayload.TYPE, DirectionalSoundPayload.CODEC, DirectionalSoundPayload::handle)
                 .playToClient(BellGlowPayload.TYPE, BellGlowPayload.CODEC, BellGlowPayload::handle)

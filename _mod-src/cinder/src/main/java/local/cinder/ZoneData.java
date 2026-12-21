@@ -67,6 +67,25 @@ public class ZoneData extends SavedData {
         }
     }
 
+    /** Extra properties a zone can have on top of its type (set with //cinderzone attribute). */
+    public enum ZoneAttribute {
+        /** Players inside slowly get an overgrown azalea / spore blossom screen edge (client overlay, no other effect yet). */
+        ECOLOGICAL_SUCCESSION;
+
+        public String id() {
+            return name().toLowerCase(Locale.ROOT);
+        }
+
+        @Nullable
+        public static ZoneAttribute byId(@Nullable String id) {
+            if (id == null) return null;
+            for (ZoneAttribute a : values()) {
+                if (a.id().equalsIgnoreCase(id)) return a;
+            }
+            return null;
+        }
+    }
+
     /** Which block (if any) a zone belongs to. */
     public enum Anchor {
         NONE, BANNER_STONE, TEAM_WAYSTONE;
@@ -92,6 +111,7 @@ public class ZoneData extends SavedData {
         @Nullable private CinderTeam team;
         private final Anchor anchorKind;
         @Nullable private final BlockPos anchor;
+        private final java.util.EnumSet<ZoneAttribute> attributes = java.util.EnumSet.noneOf(ZoneAttribute.class);
 
         Zone(String name, ResourceKey<Level> dimension, BlockPos a, BlockPos b, ZoneType type,
              @Nullable CinderTeam team, Anchor anchorKind, @Nullable BlockPos anchor) {
@@ -119,6 +139,8 @@ public class ZoneData extends SavedData {
         public Anchor anchorKind() { return anchorKind; }
         /** Position of the Banner Stone / team waystone this zone belongs to, or null for free zones. */
         @Nullable public BlockPos anchor() { return anchor; }
+        public Set<ZoneAttribute> attributes() { return Collections.unmodifiableSet(attributes); }
+        public boolean has(ZoneAttribute attribute) { return attributes.contains(attribute); }
 
         /** True if the point lies inside the block box (all blocks from min to max inclusive). */
         public boolean contains(ResourceKey<Level> dim, double x, double y, double z) {
@@ -286,6 +308,13 @@ public class ZoneData extends SavedData {
         setDirty();
     }
 
+    /** Turns an extra zone attribute on or off. Returns false if nothing changed. */
+    public boolean setAttribute(Zone zone, ZoneAttribute attribute, boolean on) {
+        boolean changed = on ? zone.attributes.add(attribute) : zone.attributes.remove(attribute);
+        if (changed) setDirty();
+        return changed;
+    }
+
     /** Resets an anchored zone to the default RADIUS box around its block. Returns false for free zones. */
     public boolean resetArea(Zone zone) {
         if (zone.anchor() == null) return false;
@@ -355,6 +384,10 @@ public class ZoneData extends SavedData {
                         type, banner ? null : team, kind, pos);
                 data.setDirty();
             }
+            for (Tag at : z.getList("attributes", Tag.TAG_STRING)) {
+                ZoneAttribute attribute = ZoneAttribute.byId(at.getAsString());
+                if (attribute != null) zone.attributes.add(attribute);
+            }
             data.zones.put(zone.name(), zone);
             if (counts.length == CinderTeam.values().length) data.bannerCounts.put(zone.name(), counts);
         }
@@ -381,6 +414,11 @@ public class ZoneData extends SavedData {
             if (zone.anchor() != null) {
                 z.putString("anchor_kind", zone.anchorKind().id());
                 z.put("anchor", NbtUtils.writeBlockPos(zone.anchor()));
+            }
+            if (!zone.attributes().isEmpty()) {
+                ListTag attributes = new ListTag();
+                zone.attributes().forEach(at -> attributes.add(StringTag.valueOf(at.id())));
+                z.put("attributes", attributes);
             }
             int[] counts = bannerCounts.get(zone.name());
             if (counts != null) z.putIntArray("banners", counts);

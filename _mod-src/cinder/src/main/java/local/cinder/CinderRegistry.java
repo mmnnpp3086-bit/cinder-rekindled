@@ -44,6 +44,28 @@ public final class CinderRegistry {
     public static final DeferredHolder<MobEffect, MobEffect> RAID =
             EFFECTS.register("raid", () -> new MobEffect(MobEffectCategory.BENEFICIAL, 0x8B1A1A) {});
 
+    public static final DeferredRegister.DataComponents DATA_COMPONENTS =
+            DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, Cinder.MOD_ID);
+
+    public static final DeferredRegister<net.minecraft.sounds.SoundEvent> SOUNDS =
+            DeferredRegister.create(Registries.SOUND_EVENT, Cinder.MOD_ID);
+    /** the three ratchet clicks of screwing in a Gas Mask Filter, in order */
+    public static final java.util.List<net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.sounds.SoundEvent, net.minecraft.sounds.SoundEvent>> FILTER_TWIST =
+            java.util.stream.IntStream.rangeClosed(1, 3).mapToObj(i -> SOUNDS.register("item.gas_mask_filter.twist_" + i,
+                    () -> net.minecraft.sounds.SoundEvent.createVariableRangeEvent(
+                            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Cinder.MOD_ID, "item.gas_mask_filter.twist_" + i)))).toList();
+
+    /** Remaining Gas Mask filter time in ticks (missing = full, {@link GasMaskItem#FILTER_TICKS_MAX}). */
+    public static final DeferredHolder<net.minecraft.core.component.DataComponentType<?>, net.minecraft.core.component.DataComponentType<Integer>> FILTER_TICKS =
+            DATA_COMPONENTS.registerComponentType("filter_ticks", b -> b
+                    .persistent(com.mojang.serialization.Codec.INT)
+                    .networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.VAR_INT));
+
+    public static final DeferredItem<GasMaskItem> GAS_MASK =
+            ITEMS.register("gas_mask", () -> new GasMaskItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<GasMaskFilterItem> GAS_MASK_FILTER =
+            ITEMS.register("gas_mask_filter", () -> new GasMaskFilterItem(new Item.Properties().stacksTo(16)));
+
     public static final DeferredItem<RaidPotionItem> RAID_POTION =
             ITEMS.register("raid_potion", () -> new RaidPotionItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
 
@@ -107,6 +129,8 @@ public final class CinderRegistry {
                     PORTSTONES.values().forEach(b -> out.accept(b.get()));
                     out.accept(MID_WAYSTONE.get());
                     out.accept(RAID_POTION.get());
+                    out.accept(GAS_MASK.get());
+                    out.accept(GAS_MASK_FILTER.get());
                     out.accept(BANNER_STONE.get());
                     for (CinderTeam team : CinderTeam.values()) out.accept(TeamBanners.create(team, 1));
                     out.accept(TeamBanners.createEnemy(1));
@@ -123,5 +147,7 @@ public final class CinderRegistry {
         EFFECTS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
         RECIPE_SERIALIZERS.register(modBus);
+        DATA_COMPONENTS.register(modBus);
+        SOUNDS.register(modBus);
     }
 }

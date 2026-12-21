@@ -41,7 +41,8 @@ public final class SprintMomentum {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         UUID id = player.getUUID();
         boolean active = player.isSprinting() && player.isAlive() && !player.isSpectator()
-                && !player.getAbilities().flying && !player.isFallFlying() && !player.isPassenger();
+                && !player.getAbilities().flying && !player.isFallFlying() && !player.isPassenger()
+                && !EcologicalSuccession.isEffectActive(player); // no sprint boost under Ecological Succession
         int ticks = active ? SPRINT_TICKS.getOrDefault(id, 0) + 1 : 0;
         if (ticks == 0) SPRINT_TICKS.remove(id); else SPRINT_TICKS.put(id, Math.min(ticks, BOOST_TICKS));
         apply(player, bonus(ticks));

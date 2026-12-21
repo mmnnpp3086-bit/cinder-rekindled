@@ -1,0 +1,5 @@
+{
+  "item.gas_mask_filter.twist_1": { "subtitle": "subtitles.cinder.gas_mask_filter.twist", "sounds": ["cinder:item/filter_twist_1"] },
+  "item.gas_mask_filter.twist_2": { "subtitle": "subtitles.cinder.gas_mask_filter.twist", "sounds": ["cinder:item/filter_twist_2"] },
+  "item.gas_mask_filter.twist_3": { "subtitle": "subtitles.cinder.gas_mask_filter.twist", "sounds": ["cinder:item/filter_twist_3"] }
+}

@@ -18,5 +18,10 @@
   "item.cinder.orange_team_banner": "Orange Team Banner",
   "item.cinder.enemy_team_banner": "Enemy Banner",
   "enchantment.cinder.insurance": "Insurance",
-  "enchantment.cinder.insurance.desc": "The item is not dropped on death and stays in your inventory."
+  "enchantment.cinder.insurance.desc": "The item is not dropped on death and stays in your inventory.",
+  "death.attack.cinder.ecological_succession": "%1$s was reclaimed by the overgrowth",
+  "death.attack.cinder.ecological_succession.player": "%1$s was reclaimed by the overgrowth while fighting %2$s",
+  "item.cinder.gas_mask": "Gas Mask",
+  "item.cinder.gas_mask_filter": "Gas Mask Filter",
+  "subtitles.cinder.gas_mask_filter.twist": "Gas Mask Filter ratchets"
 }

@@ -136,6 +136,7 @@ public final class ZoneCommand {
         ChatFormatting color = switch (zone.type()) {
             case SAVEZONE -> ChatFormatting.GREEN;
             case PVPADVENTURE -> ChatFormatting.GOLD;
+            case WILD -> ChatFormatting.DARK_GREEN;
             case PVPRAID -> zone.team() != null ? zone.team().color : ChatFormatting.RED;
         };
         int dx = zone.max().getX() - zone.min().getX() + 1;
@@ -160,7 +161,7 @@ public final class ZoneCommand {
 
     private static int help(CommandContext<CommandSourceStack> ctx) {
         String[] lines = {
-                "//cinderzone create <name> <pvpadventure|savezone|pvpraid> [team]",
+                "//cinderzone create <name> <pvpadventure|savezone|pvpraid|wild> [team]",
                 "//cinderzone assign [name]  - selection becomes the zone's area",
                 "//cinderzone type <name> <type> [team]",
                 "//cinderzone attribute <name> [ecological_succession on|off]",
@@ -175,7 +176,7 @@ public final class ZoneCommand {
         String name = StringArgumentType.getString(ctx, "name").toLowerCase(Locale.ROOT);
         ZoneData.ZoneType type = ZoneData.ZoneType.byId(StringArgumentType.getString(ctx, "type"));
         if (!ZoneData.isValidName(name)) return fail(ctx, "Zone names may only use a-z, 0-9, _ and - (max 48).");
-        if (type == null) return fail(ctx, "Unknown zone type. Use pvpadventure, savezone or pvpraid.");
+        if (type == null) return fail(ctx, "Unknown zone type. Use pvpadventure, savezone, pvpraid or wild.");
         if (teamGiven(ctx) && team == null) return fail(ctx, "Unknown team. Use blue, red, lime or orange.");
         WorldEditBridge.Selection sel = selection(ctx);
         if (sel == null) return 0;
@@ -231,7 +232,7 @@ public final class ZoneCommand {
         ZoneData.Zone zone = data.get(name);
         if (zone == null) return fail(ctx, "No zone called '" + name + "'.");
         ZoneData.ZoneType type = ZoneData.ZoneType.byId(StringArgumentType.getString(ctx, "type"));
-        if (type == null) return fail(ctx, "Unknown zone type. Use pvpadventure, savezone or pvpraid.");
+        if (type == null) return fail(ctx, "Unknown zone type. Use pvpadventure, savezone, pvpraid or wild.");
         if (teamGiven(ctx) && team == null) return fail(ctx, "Unknown team. Use blue, red, lime or orange.");
         if (type == ZoneData.ZoneType.PVPRAID && team == null) team = zone.team();
         if (type == ZoneData.ZoneType.PVPRAID && team == null) {

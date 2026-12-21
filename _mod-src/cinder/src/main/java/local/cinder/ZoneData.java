@@ -51,7 +51,9 @@ public class ZoneData extends SavedData {
         /** Everyone is put into adventure mode and PvP is off. Not bypassed by Raid. */
         SAVEZONE,
         /** Enemy teams are put into adventure mode, the owning team is not. Bypassed by the Raid effect. Default zone around a team waystone. */
-        PVPRAID;
+        PVPRAID,
+        /** Plain Wild Territory (survival, PvP on), same as outside of all zones; lowest priority. Lets wild areas carry attributes. */
+        WILD;
 
         public String id() {
             return name().toLowerCase(Locale.ROOT);

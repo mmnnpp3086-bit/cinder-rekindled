@@ -280,7 +280,7 @@ public final class GameManager {
 
     /**
      * The zone the player is in. Priority when zones overlap: savezone, then pvpadventure, then pvpraid
-     * (an enemy pvpraid zone wins over the player's own one). Null = Wild Territory.
+     * (an enemy pvpraid zone wins over the player's own one). Null = Wild Territory (also inside wild zones).
      */
     @Nullable
     private static ZoneData.Zone primaryZone(ZoneData data, ServerPlayer player) {
@@ -298,6 +298,7 @@ public final class GameManager {
                 case PVPADVENTURE -> {
                     if (adventure == null) adventure = zone;
                 }
+                case WILD -> { } // same as outside of all zones
                 case PVPRAID -> {
                     if (zone.team() != playerTeam) {
                         if (enemyRaid == null) enemyRaid = zone;
@@ -316,6 +317,7 @@ public final class GameManager {
         if (zone == null) return false;
         return switch (zone.type()) {
             case SAVEZONE, PVPADVENTURE -> true;
+            case WILD -> false;
             case PVPRAID -> zone.team() != CinderTeam.of(player) && !player.hasEffect(CinderRegistry.RAID);
         };
     }

@@ -1,0 +1,20 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "local.cinderarms.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "GunActionControllerMixin",
+    "GunContainerMixin",
+    "GunItemReloadTooltipMixin",
+    "GunplayManagerMixin",
+    "ReloadStateMixin"
+  ],
+  "client": [
+    "InputHandlerMixin",
+    "ScopeMountMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

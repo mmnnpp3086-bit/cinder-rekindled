@@ -84,10 +84,11 @@ public final class GunDurability {
         stack.hurtAndBreak(wearPerShot(stack), player, slot);
     }
 
-    /** Extra durability per shot for each installed wear modifier. */
-    public static final int WEAR_PER_MODIFIER = 1;
+    /** Extra durability per shot for each installed wear modifier; Scattershot costs more. */
+    private static final int WEAR_PER_MODIFIER = 1;
+    private static final int SCATTERSHOT_WEAR = 2;
 
-    /** Modifier classes that cost one extra durability per shot each (additive). */
+    /** Modifier classes that cost extra durability per shot (additive). */
     private static boolean isWearModifier(GunModifier modifier) {
         return modifier instanceof SuppressorAttachmentModifier
                 || modifier instanceof OverchargedPowderModifier
@@ -101,18 +102,20 @@ public final class GunDurability {
                 || modifier instanceof SingularityChargeModifier;
     }
 
-    public static boolean isWearModifier(ItemStack stack) {
-        return stack.getItem() instanceof ModifierItem item && isWearModifier(item.getModifier());
+    /** Extra durability per shot this modifier item costs, 0 if it is no wear modifier. */
+    public static int extraWear(ItemStack stack) {
+        if (!(stack.getItem() instanceof ModifierItem item) || !isWearModifier(item.getModifier())) {
+            return 0;
+        }
+        return item.getModifier() instanceof ScattershotModifier ? SCATTERSHOT_WEAR : WEAR_PER_MODIFIER;
     }
 
-    /** Durability lost per shot: 1 + 1 for every wear modifier installed in the gun (DataComponents.CONTAINER). */
+    /** Durability lost per shot: 1 + the extra wear of every modifier installed in the gun (DataComponents.CONTAINER). */
     public static int wearPerShot(ItemStack gun) {
         int wear = 1;
         ItemContainerContents contents = gun.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY);
         for (ItemStack modifier : contents.nonEmptyItems()) {
-            if (isWearModifier(modifier)) {
-                wear += WEAR_PER_MODIFIER;
-            }
+            wear += extraWear(modifier);
         }
         return wear;
     }

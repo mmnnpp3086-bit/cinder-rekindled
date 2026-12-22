@@ -15,15 +15,16 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Wear modifiers: "+1 Wear" stat line directly under the other modifier stats, formatted like them (red = bad). */
+/** Wear modifiers: "+N Wear" stat line directly under the other modifier stats, formatted like them (red = bad). */
 @Mixin(value = ModifierItem.class, remap = false)
 public abstract class ModifierItemWearTooltipMixin {
     @Inject(method = "appendHoverText", at = @At("TAIL"))
     private void qs_arms_tweaks$wearLine(ItemStack stack, Item.TooltipContext context, List<Component> tooltip,
                                          TooltipFlag flag, CallbackInfo ci) {
-        if (GunDurability.isWearModifier(stack)) {
+        int wear = GunDurability.extraWear(stack);
+        if (wear > 0) {
             tooltip.add(Component.literal(" ").append(Utils.formatValueModifierDescription(
-                    new ValueModifier(GunDurability.WEAR_PER_MODIFIER, ValueModifier.Operation.ADD),
+                    new ValueModifier(wear, ValueModifier.Operation.ADD),
                     Component.translatable("tooltip.qs_arms_tweaks.wear"),
                     ComponentType.Sentiment.NEGATIVE)));
         }

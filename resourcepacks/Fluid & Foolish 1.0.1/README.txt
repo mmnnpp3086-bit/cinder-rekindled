@@ -1,3 +1,0 @@
-Fluid and Foolish — Public Release
-
-These assets are not free to use. No permission is granted to use, copy, modify, redistribute, reupload, port, or convert them — including porting to Bedrock or any other platform, format, or method — without the creator’s prior written permission. All assets are protected under an All Rights Reserved (ARR) license. Please contact the author to request permission before any other use.

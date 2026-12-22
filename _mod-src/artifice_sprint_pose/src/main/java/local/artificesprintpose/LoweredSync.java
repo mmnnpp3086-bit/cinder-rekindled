@@ -58,6 +58,7 @@ public final class LoweredSync {
         NeoForge.EVENT_BUS.addListener(LoweredSync::onStartTracking);
         NeoForge.EVENT_BUS.addListener(LoweredSync::onLogout);
         NeoForge.EVENT_BUS.addListener(LoweredSync::onServerStopped);
+        NeoForge.EVENT_BUS.addListener(RaisedGunSlowdown::onPlayerTick);
     }
 
     private static ResourceLocation id(String path) {
@@ -81,6 +82,10 @@ public final class LoweredSync {
         for (ServerPlayer other : sender.server.getPlayerList().getPlayers()) {
             if (other != sender) send(other, sender);
         }
+    }
+
+    static boolean isLoweredOnServer(ServerPlayer player) {
+        return SERVER_LOWERED.contains(player.getUUID());
     }
 
     /** Late joiners, dimension changes, coming into range: always send the current state. */

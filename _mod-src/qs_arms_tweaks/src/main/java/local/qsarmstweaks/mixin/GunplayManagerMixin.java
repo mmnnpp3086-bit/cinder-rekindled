@@ -1,7 +1,9 @@
 package local.qsarmstweaks.mixin;
 
 import io.redspace.irons_artifice.data.ReloadResult;
+import io.redspace.irons_artifice.gun.ShotProfile;
 import io.redspace.irons_artifice.item.GunplayManager;
+import local.qsarmstweaks.SlugModifier;
 import local.qsarmstweaks.TwoHanded;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -23,5 +25,11 @@ public abstract class GunplayManagerMixin {
         if (TwoHanded.isOffhandTwoHander(living, stack)) {
             cir.setReturnValue(ReloadResult.STARTING_RELOAD);
         }
+    }
+
+    /** Slug Modifier: one projectile, applied after every other modifier, for the shot as well as the gun tooltip. */
+    @Inject(method = "compose", at = @At("RETURN"))
+    private static void qs_arms_tweaks$slugSingleProjectile(CallbackInfoReturnable<ShotProfile> cir) {
+        SlugModifier.collapse(cir.getReturnValue());
     }
 }

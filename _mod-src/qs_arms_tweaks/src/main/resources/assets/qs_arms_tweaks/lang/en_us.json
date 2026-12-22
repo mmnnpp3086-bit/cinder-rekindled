@@ -4,5 +4,8 @@
   "tooltip.qs_arms_tweaks.gun_repair": "Anvil repair: %s (+%s each)",
   "tooltip.qs_arms_tweaks.wear": "Wear",
   "tooltip.qs_arms_tweaks.wear_stat": "%s Wear",
-  "tooltip.qs_arms_tweaks.scattershot_full_damage": "Each bullet deals full damage"
+  "tooltip.qs_arms_tweaks.scattershot_full_damage": "Each bullet deals full damage",
+  "item.qs_arms_tweaks.slug_modifier": "Slug Modifier",
+  "tooltip.qs_arms_tweaks.slug_single": "Fires a single projectile with the damage of the whole shot",
+  "tooltip.qs_arms_tweaks.slug_only_multi": "Only works on weapons that fire multiple projectiles"
 }

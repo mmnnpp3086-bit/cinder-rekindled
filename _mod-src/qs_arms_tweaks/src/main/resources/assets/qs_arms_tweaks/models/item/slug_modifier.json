@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "qs_arms_tweaks:item/slug_modifier"
+  }
+}

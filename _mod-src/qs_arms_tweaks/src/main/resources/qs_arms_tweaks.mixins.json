@@ -5,8 +5,10 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "GunplayManagerMixin",
+    "GunContainerMixin",
     "GunItemBarMixin",
     "GunProfileCapacityMixin",
+    "GunProfileReloadSpeedMixin",
     "MovementSpreadMixin",
     "ClockworkPauseMixin",
     "QsBulletClipMixin",

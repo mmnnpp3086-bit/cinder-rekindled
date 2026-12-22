@@ -60,7 +60,10 @@ public final class GunSounds {
     static final double FAR_THROTTLE_DISTANCE = 100;
     static final int FAR_THROTTLE_TICKS = 6;
 
-    /** Waffe -> {normaler Satz, Schalldämpfer-Satz} (Dateien unter assets/cinder_arms/sounds/gun/). */
+    /** Avtomat: eine Aufnahme enthält die ganze Dreier-Salve; _x2 und _x1 sind die letzten zwei Schüsse bzw. der letzte. */
+    private static final String AVTOMAT = "avtomat";
+
+    /** Waffe -> {normaler Satz, Schalldämpfer-Satz oder null} (Dateien unter assets/cinder_arms/sounds/gun/). */
     static final Map<String, String[]> SETS = new HashMap<>();
     static {
         SETS.put("irons_artifice:flintlock", new String[]{"sparks_pistol", "sparks_pistol_silencer"});
@@ -72,6 +75,18 @@ public final class GunSounds {
         SETS.put("irons_artifice:arquebus", new String[]{"carbine_1865_aperture", "carbine_1865_silencer"});
         SETS.put("cinder_arms:clockwork_smg", new String[]{"frontier_73c", "frontier_73c_silencer"});
         SETS.put("cinder_arms:over_under", new String[]{"sparks", "sparks_silencer"});
+        SETS.put("cinder_arms:trapdoor_rifle", new String[]{"sparks", "sparks_silencer"});
+        SETS.put("cinder_arms:vetterli_71", new String[]{"vetterli_71", "vetterli_71_silencer"});
+        SETS.put("cinder_arms:vetterli_71_cyclone", new String[]{"vetterli_71_cyclone", "vetterli_71_silencer"});
+        SETS.put("cinder_arms:mosin_nagant", new String[]{"mosin_nagant", "krag_silencer"});
+        SETS.put("cinder_arms:avtomat", new String[]{AVTOMAT, null});
+        // Ranger und Frontier haben auch in der Vorlage dieselbe Aufnahme
+        SETS.put("cinder_arms:ranger_73", new String[]{"frontier_73c", "frontier_73c_silencer"});
+        SETS.put("cinder_arms:frontier_73c", new String[]{"frontier_73c", "frontier_73c_silencer"});
+        SETS.put("cinder_arms:alamo", new String[]{"alamo", "krag_silencer"});
+        SETS.put("cinder_arms:romero", new String[]{"alamo", "krag_silencer"});
+        SETS.put("cinder_arms:conversion", new String[]{"conversion", "nagant_m1895_silencer"});
+        SETS.put("cinder_arms:conversion_chain", new String[]{"conversion", "nagant_m1895_silencer"});
         SETS.put("epiaa:bolt_action_rifle", new String[]{"krag", "krag_silencer"});
         SETS.put("epiaa:sawn_off", new String[]{"homestead_78", "krag_silencer"});
     }
@@ -80,14 +95,27 @@ public final class GunSounds {
     public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, CinderArms.MODID);
     private static final Map<String, Holder<SoundEvent>> HOLDERS = new HashMap<>();
     private static final Holder<SoundEvent> SILENT = reg("silent");
+    /** Verschluss-Sounds der Vetterli; sounds.json verweist auf die Dateien der Bolt Action Rifle (epiaa). */
+    public static final Holder<SoundEvent> BOLT_OPEN = reg("bolt.open");
+    public static final Holder<SoundEvent> BOLT_CLOSE = reg("bolt.close");
+    public static final Holder<SoundEvent> BOLT_EQUIP = reg("bolt.equip");
+    /** Ladestreifen der Mosin-Nagant wird angesetzt (Datei der Bolt Action Rifle). */
+    public static final Holder<SoundEvent> CLIP_SEAT = reg("clip.seat");
     static {
         for (String[] set : SETS.values()) {
-            for (int t : NORMAL_TIERS) HOLDERS.computeIfAbsent(set[0] + "_" + t, n -> reg("gun." + n));
-            for (int t : SILENCER_TIERS) HOLDERS.computeIfAbsent(set[1] + "_" + t, n -> reg("gun." + n));
-            // Eigener Schuss (was der Schütze selbst hört): lautere Variante der Stufe 0 (ca. +25 %).
-            for (String b : set) HOLDERS.computeIfAbsent(b + "_self", n -> reg("gun." + n));
+            registerSet(set[0], NORMAL_TIERS);
+            if (set[1] != null) registerSet(set[1], SILENCER_TIERS);
         }
+        registerSet(AVTOMAT + "_x2", NORMAL_TIERS);
+        registerSet(AVTOMAT + "_x1", NORMAL_TIERS);
     }
+
+    private static void registerSet(String base, int[] tiers) {
+        for (int t : tiers) HOLDERS.computeIfAbsent(base + "_" + t, n -> reg("gun." + n));
+        // Eigener Schuss (was der Schütze selbst hört): lautere Variante der Stufe 0 (ca. +25 %).
+        HOLDERS.computeIfAbsent(base + "_self", n -> reg("gun." + n));
+    }
+
     private static final List<Pending> PENDING = new ArrayList<>();
     private static final Map<Long, Long> LAST_FAR = new HashMap<>();
     private static long tick;
@@ -147,8 +175,15 @@ public final class GunSounds {
             s.setEchoSound(silent(s.getEchoSound()));
         });
 
-        boolean silenced = hasSuppressor(stack);
+        // Der Sound des ersten Schusses enthält schon die ganze Salve.
+        if (AvtomatBurst.isFollowUp(shooter)) return;
+
+        boolean silenced = set[1] != null && hasSuppressor(stack);
         String base = silenced ? set[1] : set[0];
+        if (AVTOMAT.equals(base)) {
+            int shots = event.getShotProfile().magazineContents().count();
+            if (shots < AvtomatBurst.SHOTS) base += "_x" + Math.max(1, shots);
+        }
         int[] tiers = silenced ? SILENCER_TIERS : NORMAL_TIERS;
         double maxRange = silenced ? SILENCER_MAX_RANGE : NORMAL_MAX_RANGE;
         Vec3 origin = shooter.getEyePosition();
@@ -277,6 +312,7 @@ public final class GunSounds {
             src.sendFailure(net.minecraft.network.chat.Component.literal("Keine Waffe mit Distanzsounds in der Hand (" + id + ")"));
             return 0;
         }
+        silenced &= set[1] != null;
         String base = silenced ? set[1] : set[0];
         int[] tiers = silenced ? SILENCER_TIERS : NORMAL_TIERS;
         Vec3 origin = player.getEyePosition().add(player.getLookAngle().scale(Math.max(dist, 0.01)));

@@ -11,6 +11,9 @@ description='''
 Zusätzliche Iron's-Artifice-Waffen für Cinder (Clockwork SMG).
 '''
 
+[[mixins]]
+config="cinder_arms.mixins.json"
+
 [[dependencies.cinder_arms]]
     modId="neoforge"
     type="required"

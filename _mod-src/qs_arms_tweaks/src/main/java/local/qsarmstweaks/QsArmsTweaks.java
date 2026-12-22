@@ -2,6 +2,8 @@ package local.qsarmstweaks;
 
 import com.qs.armsaddon.entity.RedIllificer;
 import com.qs.armsaddon.init.ModEntities;
+import io.redspace.irons_artifice.IronsArtifice;
+import io.redspace.irons_artifice.modifier.ModifierItem;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
@@ -33,6 +35,9 @@ public class QsArmsTweaks {
     public static final DeferredItem<AdmiralDrownedSpawnEggItem> ADMIRAL_DROWNED_SPAWN_EGG = ITEMS.register(
             "admiral_drowned_spawn_egg", () -> new AdmiralDrownedSpawnEggItem(new Item.Properties()));
 
+    public static final DeferredItem<ModifierItem> SLUG_MODIFIER = ITEMS.registerItem(
+            "slug_modifier", props -> new ModifierItem(props.stacksTo(1), new SlugModifier()));
+
     public QsArmsTweaks(IEventBus modBus) {
         ITEMS.register(modBus);
         modBus.addListener(QsArmsTweaks::addCreative);
@@ -47,6 +52,8 @@ public class QsArmsTweaks {
         if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
             event.accept(RED_ILLIFICER_SPAWN_EGG.get());
             event.accept(ADMIRAL_DROWNED_SPAWN_EGG.get());
+        } else if (event.getTabKey().equals(IronsArtifice.CREATIVE_TAB.getKey())) {
+            event.accept(SLUG_MODIFIER.get());
         }
     }
 }

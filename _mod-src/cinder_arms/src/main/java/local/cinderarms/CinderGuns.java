@@ -15,6 +15,7 @@ import io.redspace.irons_artifice.data.RecoilProfile;
 import io.redspace.irons_artifice.data.ReloadCue;
 import io.redspace.irons_artifice.data.ReloadCueStack;
 import io.redspace.irons_artifice.data.ShotComponentTemplate;
+import io.redspace.irons_artifice.data.ShotComponents;
 import io.redspace.irons_artifice.gun.ArmPoseKind;
 import io.redspace.irons_artifice.gun.GunProfile;
 import io.redspace.irons_artifice.gun.GunState;
@@ -74,6 +75,9 @@ public final class CinderGuns {
     /** Musket: Streuung 0.5 im Code, in Cinder per Config auf 1.0 gesetzt. */
     public static final double OVER_UNDER_SPREAD = 1.0;
 
+    /** Nachladezeit 2 s wie die Blunderbuss (qs_arms_tweaks GunReloadSpeed). Über das Tempo statt die Ticks, damit Animation und Cues mitskalieren. */
+    public static final double OVER_UNDER_RELOAD_SPEED = 1.5 / 2.0;
+
     /**
      * Over/Under: Modell, Animationen, Nachlade-Sounds der Blunderbuss, Werte der Musket, 1 Projektil pro Schuss
      * (Blunderbuss: 8). Nachlade-Cues laufen auf der Animations-Zeitachse und skalieren mit der Nachladezeit mit.
@@ -81,7 +85,7 @@ public final class CinderGuns {
     public static final GunProfile OVER_UNDER = GunProfile.builder(
                     OVER_UNDER_MAGAZINE,
                     5,          // Modifier-Slots wie Musket
-                    30,         // Nachladezeit Blunderbuss (1,5 s), auf Nutzerwunsch statt Musket (60)
+                    30,         // Zeitachse der Blunderbuss-Animation (1,5 s), mit OVER_UNDER_RELOAD_SPEED real 2 s
                     FireMode.SEMI,
                     ArmPoseKind.RIFLE,
                     ShotComponentTemplate.builder(
@@ -90,6 +94,7 @@ public final class CinderGuns {
                                     0.0,        // Rückstoß auf den Spieler wie Musket
                                     1,          // Feuerpause wie Musket
                                     RecoilProfile.of(30.0f, 0.45f, 1.9f, 111))
+                            .value(ShotComponents.RELOAD_SPEED_MULTIPLIER, OVER_UNDER_RELOAD_SPEED)
                             .bulletSpeedMultiplier(1.5)
                             // Platzhalter: der echte Schuss-Sound kommt aus GunSounds (Distanz-System)
                             .gunshotSound(

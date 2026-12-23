@@ -12,6 +12,7 @@
   ],
   "client": [
     "InputHandlerMixin",
+    "OffhandFireMixin",
     "ScopeMountMixin"
   ],
   "injectors": {

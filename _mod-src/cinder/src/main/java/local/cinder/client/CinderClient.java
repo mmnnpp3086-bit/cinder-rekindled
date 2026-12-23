@@ -42,7 +42,7 @@ public final class CinderClient {
             NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> local.cinder.client.xaero.XaeroBannerWaypoints.tick());
         }
         NeoForge.EVENT_BUS.addListener(CinderClient::enforceCameraLock);
-        RenderStateGuard.init();
+        RenderStateGuard.init(modBus);
     }
 
     /** Outside of safe zones the server locks the camera: F5 is undone right after the key is handled, before rendering. */

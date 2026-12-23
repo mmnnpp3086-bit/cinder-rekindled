@@ -23,6 +23,9 @@ public final class GunReloadSpeed {
     /** Six-Shooter: 2 s instead of 1 s. */
     public static final double SIX_SHOOTER_RELOAD_SECONDS = 2.0;
 
+    /** Blunderbuss: 2 s instead of 1.5 s (Over/Under in cinder_arms matches). */
+    public static final double BLUNDERBUSS_RELOAD_SECONDS = 2.0;
+
     public static void apply(GunProfile profile, ShotComponentMap base) {
         double seconds;
         if (profile == Guns.MUSKET) {
@@ -31,6 +34,8 @@ public final class GunReloadSpeed {
             seconds = BLACKPOWDER_REVOLVER_RELOAD_SECONDS;
         } else if (profile == Guns.SIX_SHOOTER) {
             seconds = SIX_SHOOTER_RELOAD_SECONDS;
+        } else if (profile == Guns.BLUNDERBUSS) {
+            seconds = BLUNDERBUSS_RELOAD_SECONDS;
         } else {
             return;
         }

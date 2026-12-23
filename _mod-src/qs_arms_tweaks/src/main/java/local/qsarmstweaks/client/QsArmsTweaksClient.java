@@ -27,6 +27,11 @@ public final class QsArmsTweaksClient {
         public static void itemDecorations(net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent event) {
             GunAmmoDecorator.register(event);
         }
+
+        @SubscribeEvent
+        public static void bakedModels(net.neoforged.neoforge.client.event.ModelEvent.ModifyBakingResult event) {
+            GunGuiScale.register(event);
+        }
     }
 
     @EventBusSubscriber(modid = QsArmsTweaks.MOD_ID, value = Dist.CLIENT)

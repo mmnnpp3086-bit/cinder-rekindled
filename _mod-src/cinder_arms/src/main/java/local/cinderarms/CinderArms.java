@@ -111,7 +111,8 @@ public final class CinderArms {
         event.registrar("1").optional()
                 .playToClient(FarShotPayload.TYPE, FarShotPayload.CODEC, FarShotPayload::handle)
                 .playToClient(ShriekPayload.TYPE, ShriekPayload.CODEC, ShriekPayload::handle)
-                .playToClient(BellPayload.TYPE, BellPayload.CODEC, BellPayload::handle);
+                .playToClient(BellPayload.TYPE, BellPayload.CODEC, BellPayload::handle)
+                .playToServer(AbortReloadPayload.TYPE, AbortReloadPayload.CODEC, AbortReloadPayload::handle);
     }
 
     public static void onBuildCreativeTabs(BuildCreativeModeTabContentsEvent event) {

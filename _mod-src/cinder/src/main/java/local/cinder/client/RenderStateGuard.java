@@ -7,10 +7,12 @@ import com.mojang.logging.LogUtils;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.network.chat.Component;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.client.event.ClientPlayerChangeGameTypeEvent;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
@@ -32,7 +34,9 @@ import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 /**
  * Workaround + diagnosis for a rare bug (cause unknown) where the first-person hand, the HUD and the
@@ -43,6 +47,8 @@ import java.util.List;
  *     Smooth Loading Screen (JuxtUI, 1.2 s after loading) is ignored unless it gets stuck.</li>
  * <li>A key (F9) writes the render state at every stage of one frame to the log and saves a screenshot. The
  *     same dump is logged once per login while everything is presumably fine, for comparison.</li>
+ * <li>The bug often starts when the game mode changes or an inventory opens, so a few single frames after that
+ *     are checked for GL state Minecraft never repairs by itself. Querying GL is slow, so this must not run every frame.</li>
  * </ul>
  */
 public final class RenderStateGuard {
@@ -61,6 +67,18 @@ public final class RenderStateGuard {
     private static String requested;    // dump the next full frame, with this reason
     private static boolean userRequest;
     private static List<String> dump;   // != null while a frame is being recorded
+
+    /** When to check after a trigger: right away, after the opening animation, and once more later. */
+    private static final long[] SAMPLE_DELAYS_MS = {0, 500, 2_000};
+    private static final int MAX_ANOMALY_DUMPS = 10;
+    private static final int GL_ADD = 0x8006;
+
+    private static final List<Long> samples = new ArrayList<>(); // due times
+    private static final Set<String> anomalies = new LinkedHashSet<>();
+    private static String sampleReason = "";
+    private static boolean sampling;    // the recorded frame is an automatic sample
+    private static int anomalyDumps;
+    private static int handStages;
 
     private RenderStateGuard() {}
 
@@ -85,11 +103,27 @@ public final class RenderStateGuard {
                 userRequest = true;
             }
         });
+        bus.addListener((ClientPlayerChangeGameTypeEvent e) ->
+                sampleAfter("game mode " + e.getCurrentGameType() + " -> " + e.getNewGameType()));
+        bus.addListener((ScreenEvent.Opening e) -> {
+            if (e.getNewScreen() instanceof AbstractContainerScreen<?>) sampleAfter("opening " + e.getNewScreen().getClass().getName());
+        });
         bus.addListener((ClientPlayerNetworkEvent.LoggingIn e) -> baselineAt = System.currentTimeMillis() + BASELINE_DELAY_MS);
-        bus.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> baselineAt = 0);
+        bus.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> {
+            baselineAt = 0;
+            samples.clear();
+        });
+    }
+
+    private static void sampleAfter(String reason) {
+        long now = System.currentTimeMillis();
+        samples.clear();
+        for (long delay : SAMPLE_DELAYS_MS) samples.add(now + delay);
+        sampleReason = reason;
     }
 
     private static void beforeHand(RenderHandEvent event) {
+        handStages++;
         check("hand " + event.getHand());
     }
 
@@ -127,8 +161,17 @@ public final class RenderStateGuard {
             baselineAt = 0;
             if (requested == null) requested = "automatic baseline for comparison";
         }
+        if (!samples.isEmpty() && System.currentTimeMillis() >= samples.getFirst()) {
+            samples.removeFirst();
+            if (requested == null) {
+                requested = "check after " + sampleReason;
+                sampling = true;
+            }
+        }
         if (requested == null || mc.level == null || mc.player == null) return;
         dump = new ArrayList<>();
+        anomalies.clear();
+        handStages = 0;
         record("frame start");
     }
 
@@ -140,8 +183,17 @@ public final class RenderStateGuard {
         Minecraft mc = Minecraft.getInstance();
         StringBuilder sb = new StringBuilder("[cinder] Render state dump (").append(requested).append(")\n");
         boolean byUser = userRequest;
+        boolean sample = sampling && !byUser;
+        sampling = false;
+        String reason = requested;
         requested = null;
         userRequest = false;
+        if (sample && anomalies.isEmpty() && !reason.contains("game mode")) {
+            LOG.debug("[cinder] Render state ok, {}", reason);
+            return;
+        }
+        sb.append("  Abnormal: ").append(anomalies.isEmpty() ? "nothing" : String.join("; ", anomalies))
+          .append(", hand stages=").append(handStages).append('\n');
         if (mc.player != null) {
             sb.append("  screen=").append(mc.screen == null ? "none" : mc.screen.getClass().getName())
               .append(" camera=").append(mc.options.getCameraType())
@@ -157,7 +209,9 @@ public final class RenderStateGuard {
         sb.append("  Spatial GUI: isExtractingScreen=")
           .append(staticField("org.tastytrash.spatialGUI.render.SpatialGUIRenderer", "isExtractingScreen")).append('\n');
         for (String line : lines) sb.append("  ").append(line).append('\n');
-        LOG.info(sb.toString());
+        if (!sample) LOG.info(sb.toString());
+        else if (anomalies.isEmpty()) LOG.debug(sb.toString());
+        else if (anomalyDumps++ < MAX_ANOMALY_DUMPS) LOG.warn(sb.toString());
         if (byUser) {
             Screenshot.grab(mc.gameDirectory, mc.getMainRenderTarget(), message -> mc.execute(() -> {
                 if (mc.player == null) return;
@@ -173,18 +227,24 @@ public final class RenderStateGuard {
         ShaderInstance shader = RenderSystem.getShader();
         int[] mask = new int[4];
         GL11.glGetIntegerv(GL11.GL_COLOR_WRITEMASK, mask);
+        int equationRgb = GL11.glGetInteger(GL20.GL_BLEND_EQUATION_RGB);
+        int equationAlpha = GL11.glGetInteger(GL20.GL_BLEND_EQUATION_ALPHA);
+        String glBlend = GL11.glIsEnabled(GL11.GL_BLEND)
+                + " rgb=" + GL11.glGetInteger(GL14.GL_BLEND_SRC_RGB) + "/" + GL11.glGetInteger(GL14.GL_BLEND_DST_RGB)
+                + " alpha=" + GL11.glGetInteger(GL14.GL_BLEND_SRC_ALPHA) + "/" + GL11.glGetInteger(GL14.GL_BLEND_DST_ALPHA);
+        String cached = cachedBlend();
+        if (equationRgb != GL_ADD || equationAlpha != GL_ADD) anomalies.add("blend equation " + stage);
+        if (mask[0] == 0 || mask[1] == 0 || mask[2] == 0) anomalies.add("colour mask " + stage);
+        if (!cached.startsWith("?") && !cached.equals(glBlend)) anomalies.add("GL blend differs from cache " + stage);
         float[] blendColor = new float[4];
         GL11.glGetFloatv(0x8005 /* GL_BLEND_COLOR */, blendColor);
         dump.add(String.format(java.util.Locale.ROOT,
-                "%-22s color=%s fog=%s..%s shader=%s | GL blend=%b rgb=%d/%d alpha=%d/%d eq=%d/%d color=%s | cached blend %s"
+                "%-22s color=%s fog=%s..%s shader=%s | GL blend=%s eq=%d/%d color=%s | cached blend %s"
                         + " | mask=%s depth=%b func=%d write=%b cull=%b scissor=%b stencil=%b logicOp=%b | fbo=%d main=%d program=%d",
                 stage, Arrays.toString(RenderSystem.getShaderColor()),
                 RenderSystem.getShaderFogStart(), RenderSystem.getShaderFogEnd(), shader == null ? "none" : shader.getName(),
-                GL11.glIsEnabled(GL11.GL_BLEND),
-                GL11.glGetInteger(GL14.GL_BLEND_SRC_RGB), GL11.glGetInteger(GL14.GL_BLEND_DST_RGB),
-                GL11.glGetInteger(GL14.GL_BLEND_SRC_ALPHA), GL11.glGetInteger(GL14.GL_BLEND_DST_ALPHA),
-                GL11.glGetInteger(GL20.GL_BLEND_EQUATION_RGB), GL11.glGetInteger(GL20.GL_BLEND_EQUATION_ALPHA),
-                Arrays.toString(blendColor), cachedBlend(), Arrays.toString(mask),
+                glBlend, equationRgb, equationAlpha,
+                Arrays.toString(blendColor), cached, Arrays.toString(mask),
                 GL11.glIsEnabled(GL11.GL_DEPTH_TEST), GL11.glGetInteger(GL11.GL_DEPTH_FUNC),
                 GL11.glGetBoolean(GL11.GL_DEPTH_WRITEMASK), GL11.glIsEnabled(GL11.GL_CULL_FACE),
                 GL11.glIsEnabled(GL11.GL_SCISSOR_TEST), GL11.glIsEnabled(GL11.GL_STENCIL_TEST),

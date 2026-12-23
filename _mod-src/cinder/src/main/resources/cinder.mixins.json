@@ -23,6 +23,7 @@
     "client.EntityBellGlowMixin",
     "client.HandsRenderMixin",
     "client.HungerBarMixin",
+    "client.RenderTargetMixin",
     "client.ShopPaymentItemDepthMixin",
     "client.WaystoneButtonCooldownMixin",
     "client.WaystoneSelectionSortMixin"

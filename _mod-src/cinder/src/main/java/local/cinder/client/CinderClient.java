@@ -43,6 +43,7 @@ public final class CinderClient {
         }
         NeoForge.EVENT_BUS.addListener(CinderClient::enforceCameraLock);
         RenderStateGuard.init(modBus);
+        VeilHandFix.init();
     }
 
     /** Outside of safe zones the server locks the camera: F5 is undone right after the key is handled, before rendering. */

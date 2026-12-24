@@ -7,7 +7,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-/** Client -> Server: Abzug beim Nachladen gedrückt (StagedReload). Der Schuss folgt direkt danach als normales Paket von Iron's bzw. Q's Arms. */
+/** Client -> Server: Nachladen abgebrochen (client/ReloadAbort). */
 public record AbortReloadPayload(boolean offhand) implements CustomPacketPayload {
     public static final Type<AbortReloadPayload> TYPE =
             new Type<>(ResourceLocation.fromNamespaceAndPath(CinderArms.MODID, "abort_reload"));

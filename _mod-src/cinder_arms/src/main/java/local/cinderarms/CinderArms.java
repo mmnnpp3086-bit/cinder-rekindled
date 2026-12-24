@@ -2,6 +2,7 @@ package local.cinderarms;
 
 import io.redspace.irons_artifice.IronsArtifice;
 import io.redspace.irons_artifice.item.GunItem;
+import io.redspace.irons_artifice.modifier.ModifierItem;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -92,6 +93,64 @@ public final class CinderArms {
     public static final DeferredItem<GunItem> CONVERSION_CHAIN =
             ITEMS.registerItem("conversion_chain", props -> new GunItem(props.durability(CONVERSION_DURABILITY), CinderGuns.CONVERSION_CHAIN));
 
+    /** Haltbarkeit wie die Blunderbuss (qs_arms_tweaks GunDurability: 200), Reparatur mit Brass Sheets (qs_arms_tweaks GunRepair). */
+    public static final int GALLUP_DURABILITY = 200;
+
+    /** Gallup Shotgun: doppelläufig mit Trommel und Unterhebel, 4 Schuss, Werte der Blunderbuss. */
+    public static final DeferredItem<GallupItem> GALLUP =
+            ITEMS.registerItem("gallup", props -> new GallupItem(props.durability(GALLUP_DURABILITY), CinderGuns.GALLUP));
+
+    /** Haltbarkeit wie Mosin-Nagant und Bolt Action Rifle, Reparatur mit Iron Sheets. */
+    public static final int FALLI_DURABILITY = 600;
+
+    /** Falli: vollautomatischer FN-FAL-Prototyp mit gekürztem Lauf, 20 Schuss im Wechselmagazin. */
+    public static final DeferredItem<GunItem> FALLI =
+            ITEMS.registerItem("falli", props -> new GunItem(props.durability(FALLI_DURABILITY), CinderGuns.FALLI));
+
+    /** Haltbarkeit wie die Falli, Reparatur mit Iron Sheets. */
+    public static final int GERAET_06_DURABILITY = 600;
+
+    /** Gerät 06: halbautomatisch, 30 Schuss, aufladbarer Schuss (ChargeShot). */
+    public static final DeferredItem<Geraet06Item> GERAET_06 =
+            ITEMS.registerItem("geraet_06", props -> new Geraet06Item(props.durability(GERAET_06_DURABILITY), CinderGuns.GERAET_06));
+
+    /** Berthier: Repetierer, 3 Schuss, leer mit Ladestreifen nachgeladen, Haltbarkeit wie die Vetterli. */
+    public static final DeferredItem<GunItem> BERTHIER =
+            ITEMS.registerItem("berthier", props -> new GunItem(props.durability(VETTERLI_71_DURABILITY), CinderGuns.BERTHIER));
+
+    /** Berthier Chauchat: Berthier mit dem halbrunden Magazin der Chauchat, 25 Schuss. */
+    public static final DeferredItem<GunItem> BERTHIER_CHAUCHAT =
+            ITEMS.registerItem("berthier_chauchat", props -> new GunItem(props.durability(VETTERLI_71_DURABILITY), CinderGuns.BERTHIER_CHAUCHAT));
+
+    /** 28 volle Magazine. */
+    public static final int CHAUCHAT_DURABILITY = 700;
+
+    /** Chauchat: langsames Maschinengewehr, 25 Schuss. */
+    public static final DeferredItem<GunItem> CHAUCHAT =
+            ITEMS.registerItem("chauchat", props -> new GunItem(props.durability(CHAUCHAT_DURABILITY), CinderGuns.CHAUCHAT));
+
+/** Wie der Six-Shooter (qs_arms_tweaks GunDurability: 500), Reparatur mit Iron Sheets. */
+public static final int PPR_DURABILITY = 500;
+
+/** PPR: halbautomatische Maschinenpistole mit Schubstock, 10 Schuss, Schusswerte und Sounds des Six-Shooter. */
+public static final DeferredItem<GunItem> PPR =
+        ITEMS.registerItem("ppr", props -> new GunItem(props.durability(PPR_DURABILITY), CinderGuns.PPR));
+
+    /** Wie die PPR, Reparatur mit Iron Sheets. */
+    public static final int LERCKER_DURABILITY = 500;
+
+    /** Lercker: kleine halbautomatische Maschinenpistole mit Schubstock, 10 Schuss, Schusswerte und Sounds des Black Powder Revolver. */
+    public static final DeferredItem<GunItem> LERCKER =
+            ITEMS.registerItem("lercker", props -> new GunItem(props.durability(LERCKER_DURABILITY), CinderGuns.LERCKER));
+
+    /** Ember Sight: offenes Reflexvisier als Aufsatz für jede Waffe mit attachment_optic. */
+    public static final DeferredItem<ModifierItem> EMBER_SIGHT =
+            ITEMS.registerItem("ember_sight_modifier", props -> new ModifierItem(props.stacksTo(1), new EmberSight()));
+
+    /** Can: Schalldämpfer aus einer Energy-Drink-Dose, wirkt wie der Suppressor, +3 Wear (qs_arms_tweaks GunDurability). */
+    public static final DeferredItem<ModifierItem> CAN_SUPPRESSOR =
+            ITEMS.registerItem("can_suppressor_modifier", props -> new ModifierItem(props.stacksTo(1), new CanSuppressor()));
+
     public CinderArms(IEventBus modBus, ModContainer container) {
         ITEMS.register(modBus);
         modBus.addListener(CinderArms::onBuildCreativeTabs);
@@ -100,9 +159,21 @@ public final class CinderArms {
         ShriekSounds.register();
         BellSounds.register();
         AvtomatBurst.register();
+        ChargeShot.register();
+        EmberSight.register();
         if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()) {
             local.cinderarms.client.ShriekSound.register();
             local.cinderarms.client.AvtomatRecoil.register();
+            local.cinderarms.client.ReloadAbort.register();
+            local.cinderarms.client.ChargeTrigger.register();
+            local.cinderarms.client.ChargeVisuals.register();
+            modBus.addListener(local.cinderarms.client.ChargeBar::register);
+            local.cinderarms.client.ReflexAim.register();
+            modBus.addListener((net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers event) -> {
+                io.redspace.irons_artifice.client.gun.AttachmentRenderableRegistry.register(EmberSight.ID, new local.cinderarms.client.EmberSightRenderer(new org.joml.Matrix4f()));
+                io.redspace.irons_artifice.client.gun.AttachmentRenderableRegistry.register(CanSuppressor.ID, new io.redspace.irons_artifice.client.gun.AttachmentGeoRenderer(
+                        new io.redspace.irons_artifice.client.gun.SimpleItemGeoModel<>(MODID, "can_suppressor", "model/can_suppressor", "empty")));
+            });
         }
         modBus.addListener(CinderArms::registerPayloads);
     }
@@ -112,6 +183,8 @@ public final class CinderArms {
                 .playToClient(FarShotPayload.TYPE, FarShotPayload.CODEC, FarShotPayload::handle)
                 .playToClient(ShriekPayload.TYPE, ShriekPayload.CODEC, ShriekPayload::handle)
                 .playToClient(BellPayload.TYPE, BellPayload.CODEC, BellPayload::handle)
+                .playToClient(ChargeStatePayload.TYPE, ChargeStatePayload.CODEC, ChargeStatePayload::handle)
+                .playToServer(ChargeInputPayload.TYPE, ChargeInputPayload.CODEC, ChargeInputPayload::handle)
                 .playToServer(AbortReloadPayload.TYPE, AbortReloadPayload.CODEC, AbortReloadPayload::handle);
     }
 
@@ -130,6 +203,16 @@ public final class CinderArms {
             event.accept(ROMERO);
             event.accept(CONVERSION);
             event.accept(CONVERSION_CHAIN);
+            event.accept(GALLUP);
+            event.accept(FALLI);
+            event.accept(GERAET_06);
+            event.accept(BERTHIER);
+            event.accept(BERTHIER_CHAUCHAT);
+            event.accept(CHAUCHAT);
+            event.accept(PPR);
+            event.accept(LERCKER);
+            event.accept(EMBER_SIGHT);
+            event.accept(CAN_SUPPRESSOR);
         }
     }
 }

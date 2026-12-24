@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "minVersion": "0.8.5",
+  "package": "local.cinder.mixin.punchy",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "PunchyMedkitEquipMixin",
+    "PunchyMedkitMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

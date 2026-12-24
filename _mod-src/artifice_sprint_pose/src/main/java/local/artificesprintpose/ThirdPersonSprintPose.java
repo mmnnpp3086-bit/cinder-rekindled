@@ -41,7 +41,7 @@ public final class ThirdPersonSprintPose {
                 ? WeaponLower.isLowered()
                 : LoweredSync.isOtherLowered(player.getId());
         if (!(player.isSprinting() || lowered) || player.isSpectator() || player.isSwimming() || player.isFallFlying()) return false;
-        if (GunItem.isScoping(player) || GunItem.isChargingBayonet(player)) return false;
+        if (SprintPoseState.isAiming(player) || GunItem.isChargingBayonet(player)) return false;
         return gunWantsPose(player, player.getMainHandItem()) || gunWantsPose(player, player.getOffhandItem());
     }
 

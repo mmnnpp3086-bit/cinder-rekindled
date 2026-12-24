@@ -72,7 +72,20 @@ public class ZoneData extends SavedData {
     /** Extra properties a zone can have on top of its type (set with //cinderzone attribute). */
     public enum ZoneAttribute {
         /** Players inside slowly get an overgrown azalea / spore blossom screen edge (client overlay, no other effect yet). */
-        ECOLOGICAL_SUCCESSION;
+        ECOLOGICAL_SUCCESSION(false),
+        /** On by default. When off, nobody can take items out of chests or other item GUIs ({@link StealGuard}). */
+        STEAL(true);
+
+        private final boolean defaultOn;
+
+        ZoneAttribute(boolean defaultOn) {
+            this.defaultOn = defaultOn;
+        }
+
+        /** Whether zones have this attribute unless it was turned off explicitly. */
+        public boolean defaultOn() {
+            return defaultOn;
+        }
 
         public String id() {
             return name().toLowerCase(Locale.ROOT);
@@ -124,6 +137,9 @@ public class ZoneData extends SavedData {
             this.team = team;
             this.anchorKind = anchor == null ? Anchor.NONE : anchorKind;
             this.anchor = anchor == null ? null : anchor.immutable();
+            for (ZoneAttribute attribute : ZoneAttribute.values()) {
+                if (attribute.defaultOn()) attributes.add(attribute);
+            }
         }
 
         private void setBoxInternal(BlockPos a, BlockPos b) {
@@ -390,6 +406,10 @@ public class ZoneData extends SavedData {
                 ZoneAttribute attribute = ZoneAttribute.byId(at.getAsString());
                 if (attribute != null) zone.attributes.add(attribute);
             }
+            for (Tag at : z.getList("attributes_off", Tag.TAG_STRING)) {
+                ZoneAttribute attribute = ZoneAttribute.byId(at.getAsString());
+                if (attribute != null) zone.attributes.remove(attribute);
+            }
             data.zones.put(zone.name(), zone);
             if (counts.length == CinderTeam.values().length) data.bannerCounts.put(zone.name(), counts);
         }
@@ -417,11 +437,15 @@ public class ZoneData extends SavedData {
                 z.putString("anchor_kind", zone.anchorKind().id());
                 z.put("anchor", NbtUtils.writeBlockPos(zone.anchor()));
             }
-            if (!zone.attributes().isEmpty()) {
-                ListTag attributes = new ListTag();
-                zone.attributes().forEach(at -> attributes.add(StringTag.valueOf(at.id())));
-                z.put("attributes", attributes);
+            // only what differs from the defaults: extra attributes, and default ones that were turned off
+            ListTag attributesOn = new ListTag();
+            ListTag attributesOff = new ListTag();
+            for (ZoneAttribute attribute : ZoneAttribute.values()) {
+                if (zone.has(attribute) == attribute.defaultOn()) continue;
+                (attribute.defaultOn() ? attributesOff : attributesOn).add(StringTag.valueOf(attribute.id()));
             }
+            if (!attributesOn.isEmpty()) z.put("attributes", attributesOn);
+            if (!attributesOff.isEmpty()) z.put("attributes_off", attributesOff);
             int[] counts = bannerCounts.get(zone.name());
             if (counts != null) z.putIntArray("banners", counts);
             list.add(z);

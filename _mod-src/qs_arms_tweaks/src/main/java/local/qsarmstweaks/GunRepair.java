@@ -13,7 +13,7 @@ import net.neoforged.neoforge.event.AnvilUpdateEvent;
  * Anvil repair for every gun with durability (see GunDurability):
  * each Create sheet restores REPAIR_PER_SHEET durability and costs 1 XP level.
  * Clockwork guns (item id contains "clockwork", e.g. irons_artifice:clockwork_rifle,
- * cinder_arms:clockwork_smg) take Brass Sheets, all other guns Iron Sheets.
+ * cinder_arms:clockwork_smg) and the Gallup Shotgun (brass frame) take Brass Sheets, all other guns Iron Sheets.
  * Does not raise the item's anvil work penalty (REPAIR_COST).
  */
 public final class GunRepair {
@@ -28,9 +28,15 @@ public final class GunRepair {
         return BuiltInRegistries.ITEM.getKey(gun.getItem()).getPath().contains("clockwork");
     }
 
+    private static final ResourceLocation GALLUP = ResourceLocation.parse("cinder_arms:gallup");
+
+    public static boolean takesBrass(ItemStack gun) {
+        return isClockwork(gun) || GALLUP.equals(BuiltInRegistries.ITEM.getKey(gun.getItem()));
+    }
+
     /** The sheet item that repairs this gun (Items.AIR if Create is missing). */
     public static Item repairSheet(ItemStack gun) {
-        return BuiltInRegistries.ITEM.get(isClockwork(gun) ? BRASS_SHEET : IRON_SHEET);
+        return BuiltInRegistries.ITEM.get(takesBrass(gun) ? BRASS_SHEET : IRON_SHEET);
     }
 
     /** Game bus (fires client side only): "Repair: <sheet> (anvil)" line on every gun with durability. */

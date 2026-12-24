@@ -1,0 +1,7 @@
+{
+  "values": [
+    "cinder_arms:ember_sight_modifier",
+    "irons_artifice:scope_attachment_modifier",
+    { "id": "artificesassortie:grip_hold_stabilization_modifier", "required": false }
+  ]
+}

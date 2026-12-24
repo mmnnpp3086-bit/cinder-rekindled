@@ -23,6 +23,7 @@
   "death.attack.cinder.ecological_succession.player": "%1$s was reclaimed by the overgrowth while fighting %2$s",
   "item.cinder.gas_mask": "Gas Mask",
   "item.cinder.gas_mask_filter": "Gas Mask Filter",
+  "item.cinder.medkit": "Medkit",
   "subtitles.cinder.gas_mask_filter.twist": "Gas Mask Filter ratchets",
   "key.cinder.dump_render_state": "Cinder: Log Render State",
   "message.cinder.render_state_dumped": "Render state written to the log"

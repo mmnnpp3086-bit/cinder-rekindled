@@ -56,6 +56,12 @@ public final class SprintPoseState {
         return GUN_CLASS != null && !stack.isEmpty() && GUN_CLASS.isInstance(stack.getItem());
     }
 
+    /** True while the local player is in a world with no screen open and a gun in the main hand. */
+    public static boolean isPlayingWithGun() {
+        Minecraft mc = Minecraft.getInstance();
+        return mc.player != null && mc.screen == null && isGun(mc.player.getMainHandItem());
+    }
+
     private static boolean call(MethodHandle h, Object arg) {
         if (h == null) return false;
         try {
@@ -65,11 +71,16 @@ public final class SprintPoseState {
         }
     }
 
+    /** Scope, or any other sight that aims by holding right click with the gun (e.g. Ember Sight in cinder_arms). */
+    static boolean isAiming(LivingEntity entity) {
+        return call(IS_SCOPING, entity) || entity.isUsingItem() && isGun(entity.getUseItem()) && !call(IS_CHARGING_BAYONET, entity);
+    }
+
     private static boolean wantsPose(LocalPlayer player, ItemStack stack) {
         if (!isGun(stack)) return false;
         boolean sprint = SprintPoseConfig.ENABLED.get() && player.isSprinting();
         if (!sprint && !WeaponLower.isLowered()) return false;
-        if (call(IS_SCOPING, player) || call(IS_CHARGING_BAYONET, player)) return false;
+        if (isAiming(player) || call(IS_CHARGING_BAYONET, player)) return false;
         if (!SprintPoseConfig.WHILE_RELOADING.get() && call(IS_RELOADING, stack)) return false;
         return true;
     }

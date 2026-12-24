@@ -19,8 +19,7 @@ import org.jetbrains.annotations.Nullable;
 /**
  * Nachladen Patrone für Patrone: Iron's füllt das Magazin erst am Ende der Animation. Bei allen Waffen, die einzeln oder mit
  * Ladestreifen laden, kommt jede Patrone hier genau dann ins Magazin (und aus dem Inventar), wenn die Hand sie in der Animation
- * hineindrückt (mixin/ReloadStateMixin). Mit geladenen Patronen bricht der Abzug das Nachladen ab und schießt
- * (mixin/InputHandlerMixin, mixin/OffhandFireMixin, AbortReloadPayload).
+ * hineindrückt (mixin/ReloadStateMixin). Abbrechen: client/ReloadAbort und AbortReloadPayload.
  * Die Zeiten sind Sekunden auf der Nachlade-Animation, wie in tools/.../Gen*Animations.java bzw. den Animationen von Iron's und epiaa.
  */
 public final class StagedReload {
@@ -38,6 +37,15 @@ public final class StagedReload {
             loop("cinder_arms:alamo", 0.9 + 0.31, 0.5, CinderGuns.ALAMO_MAGAZINE),
             loop("cinder_arms:conversion", 0.7 + 0.86, 1.1, CinderGuns.CONVERSION_MAGAZINE),
             loop("cinder_arms:conversion_chain", 0.7 + 0.86, 1.1, CinderGuns.CONVERSION_CHAIN_MAGAZINE),
+            loop("cinder_arms:gallup", 0.4 + 0.8, 1.0, CinderGuns.GALLUP_MAGAZINE),
+            // ein Handgriff für das ganze Magazin; geschossen wird erst, wenn der Ladehebel wieder vorne ist (Ende des Nachladens)
+            loop("cinder_arms:falli", CinderGuns.FALLI_MAGAZINE_IN, 1.0, 1),
+            loop("cinder_arms:geraet_06", CinderGuns.GERAET_06_MAGAZINE_IN, 1.0, 1),
+            loop("cinder_arms:berthier_chauchat", CinderGuns.BERTHIER_CHAUCHAT_MAGAZINE_IN, 1.0, 1),
+            loop("cinder_arms:chauchat", CinderGuns.CHAUCHAT_MAGAZINE_IN, 1.0, 1),
+            loop("cinder_arms:ppr", CinderGuns.PPR_MAGAZINE_IN, 1.0, 1),
+            // Lercker: das Magazin zählt erst, wenn die Kappe wieder vorne ist
+            loop("cinder_arms:lercker", CinderGuns.LERCKER_RELEASE + 0.04, 1.0, 1),
             // die Animation hat nur vier Handgriffe, das Magazin fasst im Pack 6 (qs_arms_tweaks): dann manchmal zwei auf einmal
             loop("irons_artifice:arquebus", 0.8333, 0.3333, 4),
             // der Sprung zu den fehlenden Patronen (1,1 s) liegt direkt auf dem ersten Handgriff
@@ -73,6 +81,11 @@ public final class StagedReload {
             addIfPlayed(times, state, MosinReload.OPEN + CLIP_IN);
             for (double start = MosinReload.CLIP_END; start < MosinReload.CLOSE - EPSILON; start += MosinReload.ROUND) {
                 addIfPlayed(times, state, start + ROUND_IN);
+            }
+        } else if (stack.is(CinderArms.BERTHIER.get())) {
+            addIfPlayed(times, state, BerthierReload.OPEN + BerthierReload.CLIP_IN);
+            for (double start = BerthierReload.CLIP_END; start < BerthierReload.CLOSE - EPSILON; start += BerthierReload.ROUND) {
+                addIfPlayed(times, state, start + BerthierReload.ROUND_IN);
             }
         } else {
             Loop loop = LOOPS.get(BuiltInRegistries.ITEM.getKey(stack.getItem()));
@@ -135,10 +148,10 @@ public final class StagedReload {
         return state != null && stack.getItem() instanceof GunItem && !GunItem.getMagazine(stack).isEmpty() && !inserts(stack, state).isEmpty();
     }
 
-    /** Server: Nachladen abbrechen, das Geladene bleibt. Die Animation endet für alle Spieler in der Nähe. */
+    /** Server: Nachladen abbrechen (jede Waffe), das Geladene bleibt. Die Animation endet für alle Spieler in der Nähe. */
     public static void abort(LivingEntity living, InteractionHand hand) {
         ItemStack stack = living.getItemInHand(hand);
-        if (living.isAlive() && !living.isSpectator() && canAbort(stack)) stop(living, stack);
+        if (living.isAlive() && !living.isSpectator() && stack.getItem() instanceof GunItem && ReloadState.has(stack)) stop(living, stack);
     }
 
     private static void stop(LivingEntity living, ItemStack stack) {

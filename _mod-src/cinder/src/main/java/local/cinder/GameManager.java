@@ -182,6 +182,7 @@ public final class GameManager {
             }
             showTransition(data, player, zone);
             updateCameraLock(player, zone);
+            StealGuard.sync(player);
         }
     }
 

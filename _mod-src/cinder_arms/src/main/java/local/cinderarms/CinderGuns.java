@@ -559,5 +559,350 @@ public final class CinderGuns {
                 .build();
     }
 
+    /** Gallup: Trommel mit vier Kammern. */
+    public static final int GALLUP_MAGAZINE = 4;
+
+    /** Alles wie die Blunderbuss im Pack: 8 x 2,5 (qs_arms_tweaks GunDamage), Streuung 7. */
+    public static final double GALLUP_DAMAGE = 20.0;
+    public static final double GALLUP_SPREAD = 7.0;
+
+    /**
+     * Gallup Shotgun: doppelläufig, vierschüssige Trommel, Unterhebel, eigenes Modell und Animationen (tools/gallup/).
+     * Zwischen den beiden Läufen die Feuerpause der Blunderbuss (1 Tick), nach jedem Paar zwei Hebel-Hübe (GallupItem.LEVER_TICKS).
+     * Nachladen: 0,9 s + 1 s pro fehlender Patrone (ein Hebel-Hub, Patrone in die offene Kammer).
+     */
+    public static final GunProfile GALLUP = gallup();
+
+    private static GunProfile gallup() {
+        double loopStart = 0.4, round = 1.0;
+        double end = loopStart + round * GALLUP_MAGAZINE;
+        List<ReloadCue> cues = new ArrayList<>();
+        cues.add(new ReloadCue(0.0f, PlayableSound.of(IronsArtificeSounds.SIX_SHOOTER_HOLSTER, 1.25f, 0.75f, 0.85f)));
+        for (int i = 0; i < GALLUP_MAGAZINE; i++) {
+            double start = loopStart + round * i;
+            cues.add(new ReloadCue((float) (start + 0.1), PlayableSound.of(GunSounds.BOLT_OPEN, 1.25f, 0.9f, 1.0f)));
+            cues.add(new ReloadCue((float) (start + 0.36), PlayableSound.of(GunSounds.BOLT_CLOSE, 1.25f, 0.9f, 1.0f)));
+            cues.add(new ReloadCue((float) (start + 0.76), PlayableSound.of(IronsArtificeSounds.ARQUEBUS_LOAD, 1.25f, 0.85f, 1.0f)));
+        }
+        return GunProfile.builder(
+                        GALLUP_MAGAZINE,
+                        5,
+                        (int) Math.round((end + 0.5) * 20),
+                        FireMode.SEMI,
+                        ArmPoseKind.RIFLE,
+                        ShotComponentTemplate.builder(
+                                        GALLUP_DAMAGE,
+                                        GALLUP_SPREAD,
+                                        0.75,       // Rückstoß auf den Spieler
+                                        1,          // nur zwischen den beiden Läufen, sonst GallupItem.LEVER_TICKS
+                                        RecoilProfile.of(30.0f, 0.35f, 2.0f, 999))
+                                .projectileCount(8)
+                                // Platzhalter: der echte Schuss-Sound kommt aus GunSounds (Distanz-System)
+                                .gunshotSound(
+                                        GunShotSoundSettings.standardShot(IronsArtificeSounds.BLUNDERBUSS_SHOOT, 1.0f),
+                                        GunShotSoundSettings.standardEcho(IronsArtificeSounds.BULLET_ECHO_MUZZLELOADER, 0.75f),
+                                        PlayableSound.holder(SoundEvents.DISPENSER_FAIL))
+                                .muzzleFlash(MuzzleFlashType.LARGE)
+                                .build())
+                .topLoadConfig(new TopLoadConfig(loopStart, end - round, round))
+                .reloadCues(ReloadCueStack.of(cues.toArray(new ReloadCue[0])))
+                .equipSound(Guns.BLUNDERBUSS.equipSound())
+                // Anteil an der langen Feuerpause (1,4 s): zweimal Hebel auf und zu; ohne Hebel stumm (mixin/FireDelayStateMixin)
+                .fireCycleCues(FireCycleCueStack.of(
+                        new FireCycleCue(0.26f, PlayableSound.of(GunSounds.BOLT_OPEN, 1.0f, 0.9f, 1.0f)),
+                        new FireCycleCue(0.44f, PlayableSound.of(GunSounds.BOLT_CLOSE, 1.0f, 0.9f, 1.0f)),
+                        new FireCycleCue(0.63f, PlayableSound.of(GunSounds.BOLT_OPEN, 1.0f, 0.9f, 1.0f)),
+                        new FireCycleCue(0.81f, PlayableSound.of(GunSounds.BOLT_CLOSE, 1.0f, 0.9f, 1.0f))))
+                .animationAdjusters(new GallupHammerAdjuster())
+                .build();
+    }
+
+    /** Falli: Wechselmagazin. */
+    public static final int FALLI_MAGAZINE = 20;
+
+    /** Wunsch des Nutzers, wie der Six-Shooter. */
+    public static final double FALLI_DAMAGE = 8.0;
+
+    /** Wie die Clockwork Rifle im Pack (2.0 im Code, per config/irons_artifice-server.toml 2.1). */
+    public static final double FALLI_SPREAD = 2.1;
+
+    /** 10 % langsamere Kugel als normal. */
+    public static final double FALLI_BULLET_SPEED_MULTIPLIER = 0.9;
+
+    /** Sekunden auf der Nachlade-Animation: neues Magazin rastet ein (dann zählen die Kugeln) und Schlag gegen den Ladehebel. */
+    public static final double FALLI_MAGAZINE_IN = 1.72, FALLI_SLAP = 2.2;
+
+    /**
+     * Falli: FN-FAL-Prototyp in .30 Carbine mit gekürztem Lauf, eigenes Modell und Animationen (tools/falli/).
+     * Nachladen immer gleich, 2,8 s: Ladehebel links nach hinten, Magazin wechseln, Schlag gegen den Hebel. Zeiten in GenFalliAnimations.java.
+     */
+    public static final GunProfile FALLI = GunProfile.builder(
+                    FALLI_MAGAZINE,
+                    5,
+                    56,         // 2,8 s
+                    FireMode.AUTO,
+                    ArmPoseKind.RIFLE,
+                    ShotComponentTemplate.builder(
+                                    FALLI_DAMAGE,
+                                    FALLI_SPREAD,
+                                    0.0,
+                                    (int) Math.round(FalliFire.FIRE_DELAY),
+                                    RecoilProfile.of(8.5f, 0.35f, 0.6f, 1950))
+                            // genauer Wert, der Wechsel zwischen 3 und 4 Ticks steht in FalliFire
+                            .value(ShotComponents.FIRE_DELAY, FalliFire.FIRE_DELAY)
+                            .bulletSpeedMultiplier(FALLI_BULLET_SPEED_MULTIPLIER)
+                            // Platzhalter: der echte Schuss-Sound kommt aus GunSounds (Distanz-System)
+                            .gunshotSound(
+                                    GunShotSoundSettings.standardShot(IronsArtificeSounds.CLOCKWORK_RIFLE_SHOOT, 1.0f),
+                                    GunShotSoundSettings.standardEcho(IronsArtificeSounds.BULLET_ECHO_GENERIC, 1.0f),
+                                    PlayableSound.holder(SoundEvents.DISPENSER_FAIL))
+                            .build())
+            .reloadCues(ReloadCueStack.of(
+                    new ReloadCue(0.0f, PlayableSound.of(IronsArtificeSounds.SIX_SHOOTER_HOLSTER, 1.25f, 0.75f, 0.85f)),
+                    new ReloadCue(0.42f, PlayableSound.of(GunSounds.BOLT_OPEN, 1.25f, 0.95f, 1.05f)),
+                    new ReloadCue(0.84f, PlayableSound.of(IronsArtificeSounds.CLOCKWORK_RIFLE_EJECT_MAG, 1.25f, 0.9f, 1.0f)),
+                    new ReloadCue((float) FALLI_MAGAZINE_IN, PlayableSound.of(IronsArtificeSounds.CLOCKWORK_RIFLE_INSERT_MAG, 1.25f, 0.9f, 1.0f)),
+                    new ReloadCue((float) FALLI_SLAP, PlayableSound.of(GunSounds.BOLT_CLOSE, 1.25f, 1.1f, 1.2f))))
+            .equipSound(PlayableSound.of(GunSounds.BOLT_EQUIP, 0.5f, 0.95f, 1.15f))
+            .build();
+
+    /** Gerät 06: Wechselmagazin. */
+    public static final int GERAET_06_MAGAZINE = 30;
+
+    /** Halbautomatisch mit großem Magazin: zwischen Clockwork Rifle (7) und Musket (18), etwas über der Falli (8). */
+    public static final double GERAET_06_DAMAGE = 10.0;
+
+    /** Wie die Musket im Pack (0.5 im Code, per config/irons_artifice-server.toml 1.0). */
+    public static final double GERAET_06_SPREAD = 1.0;
+
+    /** 75 % Kugeltempo, voll aufgeladen das 1,5-fache davon (ChargeShot). */
+    public static final double GERAET_06_BULLET_SPEED_MULTIPLIER = 0.75;
+
+    /** Sekunden auf der Nachlade-Animation, wie in tools/geraet_06/GenGeraet06Animations.java: neues Magazin rastet ein, Schlag gegen den Ladehebel. */
+    public static final double GERAET_06_MAGAZINE_IN = 1.72, GERAET_06_SLAP = 2.2;
+
+    /** Gerät 06: Mauser-Prototyp mit ausgezogenem Schubstock und Lüftungsschlitzen, eigenes Modell und Animationen (tools/geraet_06/). */
+    public static final GunProfile GERAET_06 = GunProfile.builder(
+                    GERAET_06_MAGAZINE,
+                    5,
+                    56,         // 2,8 s
+                    FireMode.SEMI,
+                    ArmPoseKind.RIFLE,
+                    ShotComponentTemplate.builder(
+                                    GERAET_06_DAMAGE,
+                                    GERAET_06_SPREAD,
+                                    0.0,
+                                    5,
+                                    // Rückstoß der Musket
+                                    RecoilProfile.of(30.0f, 0.45f, 1.9f, 111))
+                            .bulletSpeedMultiplier(GERAET_06_BULLET_SPEED_MULTIPLIER)
+                            // Platzhalter: der echte Schuss-Sound kommt aus GunSounds (Distanz-System)
+                            .gunshotSound(
+                                    GunShotSoundSettings.standardShot(IronsArtificeSounds.CLOCKWORK_RIFLE_SHOOT, 1.0f),
+                                    GunShotSoundSettings.standardEcho(IronsArtificeSounds.BULLET_ECHO_GENERIC, 1.0f),
+                                    PlayableSound.holder(SoundEvents.DISPENSER_FAIL))
+                            .build())
+            .reloadCues(ReloadCueStack.of(
+                    new ReloadCue(0.0f, PlayableSound.of(IronsArtificeSounds.SIX_SHOOTER_HOLSTER, 1.25f, 0.75f, 0.85f)),
+                    new ReloadCue(0.42f, PlayableSound.of(GunSounds.BOLT_OPEN, 1.25f, 0.9f, 1.0f)),
+                    new ReloadCue(0.84f, PlayableSound.of(IronsArtificeSounds.CLOCKWORK_RIFLE_EJECT_MAG, 1.25f, 0.85f, 0.95f)),
+                    new ReloadCue((float) GERAET_06_MAGAZINE_IN, PlayableSound.of(IronsArtificeSounds.CLOCKWORK_RIFLE_INSERT_MAG, 1.25f, 0.85f, 0.95f)),
+                    new ReloadCue((float) GERAET_06_SLAP, PlayableSound.of(GunSounds.BOLT_CLOSE, 1.25f, 1.05f, 1.15f))))
+            // Klick beim Einrasten des Schubstocks, passend zur Animation: deshalb kaum andere Tonhöhe
+            .equipSound(PlayableSound.of(GunSounds.GERAET_EQUIP, 0.75f, 0.98f, 1.02f))
+            .animationAdjusters(new VentAdjuster())
+            .build();
+
+   /** PPR: Wechselmagazin im Griff. */
+    public static final int PPR_MAGAZINE = 10;
+
+    /** Schaden, Streuung, Feuerpause und Rückstoß wie der Six-Shooter (Iron's Guns.SIX_SHOOTER; weder Config noch qs_arms_tweaks ändern sie). */
+    public static final double PPR_DAMAGE = 8.0, PPR_SPREAD = 2.5;
+    public static final int PPR_FIRE_DELAY = 3;
+
+    /** Sekunden auf der Nachlade-Animation, wie in tools/ppr/GenPprAnimations.java: altes Magazin fällt, neues rastet ein, Lauf springt vor. */
+    public static final double PPR_DROP = 0.66, PPR_MAGAZINE_IN = 1.64, PPR_RELEASE = 2.06;
+
+    /** PPR: halbautomatische Maschinenpistole mit Schubstock, der Lauf ist der Ladehebel und fährt bei jedem Schuss zurück (tools/ppr/). */
+    public static final GunProfile PPR = GunProfile.builder(
+                    PPR_MAGAZINE,
+                    5,
+                    52,         // 2,6 s
+                    FireMode.SEMI,
+                    ArmPoseKind.RIFLE,
+                    ShotComponentTemplate.builder(
+                                    PPR_DAMAGE,
+                                    PPR_SPREAD,
+                                    0.0,
+                                    PPR_FIRE_DELAY,
+                                    RecoilProfile.of(15.0f, 0.5f, 2.7f, 465))
+                            // Platzhalter: der echte Schuss-Sound kommt aus GunSounds (Distanz-System)
+                            .gunshotSound(
+                                    GunShotSoundSettings.standardShot(IronsArtificeSounds.SIX_SHOOTER_SHOOT, 1.0f),
+                                    GunShotSoundSettings.standardEcho(IronsArtificeSounds.BULLET_ECHO_GENERIC_PISTOL, 1.1f),
+                                    PlayableSound.holder(SoundEvents.DISPENSER_FAIL))
+                            .build())
+            .reloadCues(ReloadCueStack.of(
+                    new ReloadCue(0.0f, PlayableSound.of(IronsArtificeSounds.SIX_SHOOTER_HOLSTER, 1.25f, 0.75f, 0.85f)),
+                    new ReloadCue(0.34f, PlayableSound.of(GunSounds.BOLT_OPEN, 1.25f, 1.0f, 1.1f)),
+                    new ReloadCue((float) PPR_DROP, PlayableSound.of(IronsArtificeSounds.CLOCKWORK_RIFLE_EJECT_MAG, 1.25f, 1.0f, 1.1f)),
+                    new ReloadCue((float) PPR_MAGAZINE_IN, PlayableSound.of(IronsArtificeSounds.CLOCKWORK_RIFLE_INSERT_MAG, 1.25f, 1.0f, 1.1f)),
+                    // der Lauf springt von selbst vor: Klick und Anschlag
+                    new ReloadCue((float) PPR_RELEASE - 0.04f, PlayableSound.of(IronsArtificeSounds.COCK_HAMMER, 1.25f, 1.15f, 1.25f)),
+                    new ReloadCue((float) PPR_RELEASE + 0.04f, PlayableSound.of(GunSounds.BOLT_CLOSE, 1.25f, 1.1f, 1.2f))))
+            // Schubstock rastet nach derselben Zeit ein wie bei der Gerät 06
+            .equipSound(PlayableSound.of(GunSounds.GERAET_EQUIP, 0.75f, 0.98f, 1.02f))
+            .build();
+
+    /** Lercker: Wechselmagazin im Griff, wie die PPR. */
+    public static final int LERCKER_MAGAZINE = 10;
+
+    /**
+     * Schaden, Streuung, Feuerpause, Schub und Rückstoß wie der Black Powder Revolver (Iron's Guns.BLACKPOWDER_REVOLVER;
+     * die Streuung dort 1.0 im Code, per config/irons_artifice-server.toml 1.3).
+     */
+    public static final double LERCKER_DAMAGE = 10.0, LERCKER_SPREAD = 1.3, LERCKER_BLOWBACK = 0.125;
+    public static final int LERCKER_FIRE_DELAY = 10;
+
+    /** Sekunden auf der Nachlade-Animation, wie in tools/lercker/GenLerckerAnimations.java: altes Magazin fällt, neues rastet ein, Hand zieht die Kappe, Kappe springt vor. */
+    public static final double LERCKER_DROP = 0.4, LERCKER_MAGAZINE_IN = 1.4, LERCKER_PULL = 1.96, LERCKER_RELEASE = 2.36;
+
+    /** Lercker: kleine halbautomatische Maschinenpistole mit dem Schubstock der PPR, die glatte Kappe hinten ist der Ladehebel (tools/lercker/). */
+    public static final GunProfile LERCKER = GunProfile.builder(
+                    LERCKER_MAGAZINE,
+                    5,
+                    60,         // 3 s
+                    FireMode.SEMI,
+                    ArmPoseKind.RIFLE,
+                    ShotComponentTemplate.builder(
+                                    LERCKER_DAMAGE,
+                                    LERCKER_SPREAD,
+                                    LERCKER_BLOWBACK,
+                                    LERCKER_FIRE_DELAY,
+                                    RecoilProfile.of(25.0f, 0.33f, 1.7f, 0))
+                            // Platzhalter: der echte Schuss-Sound kommt aus GunSounds (Distanz-System)
+                            .gunshotSound(
+                                    GunShotSoundSettings.standardShot(IronsArtificeSounds.BLACKPOWDER_REVOLVER_SHOOT, 1.0f),
+                                    GunShotSoundSettings.standardEcho(IronsArtificeSounds.BULLET_ECHO_GENERIC_PISTOL, 0.9f),
+                                    PlayableSound.holder(SoundEvents.DISPENSER_FAIL))
+                            .muzzleFlash(MuzzleFlashType.LARGE)
+                            .build())
+            .reloadCues(ReloadCueStack.of(
+                    new ReloadCue(0.0f, PlayableSound.of(IronsArtificeSounds.SIX_SHOOTER_HOLSTER, 1.25f, 0.75f, 0.85f)),
+                    new ReloadCue((float) LERCKER_DROP, PlayableSound.of(IronsArtificeSounds.CLOCKWORK_RIFLE_EJECT_MAG, 1.25f, 1.0f, 1.1f)),
+                    new ReloadCue((float) LERCKER_MAGAZINE_IN, PlayableSound.of(IronsArtificeSounds.CLOCKWORK_RIFLE_INSERT_MAG, 1.25f, 1.0f, 1.1f)),
+                    new ReloadCue((float) LERCKER_PULL + 0.1f, PlayableSound.of(GunSounds.BOLT_OPEN, 1.25f, 1.0f, 1.1f)),
+                    // die Kappe springt von selbst vor: Klick und Anschlag wie beim Lauf der PPR
+                    new ReloadCue((float) LERCKER_RELEASE - 0.04f, PlayableSound.of(IronsArtificeSounds.COCK_HAMMER, 1.25f, 1.15f, 1.25f)),
+                    new ReloadCue((float) LERCKER_RELEASE + 0.04f, PlayableSound.of(GunSounds.BOLT_CLOSE, 1.25f, 1.1f, 1.2f))))
+            // Schubstock rastet nach derselben Zeit ein wie bei der PPR
+            .equipSound(PlayableSound.of(GunSounds.GERAET_EQUIP, 0.75f, 0.98f, 1.02f))
+            .build();
+
     private CinderGuns() {}
+
+    /** Wunsch des Nutzers. */
+    public static final int BERTHIER_MAGAZINE = 3;
+    /** Chauchat und Berthier Chauchat haben dasselbe halbrunde Magazin. */
+    public static final int CHAUCHAT_MAGAZINE = 25;
+
+    /** Das lange Magazin zieht die Waffe nach unten: etwas mehr Streuung als die Berthier. */
+    public static final double BERTHIER_CHAUCHAT_SPREAD = 1.3;
+
+    /** Sekunden auf den Nachlade-Animationen (GenBerthierAnimations.java): neues Magazin rastet ein, dann zählen die Kugeln. */
+    public static final double BERTHIER_CHAUCHAT_MAGAZINE_IN = 2.2, CHAUCHAT_MAGAZINE_IN = 2.05;
+
+    /**
+     * Berthier: Repetierer mit eigenem Modell und eigenen Animationen (tools/berthier/), alle Schusswerte wie die Vetterli (Wunsch des Nutzers).
+     * Leer: Dreier-Ladestreifen, 2,4 s. Sonst einzeln, 1,6 s + 0,4 s pro Patrone (BerthierReload).
+     */
+    public static final GunProfile BERTHIER = berthier(BERTHIER_MAGAZINE, VETTERLI_71_SPREAD, BerthierReload.TIMELINE_TICKS, 1892)
+            .topLoadConfig(BerthierReload.SINGLES)
+            .reloadCues(ReloadCueStack.of(
+                    new ReloadCue(0.0f, PlayableSound.of(IronsArtificeSounds.SIX_SHOOTER_HOLSTER, 1.25f, 0.75f, 0.85f)),
+                    new ReloadCue(0.32f, PlayableSound.of(GunSounds.BOLT_OPEN, 1.25f, 0.95f, 1.05f)),
+                    // Ladestreifen ansetzen, ganz hineindrücken
+                    new ReloadCue(1.12f, PlayableSound.of(GunSounds.CLIP_SEAT, 1.25f, 1.05f, 1.15f)),
+                    new ReloadCue(1.28f, PlayableSound.of(IronsArtificeSounds.CLOCKWORK_RIFLE_INSERT_MAG, 1.25f, 1.1f, 1.2f)),
+                    // einzelne Patronen
+                    new ReloadCue(1.78f, PlayableSound.of(IronsArtificeSounds.ARQUEBUS_LOAD, 1.25f, 0.95f, 1.1f)),
+                    new ReloadCue(2.18f, PlayableSound.of(IronsArtificeSounds.ARQUEBUS_LOAD, 1.25f, 0.95f, 1.1f)),
+                    new ReloadCue(2.67f, PlayableSound.of(GunSounds.BOLT_CLOSE, 1.25f, 0.95f, 1.05f))))
+            .animationAdjusters(new BerthierClipAdjuster())
+            .build();
+
+    /** Berthier Chauchat: Berthier mit dem Magazin der Chauchat. Nachladen immer gleich, 4 s: Magazin wechseln, einmal repetieren. */
+    public static final GunProfile BERTHIER_CHAUCHAT = berthier(CHAUCHAT_MAGAZINE, BERTHIER_CHAUCHAT_SPREAD, 80, 1893)
+            .reloadCues(ReloadCueStack.of(
+                    new ReloadCue(0.0f, PlayableSound.of(IronsArtificeSounds.SIX_SHOOTER_HOLSTER, 1.25f, 0.75f, 0.85f)),
+                    new ReloadCue(0.55f, PlayableSound.of(IronsArtificeSounds.CLOCKWORK_RIFLE_EJECT_MAG, 1.25f, 0.85f, 0.95f)),
+                    new ReloadCue((float) BERTHIER_CHAUCHAT_MAGAZINE_IN, PlayableSound.of(IronsArtificeSounds.CLOCKWORK_RIFLE_INSERT_MAG, 1.25f, 0.85f, 0.95f)),
+                    new ReloadCue(2.72f, PlayableSound.of(GunSounds.BOLT_OPEN, 1.25f, 0.95f, 1.05f)),
+                    new ReloadCue(3.19f, PlayableSound.of(GunSounds.BOLT_CLOSE, 1.25f, 0.95f, 1.05f))))
+            .build();
+
+    private static GunProfile.Builder berthier(int magazine, double spread, int reloadTicks, int recoilSeed) {
+        return GunProfile.builder(
+                        magazine,
+                        5,
+                        reloadTicks,
+                        FireMode.SEMI,
+                        ArmPoseKind.RIFLE,
+                        ShotComponentTemplate.builder(
+                                        VETTERLI_71_DAMAGE,
+                                        spread,
+                                        0.0,
+                                        VETTERLI_71_FIRE_DELAY,
+                                        RecoilProfile.of(35.0f, 0.5f, -1.9f, recoilSeed))
+                                // Platzhalter: der echte Schuss-Sound kommt aus GunSounds (Distanz-System)
+                                .gunshotSound(
+                                        GunShotSoundSettings.standardShot(IronsArtificeSounds.ARQUEBUS_SHOOT, 1.0f),
+                                        GunShotSoundSettings.standardEcho(IronsArtificeSounds.BULLET_ECHO_GENERIC, 1.5f),
+                                        PlayableSound.holder(SoundEvents.DISPENSER_FAIL))
+                                .muzzleFlash(MuzzleFlashType.LARGE)
+                                .build())
+                .equipSound(PlayableSound.of(GunSounds.BOLT_EQUIP, 0.5f, 0.9f, 1.1f))
+                // Anteil an der Feuerpause wie bei der Vetterli: Verschluss auf (0,44 s), Verschluss zu (0,92 s)
+                .fireCycleCues(FireCycleCueStack.of(
+                        new FireCycleCue(0.31f, PlayableSound.of(GunSounds.BOLT_OPEN, 1.0f, 0.95f, 1.05f)),
+                        new FireCycleCue(0.65f, PlayableSound.of(GunSounds.BOLT_CLOSE, 1.0f, 0.95f, 1.05f))));
+    }
+
+    /** Wie der Avtomat. */
+    public static final double CHAUCHAT_DAMAGE = 9.0;
+
+    /** Ungenauer als die Falli (2.1), genauer als die Clockwork SMG (3.6). */
+    public static final double CHAUCHAT_SPREAD = 2.6;
+
+    /** 240 Schuss pro Minute, wie das Vorbild. */
+    public static final int CHAUCHAT_FIRE_DELAY = 5;
+
+    /** Chauchat: langsames, schweres Maschinengewehr. Nachladen immer gleich, 3,6 s: Magazin wechseln, Ladehebel links durchziehen. */
+    public static final GunProfile CHAUCHAT = GunProfile.builder(
+                    CHAUCHAT_MAGAZINE,
+                    5,
+                    72,         // 3,6 s
+                    FireMode.AUTO,
+                    ArmPoseKind.RIFLE,
+                    ShotComponentTemplate.builder(
+                                    CHAUCHAT_DAMAGE,
+                                    CHAUCHAT_SPREAD,
+                                    0.0,
+                                    CHAUCHAT_FIRE_DELAY,
+                                    RecoilProfile.of(13.0f, 0.4f, 0.7f, 1915))
+                            // Platzhalter: der echte Schuss-Sound kommt aus GunSounds (Distanz-System)
+                            .gunshotSound(
+                                    GunShotSoundSettings.standardShot(IronsArtificeSounds.CLOCKWORK_RIFLE_SHOOT, 1.0f),
+                                    GunShotSoundSettings.standardEcho(IronsArtificeSounds.BULLET_ECHO_GENERIC, 1.0f),
+                                    PlayableSound.holder(SoundEvents.DISPENSER_FAIL))
+                            .build())
+            .reloadCues(ReloadCueStack.of(
+                    new ReloadCue(0.0f, PlayableSound.of(IronsArtificeSounds.SIX_SHOOTER_HOLSTER, 1.25f, 0.7f, 0.8f)),
+                    new ReloadCue(0.55f, PlayableSound.of(IronsArtificeSounds.CLOCKWORK_RIFLE_EJECT_MAG, 1.25f, 0.85f, 0.95f)),
+                    new ReloadCue((float) CHAUCHAT_MAGAZINE_IN, PlayableSound.of(IronsArtificeSounds.CLOCKWORK_RIFLE_INSERT_MAG, 1.25f, 0.85f, 0.95f)),
+                    new ReloadCue(2.64f, PlayableSound.of(GunSounds.BOLT_OPEN, 1.25f, 0.85f, 0.95f)),
+                    new ReloadCue(2.92f, PlayableSound.of(GunSounds.BOLT_CLOSE, 1.25f, 0.85f, 0.95f))))
+            .equipSound(PlayableSound.of(GunSounds.BOLT_EQUIP, 0.5f, 0.85f, 1.0f))
+            .animationAdjusters(new ChauchatSightAdjuster())
+            .build();
 }

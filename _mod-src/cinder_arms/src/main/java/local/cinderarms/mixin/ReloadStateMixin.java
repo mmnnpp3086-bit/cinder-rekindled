@@ -9,6 +9,7 @@ import io.redspace.irons_artifice.item.GunItem;
 import io.redspace.irons_artifice.item.ReloadState;
 import io.redspace.irons_artifice.item.TopLoadConfig;
 import local.cinderarms.AvtomatReload;
+import local.cinderarms.BerthierReload;
 import local.cinderarms.MosinReload;
 import local.cinderarms.StagedReload;
 import net.minecraft.world.entity.Entity;
@@ -27,10 +28,10 @@ public abstract class ReloadStateMixin {
         return before == null || owner.level().isClientSide() ? finished : StagedReload.afterTick(stack, owner, before, finished);
     }
 
-    /** Volles Nachladen (Iron's übergibt dann kein TopLoadConfig): die Mosin-Nagant nimmt den Ladestreifen. */
+    /** Volles Nachladen (Iron's übergibt dann kein TopLoadConfig): Mosin-Nagant und Berthier nehmen den Ladestreifen. */
     @ModifyVariable(method = "start", at = @At("HEAD"), argsOnly = true)
     private static TopLoadConfig cinder_arms$stripperClip(TopLoadConfig topLoad, ItemStack stack) {
-        return MosinReload.skipFor(stack, topLoad);
+        return MosinReload.skipFor(stack, BerthierReload.skipFor(stack, topLoad));
     }
 
     /** Avtomat: die Dauer hängt von Ladestreifen und einzelnen Patronen ab. */

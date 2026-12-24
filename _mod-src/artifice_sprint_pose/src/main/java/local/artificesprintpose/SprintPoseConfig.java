@@ -37,6 +37,7 @@ public final class SprintPoseConfig {
     public static final ModConfigSpec.BooleanValue RELEASE_SPATIAL_GUI_LOCK_ON_CLOSE;
     public static final ModConfigSpec.BooleanValue BLOCK_JUST_ZOOM_WITH_GUNS;
     public static final ModConfigSpec.BooleanValue NO_GUN_SWING;
+    public static final ModConfigSpec.BooleanValue GUN_KEY_PRIORITY;
     public static final ModConfigSpec.BooleanValue JUMP_PENALTY_ENABLED;
     public static final ModConfigSpec.DoubleValue JUMP_PENALTY_PER_JUMP;
     public static final ModConfigSpec.DoubleValue JUMP_PENALTY_MIN_MULTIPLIER;
@@ -77,6 +78,9 @@ public final class SprintPoseConfig {
                 .define("blockJustZoomWithGuns", true);
         NO_GUN_SWING = b.comment("Disable the vanilla hand swing (the gun being flung around) when right-clicking blocks/entities with a gun.")
                 .define("noGunSwing", true);
+        GUN_KEY_PRIORITY = b.comment("While holding a gun, a key shared with other mods' keybinds only triggers the gun keybinds (attachments, reload).",
+                        "Vanilla keybinds are never suppressed.")
+                .define("gunKeyPriority", true);
         b.pop();
         b.push("jumpPenalty");
         JUMP_PENALTY_ENABLED = b.comment("CS-style jump penalty: each jump in quick succession is lower than the last.")

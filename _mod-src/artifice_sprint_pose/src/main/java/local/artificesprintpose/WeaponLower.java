@@ -141,7 +141,7 @@ public final class WeaponLower {
         // ---- raising ----
         if (mode != Mode.RAISED) {
             // aiming down the scope always brings the gun back up
-            if (GunItem.isScoping(player)) {
+            if (SprintPoseState.isAiming(player)) {
                 mode = Mode.RAISED;
             } else if (mode == Mode.MENU && mc.screen == null && mc.options.keyAttack.isDown()) {
                 // after the attachment screen: the first shot input raises the gun

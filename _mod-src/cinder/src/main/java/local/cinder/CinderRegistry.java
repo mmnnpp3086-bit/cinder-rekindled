@@ -66,6 +66,10 @@ public final class CinderRegistry {
     public static final DeferredItem<GasMaskFilterItem> GAS_MASK_FILTER =
             ITEMS.register("gas_mask_filter", () -> new GasMaskFilterItem(new Item.Properties().stacksTo(16)));
 
+    /** Bundle for No Man's Land bandages, null without that mod ({@link MedkitItem} extends its BandageItem). */
+    public static final DeferredItem<Item> MEDKIT = net.neoforged.fml.ModList.get().isLoaded("nomansland")
+            ? ITEMS.register("medkit", () -> MedkitItem.create()) : null;
+
     public static final DeferredItem<RaidPotionItem> RAID_POTION =
             ITEMS.register("raid_potion", () -> new RaidPotionItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
 
@@ -131,6 +135,7 @@ public final class CinderRegistry {
                     out.accept(RAID_POTION.get());
                     out.accept(GAS_MASK.get());
                     out.accept(GAS_MASK_FILTER.get());
+                    if (MEDKIT != null) out.accept(MEDKIT.get());
                     out.accept(BANNER_STONE.get());
                     for (CinderTeam team : CinderTeam.values()) out.accept(TeamBanners.create(team, 1));
                     out.accept(TeamBanners.createEnemy(1));

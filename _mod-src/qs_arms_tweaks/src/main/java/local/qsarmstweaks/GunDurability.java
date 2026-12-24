@@ -84,9 +84,12 @@ public final class GunDurability {
         stack.hurtAndBreak(wearPerShot(stack), player, slot);
     }
 
-    /** Extra durability per shot for each installed wear modifier; Scattershot costs more. */
+    /** Extra durability per shot for each installed wear modifier; Scattershot and the Can suppressor cost more. */
     private static final int WEAR_PER_MODIFIER = 1;
     private static final int SCATTERSHOT_WEAR = 2;
+    private static final int CAN_WEAR = 3;
+    /** Subclass of Iron's suppressor from cinder_arms (optional mod, so matched by id). */
+    private static final ResourceLocation CAN = ResourceLocation.fromNamespaceAndPath("cinder_arms", "can_suppressor_modifier");
 
     /** Modifier classes that cost extra durability per shot (additive). */
     private static boolean isWearModifier(GunModifier modifier) {
@@ -106,6 +109,9 @@ public final class GunDurability {
     public static int extraWear(ItemStack stack) {
         if (!(stack.getItem() instanceof ModifierItem item) || !isWearModifier(item.getModifier())) {
             return 0;
+        }
+        if (CAN.equals(BuiltInRegistries.ITEM.getKey(item))) {
+            return CAN_WEAR;
         }
         return item.getModifier() instanceof ScattershotModifier ? SCATTERSHOT_WEAR : WEAR_PER_MODIFIER;
     }

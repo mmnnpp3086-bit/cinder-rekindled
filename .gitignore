@@ -43,3 +43,11 @@ desktop.ini
 /config/jei/world/
 /config/voicechat/username-cache.json
 /config/voicechat/player-volumes.properties
+
+# Install helper scripts and their logs, preview renders, sound samples and reference photos in the tools folders
+/_mod-src/install_*
+/_mod-src/**/tools/**/*.png
+/_mod-src/**/tools/**/*.gif
+/_mod-src/**/tools/**/*.mp3
+/_mod-src/**/tools/**/*.ogg
+/_mod-src/**/tools/**/ref/

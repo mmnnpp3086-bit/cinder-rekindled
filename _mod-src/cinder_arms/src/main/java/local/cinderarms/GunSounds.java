@@ -47,6 +47,11 @@ public final class GunSounds {
     /** Weiter weg ist nichts mehr zu hören. */
     static final double NORMAL_MAX_RANGE = 999;
     static final double SILENCER_MAX_RANGE = 130;
+    /** Gerät 06: Druckluft statt Pulver, nur bis 400 Blöcke; _half und _full sind die aufgeladenen Schüsse (ChargeShot). */
+    private static final String GERAET = "geraet_06", GERAET_SILENCER = "geraet_06_silencer";
+    private static final String[] GERAET_STAGES = {"", "_half", "_full"};
+    static final int[] GERAET_TIERS = {0, 5, 20, 50, 100, 200, 300, 400};
+    static final double GERAET_MAX_RANGE = 400;
     /** Schallgeschwindigkeit in Blöcken pro Sekunde (0 = keine Verzögerung). */
     static final double SPEED_OF_SOUND = 343.0;
     /** Bis zu dieser Distanz kommt der Sound vom echten Schützen, darüber vom Punkt vor dem Hörer. */
@@ -58,7 +63,7 @@ public final class GunSounds {
     static final float PITCH_VARIATION = 0.01f;
     /** Vollautomatik: ferne Sounds (> FAR_THROTTLE_DISTANCE) höchstens alle FAR_THROTTLE_TICKS pro Schütze und Hörer. */
     static final double FAR_THROTTLE_DISTANCE = 100;
-    static final int FAR_THROTTLE_TICKS = 6;
+    static final int FAR_THROTTLE_TICKS = 5; // jeder Schuss der Chauchat (5 Ticks), von der Falli jeder zweite
 
     /** Avtomat: eine Aufnahme enthält die ganze Dreier-Salve; _x2 und _x1 sind die letzten zwei Schüsse bzw. der letzte. */
     private static final String AVTOMAT = "avtomat";
@@ -87,6 +92,14 @@ public final class GunSounds {
         SETS.put("cinder_arms:romero", new String[]{"alamo", "krag_silencer"});
         SETS.put("cinder_arms:conversion", new String[]{"conversion", "nagant_m1895_silencer"});
         SETS.put("cinder_arms:conversion_chain", new String[]{"conversion", "nagant_m1895_silencer"});
+        SETS.put("cinder_arms:gallup", new String[]{"homestead_78", "krag_silencer"});
+        SETS.put("cinder_arms:falli", new String[]{"lemat", "frontier_73c_silencer"});
+        SETS.put("cinder_arms:geraet_06", new String[]{GERAET, GERAET_SILENCER});
+        SETS.put("cinder_arms:berthier", new String[]{"berthier_1892", "sparks_silencer"});
+        SETS.put("cinder_arms:berthier_chauchat", new String[]{"berthier_1892", "sparks_silencer"});
+        SETS.put("cinder_arms:chauchat", new String[]{"berthier_1892", "sparks_silencer"});
+        SETS.put("cinder_arms:ppr", new String[]{"bornheim_no_3", "bornheim_no_3_silencer"}); // wie der Six-Shooter
+        SETS.put("cinder_arms:lercker", new String[]{"scottfield", "maynard_sniper_silencer"}); // wie der Black Powder Revolver
         SETS.put("epiaa:bolt_action_rifle", new String[]{"krag", "krag_silencer"});
         SETS.put("epiaa:sawn_off", new String[]{"homestead_78", "krag_silencer"});
     }
@@ -101,13 +114,35 @@ public final class GunSounds {
     public static final Holder<SoundEvent> BOLT_EQUIP = reg("bolt.equip");
     /** Ladestreifen der Mosin-Nagant wird angesetzt (Datei der Bolt Action Rifle). */
     public static final Holder<SoundEvent> CLIP_SEAT = reg("clip.seat");
+    /** Aufladen der Gerät 06 (client/ChargeSound): ansaugen, voll gehalten, abgebrochen. */
+    public static final Holder<SoundEvent> CHARGE_SUCK = reg("geraet_06.suck");
+    public static final Holder<SoundEvent> CHARGE_HOLD = reg("geraet_06.hold");
+    public static final Holder<SoundEvent> CHARGE_RELEASE = reg("geraet_06.release");
+    /** Ausrüsten der Gerät 06: Schubstock gleitet heraus und rastet ein. */
+    public static final Holder<SoundEvent> GERAET_EQUIP = reg("geraet_06.equip");
+    /** Aufladen als reiner Hall. */
+    public static final Holder<SoundEvent> CHARGE_SUCK_REVERB = reg("geraet_06.suck_reverb");
+    public static final Holder<SoundEvent> CHARGE_HOLD_REVERB = reg("geraet_06.hold_reverb");
+    public static final Holder<SoundEvent> CHARGE_RELEASE_REVERB = reg("geraet_06.release_reverb");
     static {
         for (String[] set : SETS.values()) {
-            registerSet(set[0], NORMAL_TIERS);
+            registerSet(set[0], tiers(set[0]));
             if (set[1] != null) registerSet(set[1], SILENCER_TIERS);
         }
         registerSet(AVTOMAT + "_x2", NORMAL_TIERS);
         registerSet(AVTOMAT + "_x1", NORMAL_TIERS);
+        for (String stage : GERAET_STAGES) {
+            registerSet(GERAET + stage, GERAET_TIERS);
+            registerSet(GERAET_SILENCER + stage, SILENCER_TIERS);
+        }
+    }
+
+    private static int[] tiers(String set) {
+        return GERAET.equals(set) ? GERAET_TIERS : NORMAL_TIERS;
+    }
+
+    private static double maxRange(String set) {
+        return GERAET.equals(set) ? GERAET_MAX_RANGE : NORMAL_MAX_RANGE;
     }
 
     private static void registerSet(String base, int[] tiers) {
@@ -184,8 +219,9 @@ public final class GunSounds {
             int shots = event.getShotProfile().magazineContents().count();
             if (shots < AvtomatBurst.SHOTS) base += "_x" + Math.max(1, shots);
         }
-        int[] tiers = silenced ? SILENCER_TIERS : NORMAL_TIERS;
-        double maxRange = silenced ? SILENCER_MAX_RANGE : NORMAL_MAX_RANGE;
+        int[] tiers = silenced ? SILENCER_TIERS : tiers(set[0]);
+        double maxRange = silenced ? SILENCER_MAX_RANGE : maxRange(set[0]);
+        if (Geraet06Item.isGeraet(stack)) base += GERAET_STAGES[ChargeShot.firingStage(shooter)];
         Vec3 origin = shooter.getEyePosition();
         if (DEBUG) LOG.info("[cinder_arms] Schuss {} silenced={} set={} players={}", id, silenced, base, server.players().size());
 
@@ -290,6 +326,11 @@ public final class GunSounds {
         }
     }
 
+    /** /cindercharge: voll geladener Schuss von dort. */
+    static void emitCharged(ServerPlayer listener, Vec3 origin) {
+        emit(-1, origin, GERAET + "_full", GERAET_TIERS, GERAET_MAX_RANGE, List.of(listener), false);
+    }
+
     /**
      * Test ohne zweiten Spieler: /cindersound <distanz> [schalldaempfer] spielt dir den Schuss der Waffe in deiner Hand so vor,
      * als käme er aus <distanz> Blöcken in Blickrichtung (Stufe, Richtung und Verzögerung wie echt).
@@ -314,9 +355,9 @@ public final class GunSounds {
         }
         silenced &= set[1] != null;
         String base = silenced ? set[1] : set[0];
-        int[] tiers = silenced ? SILENCER_TIERS : NORMAL_TIERS;
+        int[] tiers = silenced ? SILENCER_TIERS : tiers(set[0]);
         Vec3 origin = player.getEyePosition().add(player.getLookAngle().scale(Math.max(dist, 0.01)));
-        double maxRange = silenced ? SILENCER_MAX_RANGE : NORMAL_MAX_RANGE;
+        double maxRange = silenced ? SILENCER_MAX_RANGE : maxRange(set[0]);
         emit(-1, origin, base, tiers, maxRange, List.of(player), false);
         String msg = dist > maxRange ? "Aus " + dist + " Blöcken ist nichts mehr zu hören (Reichweite " + (int) maxRange + ")"
                 : "Teste " + base + "_" + nearestTier(tiers, dist) + " aus " + dist + " Blöcken vor dir";
@@ -341,7 +382,7 @@ public final class GunSounds {
         return new GunShotSoundSettings(SILENT, s.minPitch(), s.maxPitch(), s.start(), s.peak(), s.end());
     }
 
-    private static boolean hasSuppressor(ItemStack stack) {
+    public static boolean hasSuppressor(ItemStack stack) {
         AttachmentMap map = stack.get(DataComponentRegistry.ATTACHMENT.get());
         if (map == null || map.attachments() == null) return false;
         for (ResourceLocation rl : map.attachments().values()) {

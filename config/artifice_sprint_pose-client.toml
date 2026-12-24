@@ -24,6 +24,9 @@
 	blockJustZoomWithGuns = true
 	#Disable the vanilla hand swing (the gun being flung around) when right-clicking blocks/entities with a gun.
 	noGunSwing = true
+	#While holding a gun, a key shared with other mods' keybinds only triggers the gun keybinds (attachments, reload).
+	#Vanilla keybinds are never suppressed.
+	gunKeyPriority = true
 
 [jumpPenalty]
 	#CS-style jump penalty: each jump in quick succession is lower than the last.

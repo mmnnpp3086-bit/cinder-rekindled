@@ -30,7 +30,7 @@ import java.util.Locale;
  * //cinderzone assign [name]                  give a zone the selected area (no name: the Banner Stone /
  *                                             team waystone inside the selection)
  * //cinderzone type &lt;name&gt; &lt;type&gt; [team]        change the zone type
- * //cinderzone attribute &lt;name&gt; [&lt;attribute&gt; on|off]  extra zone properties (ecological_succession)
+ * //cinderzone attribute &lt;name&gt; [&lt;attribute&gt; on|off]  zone properties (ecological_succession; steal, on by default)
  * //cinderzone select &lt;name&gt;                  load a zone's area into the WorldEdit selection
  * //cinderzone reset &lt;name&gt;                   Banner Stone / waystone zone back to the default 32 blocks
  * //cinderzone remove &lt;name&gt;
@@ -147,8 +147,10 @@ public final class ZoneCommand {
         if (zone.team() != null) c.append(Component.literal(" " + zone.team().teamName).withStyle(zone.team().color));
         c.append(Component.literal(" " + zone.min().toShortString() + " -> " + zone.max().toShortString()
                 + " (" + dx + "x" + dy + "x" + dz + ")").withStyle(ChatFormatting.GRAY));
-        for (ZoneData.ZoneAttribute attribute : zone.attributes()) {
-            c.append(Component.literal(" +" + attribute.id()).withStyle(ChatFormatting.DARK_AQUA));
+        for (ZoneData.ZoneAttribute attribute : ZoneData.ZoneAttribute.values()) {
+            boolean on = zone.has(attribute);
+            if (on == attribute.defaultOn()) continue;
+            c.append(Component.literal((on ? " +" : " -") + attribute.id()).withStyle(on ? ChatFormatting.DARK_AQUA : ChatFormatting.RED));
         }
         if (zone.anchor() != null) {
             String what = zone.anchorKind() == ZoneData.Anchor.BANNER_STONE ? "Banner Stone" : "Team Waystone";
@@ -164,7 +166,7 @@ public final class ZoneCommand {
                 "//cinderzone create <name> <pvpadventure|savezone|pvpraid|wild> [team]",
                 "//cinderzone assign [name]  - selection becomes the zone's area",
                 "//cinderzone type <name> <type> [team]",
-                "//cinderzone attribute <name> [ecological_succession on|off]",
+                "//cinderzone attribute <name> [ecological_succession|steal on|off]",
                 "//cinderzone select <name> | reset <name> | remove <name>",
                 "//cinderzone list | here"};
         ctx.getSource().sendSuccess(() -> Component.literal("Cinder zones (uses your WorldEdit selection):").withStyle(ChatFormatting.GOLD), false);
@@ -260,7 +262,7 @@ public final class ZoneCommand {
         ZoneData.Zone zone = data.get(name);
         if (zone == null) return fail(ctx, "No zone called '" + name + "'.");
         ZoneData.ZoneAttribute attribute = ZoneData.ZoneAttribute.byId(StringArgumentType.getString(ctx, "attribute"));
-        if (attribute == null) return fail(ctx, "Unknown attribute. Use ecological_succession.");
+        if (attribute == null) return fail(ctx, "Unknown attribute. Use ecological_succession or steal.");
         boolean changed = data.setAttribute(zone, attribute, on);
         ok(ctx, Component.literal(changed ? (on ? "Enabled " : "Disabled ") + attribute.id() + " for "
                 : attribute.id() + " was already " + (on ? "on" : "off") + " for ").withStyle(ChatFormatting.GREEN).append(describe(zone)));

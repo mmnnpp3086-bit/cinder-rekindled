@@ -15,6 +15,7 @@
     "InputHandlerMixin",
     "ItemInHandRendererMixin",
     "JustZoomMixin",
+    "KeyMappingMixin",
     "LivingEntityJumpMixin",
     "LocalPlayerMixin",
     "ModifierMenuKeyMixin",

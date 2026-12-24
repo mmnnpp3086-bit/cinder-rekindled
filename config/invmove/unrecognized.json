@@ -120,7 +120,8 @@
     "de.maxhenkel.voicechat.gui.VoiceChatSettingsScreen": true,
     "de.maxhenkel.voicechat.gui.audiodevice.SelectSpeakerScreen": true,
     "de.maxhenkel.voicechat.gui.audiodevice.SelectMicrophoneScreen": true,
-    "com.codinglitch.simpleradio.client.core.registry.screens.RadiosmitherScreen": true
+    "com.codinglitch.simpleradio.client.core.registry.screens.RadiosmitherScreen": true,
+    "de.markusbordihn.easynpc.configui.client.screen.configuration.skin.PlayerSkinConfigurationScreenWrapper": true
   },
   "hideBackground": {
     "net.blay09.mods.waystones.client.gui.screen.WaystoneEditScreen": true,
@@ -191,6 +192,7 @@
     "xaero.common.gui.GuiWaypoints": true,
     "com.simibubi.create.content.contraptions.elevator.ElevatorContactScreen": true,
     "com.simibubi.create.content.redstone.link.controller.LinkedControllerScreen": true,
-    "com.codinglitch.simpleradio.client.core.registry.screens.RadiosmitherScreen": true
+    "com.codinglitch.simpleradio.client.core.registry.screens.RadiosmitherScreen": true,
+    "de.markusbordihn.easynpc.configui.client.screen.configuration.skin.PlayerSkinConfigurationScreenWrapper": true
   }
 }

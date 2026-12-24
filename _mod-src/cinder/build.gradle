@@ -34,6 +34,7 @@ dependencies {
     compileOnly files("${instanceMods}/spudaciousshops-1.9.10.jar")
     compileOnly files("${instanceMods}/powergrid-mc1.21.1-0.6.2.jar") // wire sliding (optional at runtime)
     compileOnly files("${instanceMods}/createbigcannons-5.11.7+mc.1.21.1.jar") // gas mask overlay predicate (optional at runtime)
+    compileOnly files("${instanceMods}/nomansland-1.6.3.jar") // Medkit extends BandageItem (optional at runtime)
     // Xaero's Minimap / World Map waypoint + option tweaks (optional at runtime); xaerolib is nested in the minimap jar
     compileOnly files("${instanceMods}/xaerominimap-neoforge-1.21.1-26.6.0.jar")
     compileOnly files("${instanceMods}/xaeroworldmap-neoforge-1.21.1-1.47.0.jar")

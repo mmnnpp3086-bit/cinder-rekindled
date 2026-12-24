@@ -2,9 +2,7 @@ package local.cinderarms.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.qs.armsaddon.gun.OffhandFireDelayState;
 import com.qs.armsaddon.gun.OffhandGunManager;
-import com.qs.armsaddon.init.ModAttachments;
 import io.redspace.irons_artifice.gun.ShotProfile;
 import io.redspace.irons_artifice.item.GunItem;
 import local.cinderarms.client.ReloadAbort;
@@ -32,13 +30,21 @@ public abstract class OffhandFireMixin {
     private static boolean cinder_arms$triggerWhileReloading(LivingEntity shooter, ItemStack stack, Operation<Boolean> original) {
         if (original.call(shooter, stack)) return true;
         return !fireHeldLastTick && shooter instanceof LocalPlayer player && OffhandGunManager.isOffhandPistol(shooter, stack)
-                && !((OffhandFireDelayState) shooter.getData(ModAttachments.OFFHAND_FIRE_DELAY)).isActive(stack)
                 && ReloadAbort.possible(player, InteractionHand.OFF_HAND);
     }
 
-    @Inject(method = "tryFireOffhand", at = @At(value = "INVOKE",
+    /** Gerade abgebrochen: auch kein Klicken wie bei leerem Magazin. */
+    @Inject(method = "tryFireOffhand", at = @At("HEAD"), cancellable = true)
+    private static void cinder_arms$lockAfterAbort(ShotProfile profile, LocalPlayer player, CallbackInfo ci) {
+        if (ReloadAbort.blocksFire(player, InteractionHand.OFF_HAND)) ci.cancel();
+    }
+
+    @Inject(method = "tryFireOffhand", cancellable = true, at = @At(value = "INVOKE",
             target = "Lcom/qs/armsaddon/gun/OffhandGunManager;tryFireOffhand(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/phys/Vec3;)Lio/redspace/irons_artifice/item/FireOutcome;"))
     private static void cinder_arms$abortReload(ShotProfile profile, LocalPlayer player, CallbackInfo ci) {
-        if (GunItem.isReloading(player.getOffhandItem())) ReloadAbort.abort(player, InteractionHand.OFF_HAND);
+        if (GunItem.isReloading(player.getOffhandItem())) {
+            ReloadAbort.abort(player, InteractionHand.OFF_HAND);
+            ci.cancel();
+        }
     }
 }

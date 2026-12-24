@@ -4,6 +4,8 @@
   "package": "local.cinderarms.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "EmberSightUseMixin",
+    "FireDelayStateMixin",
     "GunActionControllerMixin",
     "GunContainerMixin",
     "GunItemReloadTooltipMixin",
@@ -11,9 +13,16 @@
     "ReloadStateMixin"
   ],
   "client": [
+    "ChargeTriggerMixin",
+    "EmberSightArmPoseMixin",
     "InputHandlerMixin",
     "OffhandFireMixin",
-    "ScopeMountMixin"
+    "ReflexBobMixin",
+    "ReflexCrosshairMixin",
+    "ReflexKickMixin",
+    "ReflexPoseMixin",
+    "ScopeMountMixin",
+    "VentAirMixin"
   ],
   "injectors": {
     "defaultRequire": 1

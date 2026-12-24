@@ -2,7 +2,6 @@ package local.cinderarms.mixin;
 
 import io.redspace.irons_artifice.client.InputHandler;
 import io.redspace.irons_artifice.gun.ShotProfile;
-import io.redspace.irons_artifice.item.FireDelayState;
 import local.cinderarms.AvtomatReload;
 import local.cinderarms.client.AvtomatRecoil;
 import local.cinderarms.client.ReloadAbort;
@@ -31,15 +30,17 @@ public abstract class InputHandlerMixin {
     }
 
     /**
-     * Abzug beim Nachladen: mit geladenen Patronen abbrechen und schießen (StagedReload). Nur ein neuer Druck zählt,
-     * sonst würde eine automatische Waffe mit gehaltenem Abzug nach jeder Patrone abbrechen.
+     * Abzug beim Nachladen: mit geladenen Patronen abbrechen (StagedReload), schießen erst mit dem nächsten Druck nach der
+     * Sperre (ReloadAbort). Nur ein neuer Druck zählt, sonst würde eine automatische Waffe mit gehaltenem Abzug nach jeder Patrone abbrechen.
      */
-    @Inject(method = "tryFire", at = @At(value = "INVOKE",
+    @Inject(method = "tryFire", cancellable = true, at = @At(value = "INVOKE",
             target = "Lio/redspace/irons_artifice/item/GunplayManager;tryFire(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/phys/Vec3;)Lio/redspace/irons_artifice/item/FireOutcome;"))
     private static void cinder_arms$abortReload(ShotProfile profile, LocalPlayer player, CallbackInfo ci) {
-        if (!cinder_arms$heldBefore && !player.isSpectator() && !FireDelayState.isActive(player, player.getMainHandItem())
-                && ReloadAbort.possible(player, InteractionHand.MAIN_HAND)) {
+        if (ReloadAbort.blocksFire(player, InteractionHand.MAIN_HAND)) {
+            ci.cancel();
+        } else if (!cinder_arms$heldBefore && !player.isSpectator() && ReloadAbort.possible(player, InteractionHand.MAIN_HAND)) {
             ReloadAbort.abort(player, InteractionHand.MAIN_HAND);
+            ci.cancel();
         }
     }
 

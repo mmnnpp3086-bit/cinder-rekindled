@@ -1306,6 +1306,76 @@
    }
   ]
  },
+ "gun.berthier_1892_0": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/berthier_1892_0"
+   }
+  ]
+ },
+ "gun.berthier_1892_5": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/berthier_1892_5"
+   }
+  ]
+ },
+ "gun.berthier_1892_20": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/berthier_1892_20"
+   }
+  ]
+ },
+ "gun.berthier_1892_50": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/berthier_1892_50"
+   }
+  ]
+ },
+ "gun.berthier_1892_100": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/berthier_1892_100"
+   }
+  ]
+ },
+ "gun.berthier_1892_200": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/berthier_1892_200"
+   }
+  ]
+ },
+ "gun.berthier_1892_350": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/berthier_1892_350"
+   }
+  ]
+ },
+ "gun.berthier_1892_500": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/berthier_1892_500"
+   }
+  ]
+ },
+ "gun.berthier_1892_1000": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/berthier_1892_1000"
+   }
+  ]
+ },
+ "gun.berthier_1892_self": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/berthier_1892_self"
+   }
+  ]
+ },
  "gun.vetterli_71_0": {
   "sounds": [
    {
@@ -1586,6 +1656,76 @@
    }
   ]
  },
+ "gun.lemat_0": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/lemat_0"
+   }
+  ]
+ },
+ "gun.lemat_5": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/lemat_5"
+   }
+  ]
+ },
+ "gun.lemat_20": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/lemat_20"
+   }
+  ]
+ },
+ "gun.lemat_50": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/lemat_50"
+   }
+  ]
+ },
+ "gun.lemat_100": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/lemat_100"
+   }
+  ]
+ },
+ "gun.lemat_200": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/lemat_200"
+   }
+  ]
+ },
+ "gun.lemat_350": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/lemat_350"
+   }
+  ]
+ },
+ "gun.lemat_500": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/lemat_500"
+   }
+  ]
+ },
+ "gun.lemat_1000": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/lemat_1000"
+   }
+  ]
+ },
+ "gun.lemat_self": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/lemat_self"
+   }
+  ]
+ },
  "gun.conversion_0": {
   "sounds": [
    {
@@ -1695,6 +1835,370 @@
   "sounds": [
    {
     "name": "cinder_arms:gun/nagant_m1895_silencer_self"
+   }
+  ]
+ },
+ "geraet_06.equip": {
+  "sounds": [
+   {
+    "name": "cinder_arms:geraet_06/equip"
+   }
+  ]
+ },
+ "geraet_06.suck": {
+  "sounds": [
+   {
+    "name": "cinder_arms:geraet_06/suck"
+   }
+  ]
+ },
+ "geraet_06.suck_reverb": {
+  "sounds": [
+   {
+    "name": "cinder_arms:geraet_06/suck_reverb"
+   }
+  ]
+ },
+ "geraet_06.hold": {
+  "sounds": [
+   {
+    "name": "cinder_arms:geraet_06/hold"
+   }
+  ]
+ },
+ "geraet_06.hold_reverb": {
+  "sounds": [
+   {
+    "name": "cinder_arms:geraet_06/hold_reverb"
+   }
+  ]
+ },
+ "geraet_06.release": {
+  "sounds": [
+   {
+    "name": "cinder_arms:geraet_06/release"
+   }
+  ]
+ },
+ "geraet_06.release_reverb": {
+  "sounds": [
+   {
+    "name": "cinder_arms:geraet_06/release_reverb"
+   }
+  ]
+ },
+ "gun.geraet_06_0": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_0"
+   }
+  ]
+ },
+ "gun.geraet_06_100": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_100"
+   }
+  ]
+ },
+ "gun.geraet_06_20": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_20"
+   }
+  ]
+ },
+ "gun.geraet_06_200": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_200"
+   }
+  ]
+ },
+ "gun.geraet_06_300": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_300"
+   }
+  ]
+ },
+ "gun.geraet_06_400": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_400"
+   }
+  ]
+ },
+ "gun.geraet_06_5": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_5"
+   }
+  ]
+ },
+ "gun.geraet_06_50": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_50"
+   }
+  ]
+ },
+ "gun.geraet_06_full_0": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_full_0"
+   }
+  ]
+ },
+ "gun.geraet_06_full_100": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_full_100"
+   }
+  ]
+ },
+ "gun.geraet_06_full_20": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_full_20"
+   }
+  ]
+ },
+ "gun.geraet_06_full_200": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_full_200"
+   }
+  ]
+ },
+ "gun.geraet_06_full_300": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_full_300"
+   }
+  ]
+ },
+ "gun.geraet_06_full_400": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_full_400"
+   }
+  ]
+ },
+ "gun.geraet_06_full_5": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_full_5"
+   }
+  ]
+ },
+ "gun.geraet_06_full_50": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_full_50"
+   }
+  ]
+ },
+ "gun.geraet_06_full_self": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_full_self"
+   }
+  ]
+ },
+ "gun.geraet_06_half_0": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_half_0"
+   }
+  ]
+ },
+ "gun.geraet_06_half_100": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_half_100"
+   }
+  ]
+ },
+ "gun.geraet_06_half_20": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_half_20"
+   }
+  ]
+ },
+ "gun.geraet_06_half_200": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_half_200"
+   }
+  ]
+ },
+ "gun.geraet_06_half_300": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_half_300"
+   }
+  ]
+ },
+ "gun.geraet_06_half_400": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_half_400"
+   }
+  ]
+ },
+ "gun.geraet_06_half_5": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_half_5"
+   }
+  ]
+ },
+ "gun.geraet_06_half_50": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_half_50"
+   }
+  ]
+ },
+ "gun.geraet_06_half_self": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_half_self"
+   }
+  ]
+ },
+ "gun.geraet_06_self": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_self"
+   }
+  ]
+ },
+ "gun.geraet_06_silencer_0": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_silencer_0"
+   }
+  ]
+ },
+ "gun.geraet_06_silencer_100": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_silencer_100"
+   }
+  ]
+ },
+ "gun.geraet_06_silencer_20": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_silencer_20"
+   }
+  ]
+ },
+ "gun.geraet_06_silencer_5": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_silencer_5"
+   }
+  ]
+ },
+ "gun.geraet_06_silencer_50": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_silencer_50"
+   }
+  ]
+ },
+ "gun.geraet_06_silencer_full_0": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_silencer_full_0"
+   }
+  ]
+ },
+ "gun.geraet_06_silencer_full_100": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_silencer_full_100"
+   }
+  ]
+ },
+ "gun.geraet_06_silencer_full_20": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_silencer_full_20"
+   }
+  ]
+ },
+ "gun.geraet_06_silencer_full_5": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_silencer_full_5"
+   }
+  ]
+ },
+ "gun.geraet_06_silencer_full_50": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_silencer_full_50"
+   }
+  ]
+ },
+ "gun.geraet_06_silencer_full_self": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_silencer_full_self"
+   }
+  ]
+ },
+ "gun.geraet_06_silencer_half_0": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_silencer_half_0"
+   }
+  ]
+ },
+ "gun.geraet_06_silencer_half_100": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_silencer_half_100"
+   }
+  ]
+ },
+ "gun.geraet_06_silencer_half_20": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_silencer_half_20"
+   }
+  ]
+ },
+ "gun.geraet_06_silencer_half_5": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_silencer_half_5"
+   }
+  ]
+ },
+ "gun.geraet_06_silencer_half_50": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_silencer_half_50"
+   }
+  ]
+ },
+ "gun.geraet_06_silencer_half_self": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_silencer_half_self"
+   }
+  ]
+ },
+ "gun.geraet_06_silencer_self": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/geraet_06_silencer_self"
    }
   ]
  }

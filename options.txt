@@ -45,8 +45,8 @@ hideSplashTexts:false
 damageTiltStrength:0.5070422535211268
 highContrast:false
 narratorHotkey:true
-resourcePacks:["mod/punchy:resourcepacks/punchy","vanilla","fabric","mod_resources","mod/atmospherics:resourcepacks/atmospherics_pack","moonlight:merged_pack","file/Armored Legacy 1.6.0+1.20-1.21.1","file/FA+Player-v1.1.zip","file/Visual Effects+","file/[1.21.6 - 1.21.10] GUI Revision Dark.zip","file/fresh_waystones","file/rainbows-foliage-polytone-edition-v2.2","file/§3Blue\u0027s §fBetter Monsters §3LITE Beyond Cosmo.zip","file/§4Drodi\u0027s Illagers [v5.3.2]"]
-incompatibleResourcePacks:["file/[1.21.6 - 1.21.10] GUI Revision Dark.zip"]
+resourcePacks:["mod/punchy:resourcepacks/punchy","vanilla","fabric","mod_resources","mod/atmospherics:resourcepacks/atmospherics_pack","moonlight:merged_pack","file/Armored Legacy 1.6.0+1.20-1.21.1","file/FA+Player-v1.1.zip","file/RajsLeather.zip","file/Visual Effects+","file/[1.21.6 - 1.21.10] GUI Revision Dark.zip","file/fresh_waystones","file/rainbows-foliage-polytone-edition-v2.2","file/§3Blue\u0027s §fBetter Monsters §3LITE Beyond Cosmo.zip","file/§4Drodi\u0027s Illagers [v5.3.2]"]
+incompatibleResourcePacks:["file/RajsLeather.zip","file/[1.21.6 - 1.21.10] GUI Revision Dark.zip"]
 lang:en_us
 chatVisibility:0
 chatOpacity:1.0
@@ -201,7 +201,7 @@ key_gui.xaero_alternative_list_players:key.keyboard.unknown
 key_gui.xaero_toggle_tracked_players_on_map:key.keyboard.unknown
 key_gui.xaero_toggle_tracked_players_in_world:key.keyboard.unknown
 key_gui.xaero_toggle_pac_chunk_claims:key.keyboard.unknown
-key_key.atmospherics.open:key.keyboard.left.bracket
+key_key.atmospherics.open:key.keyboard.b
 key_gui.xaero_open_map:key.keyboard.m
 key_gui.xaero_open_settings:key.keyboard.right.bracket
 key_gui.xaero_world_map_server_settings:key.keyboard.unknown
@@ -238,6 +238,7 @@ key_key.let_it_walk.grab:key.keyboard.r
 key_key.let_it_walk.crab:key.keyboard.v
 key_key.let_it_walk.lean_mode:key.keyboard.tab
 key_key.tracks.open_tuning:key.keyboard.j
+key_key.cinder.dump_render_state:key.keyboard.f9
 key_powergrid.keyinfo.alternate_wire_placement:key.keyboard.left.control
 key_powergrid.keyinfo.rotate_component:key.keyboard.r
 key_powergrid.keyinfo.place_trace:key.keyboard.t
@@ -253,14 +254,14 @@ key_justzoom.keybinds.keybind.zoom:key.keyboard.z
 key_justzoom.keybinds.keybind.zoom_in:key.mouse.9
 key_justzoom.keybinds.keybind.zoom_out:key.mouse.10
 key_justzoom.keybinds.keybind.open_options:key.keyboard.b
-key_key.dashpanels.hold_move_camera:key.keyboard.r
 key_key.dashpanels.hold_to_open_wiki:key.keyboard.v
+key_key.dashpanels.hold_move_camera:key.keyboard.r
 key_key.simpleradio.use_handheld:key.keyboard.z
 key_key.presencefootsteps.settings:key.keyboard.f10
 key_key.entityculling.toggle:key.keyboard.unknown
 key_keybind.invmove.toggleMove:key.keyboard.unknown
-key_key.punchy.triggerable.punchy_sword_inspect_old:key.keyboard.j
 key_key.punchy.triggerable.punchy_sword_inspect_rework:key.keyboard.left.bracket
+key_key.punchy.triggerable.punchy_sword_inspect_old:key.keyboard.j
 soundCategory_master:0.3170529801324503
 soundCategory_music:0.0
 soundCategory_record:0.10035211267605634

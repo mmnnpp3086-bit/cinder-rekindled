@@ -1,0 +1,10 @@
+{
+  "values": [
+    "#c:tools/melee_weapon",
+    "#c:tools/ranged_weapon",
+    {
+      "id": "#irons_artifice:guns",
+      "required": false
+    }
+  ]
+}

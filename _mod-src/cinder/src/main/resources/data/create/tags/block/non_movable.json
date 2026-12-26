@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "cinder:blue_candle_holder",
+    "cinder:red_candle_holder",
+    "cinder:lime_candle_holder",
+    "cinder:orange_candle_holder",
+    "cinder:enemy_candle_holder"
+  ]
+}

@@ -70,6 +70,20 @@ public final class CinderRegistry {
     public static final DeferredItem<Item> MEDKIT = net.neoforged.fml.ModList.get().isLoaded("nomansland")
             ? ITEMS.register("medkit", () -> MedkitItem.create()) : null;
 
+    /** Number of emeralds in a {@link WalletItem} (missing = none). */
+    public static final DeferredHolder<net.minecraft.core.component.DataComponentType<?>, net.minecraft.core.component.DataComponentType<Integer>> WALLET_EMERALDS =
+            DATA_COMPONENTS.registerComponentType("wallet_emeralds", b -> b
+                    .persistent(com.mojang.serialization.Codec.INT)
+                    .networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.VAR_INT));
+
+    public static final DeferredItem<WalletItem> WALLET =
+            ITEMS.register("wallet", () -> new WalletItem(new Item.Properties().stacksTo(1)));
+
+    public static final DeferredItem<WeaponCrateItem> WEAPON_CRATE =
+            ITEMS.register("weapon_crate", () -> new WeaponCrateItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<LockedWeaponCrateItem> LOCKED_WEAPON_CRATE =
+            ITEMS.register("locked_weapon_crate", () -> new LockedWeaponCrateItem(new Item.Properties().stacksTo(1)));
+
     public static final DeferredItem<RaidPotionItem> RAID_POTION =
             ITEMS.register("raid_potion", () -> new RaidPotionItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
 
@@ -87,8 +101,133 @@ public final class CinderRegistry {
                     .requiresCorrectToolForDrops()
                     .strength(5f, 2000f)));
 
+    /** Deepslate waystone that is only reachable with a {@link BlackMarketScrollItem}. */
+    public static final DeferredBlock<BlackMarketWaystoneBlock> BLACK_MARKET_WAYSTONE = BLOCKS.register("black_market_waystone",
+            () -> new BlackMarketWaystoneBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.DEEPSLATE)
+                    .sound(SoundType.DEEPSLATE)
+                    .requiresCorrectToolForDrops()
+                    .strength(5f, 2000f)));
+    public static final DeferredItem<BlackMarketScrollItem> BLACK_MARKET_SCROLL =
+            ITEMS.register("black_market_scroll", () -> new BlackMarketScrollItem(new Item.Properties().rarity(Rarity.UNCOMMON)));
+
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, Cinder.MOD_ID);
+
+    public static final DeferredRegister<net.minecraft.world.entity.EntityType<?>> ENTITY_TYPES =
+            DeferredRegister.create(Registries.ENTITY_TYPE, Cinder.MOD_ID);
+
+    /** Look for Easy NPC's Doppler. Not MobCategory.MISC, the Doppler's model list skips those. */
+    public static final DeferredHolder<net.minecraft.world.entity.EntityType<?>, net.minecraft.world.entity.EntityType<GunTraderEntity>> GUN_TRADER =
+            ENTITY_TYPES.register("gun_trader", () -> net.minecraft.world.entity.EntityType.Builder
+                    .of(GunTraderEntity::new, net.minecraft.world.entity.MobCategory.CREATURE)
+                    .sized(0.6f, 1.95f).eyeHeight(1.62f).clientTrackingRange(10).build("gun_trader"));
+
+    /** Armed team guards, one type per team so the Doppler can offer each shirt colour. */
+    public static final Map<CinderTeam, DeferredHolder<net.minecraft.world.entity.EntityType<?>, net.minecraft.world.entity.EntityType<ArmoredVillagerEntity>>> ARMORED_VILLAGERS =
+            new EnumMap<>(CinderTeam.class);
+    /** Neutral one with a gray shirt, belongs to no team. */
+    public static final DeferredHolder<net.minecraft.world.entity.EntityType<?>, net.minecraft.world.entity.EntityType<ArmoredVillagerEntity>> ARMORED_VILLAGER_GRAY =
+            registerArmoredVillager("gray");
+    public static final java.util.List<DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem>> ARMORED_VILLAGER_EGGS = new java.util.ArrayList<>();
+
+    private static DeferredHolder<net.minecraft.world.entity.EntityType<?>, net.minecraft.world.entity.EntityType<ArmoredVillagerEntity>> registerArmoredVillager(String color) {
+        String id = "armored_villager_" + color;
+        return ENTITY_TYPES.register(id, () -> net.minecraft.world.entity.EntityType.Builder
+                .of(ArmoredVillagerEntity::new, net.minecraft.world.entity.MobCategory.CREATURE)
+                .sized(0.6f, 1.95f).eyeHeight(1.62f).clientTrackingRange(10).build(id));
+    }
+
+    private static DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> registerArmoredVillagerEgg(String color,
+            java.util.function.Supplier<net.minecraft.world.entity.EntityType<ArmoredVillagerEntity>> type, net.minecraft.world.item.DyeColor shirt) {
+        return ITEMS.register("armored_villager_" + color + "_spawn_egg", () ->
+                new net.neoforged.neoforge.common.DeferredSpawnEggItem(type, 0x63524A,
+                        shirt.getTextureDiffuseColor() & 0xFFFFFF, new Item.Properties()));
+    }
+
+    // ---- Tallboy, pillager on stilts
+
+    public static final DeferredHolder<net.minecraft.world.entity.EntityType<?>, net.minecraft.world.entity.EntityType<TallboyEntity>> TALLBOY =
+            ENTITY_TYPES.register("tallboy", () -> net.minecraft.world.entity.EntityType.Builder
+                    .of(TallboyEntity::new, net.minecraft.world.entity.MobCategory.MONSTER)
+                    .sized(1.2f, 7.6f).eyeHeight(7f).clientTrackingRange(10).build("tallboy"));
+    public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> TALLBOY_EGG =
+            ITEMS.register("tallboy_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(TALLBOY, 0x303133, 0x503422, new Item.Properties()));
+    /** The same with a Locked Weapon Crate between the stilts, which he drops. */
+    public static final DeferredHolder<net.minecraft.world.entity.EntityType<?>, net.minecraft.world.entity.EntityType<TallboyCarrierEntity>> TALLBOY_CARRIER =
+            ENTITY_TYPES.register("tallboy_carrier", () -> net.minecraft.world.entity.EntityType.Builder
+                    .of(TallboyCarrierEntity::new, net.minecraft.world.entity.MobCategory.MONSTER)
+                    .sized(1.2f, 7.6f).eyeHeight(7f).clientTrackingRange(10).build("tallboy_carrier"));
+    public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> TALLBOY_CARRIER_EGG =
+            ITEMS.register("tallboy_carrier_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(TALLBOY_CARRIER, 0x303133, 0xA8743C, new Item.Properties()));
+    public static final DeferredHolder<net.minecraft.sounds.SoundEvent, net.minecraft.sounds.SoundEvent>
+            TALLBOY_STEP = tallboySound("step"),
+            TALLBOY_LIFT = tallboySound("lift"),
+            TALLBOY_STOMP = tallboySound("stomp"),
+            TALLBOY_WINDUP = tallboySound("windup"),
+            TALLBOY_PUFF = tallboySound("puff"),
+            TALLBOY_BELL = tallboySound("bell"),
+            TALLBOY_ENGINE = tallboySound("engine"),
+            TALLBOY_DEATH = tallboySound("death"),
+            TALLBOY_CLANG = tallboySound("clang");
+
+    private static DeferredHolder<net.minecraft.sounds.SoundEvent, net.minecraft.sounds.SoundEvent> tallboySound(String name) {
+        return SOUNDS.register("entity.tallboy." + name, () -> net.minecraft.sounds.SoundEvent.createVariableRangeEvent(
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Cinder.MOD_ID, "entity.tallboy." + name)));
+    }
+
+    // ---- Specillager, pillager with night vision and a suppressed Falli
+
+    public static final DeferredHolder<net.minecraft.sounds.SoundEvent, net.minecraft.sounds.SoundEvent>
+            SPECILLAGER_STEP = specillagerSound("step", 28), SPECILLAGER_GEAR = specillagerSound("gear", 16);
+
+    private static DeferredHolder<net.minecraft.sounds.SoundEvent, net.minecraft.sounds.SoundEvent> specillagerSound(String name, float range) {
+        return SOUNDS.register("entity.specillager." + name, () -> net.minecraft.sounds.SoundEvent.createFixedRangeEvent(
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Cinder.MOD_ID, "entity.specillager." + name), range));
+    }
+
+    public static final DeferredHolder<net.minecraft.world.entity.EntityType<?>, net.minecraft.world.entity.EntityType<SpecillagerEntity>> SPECILLAGER =
+            ENTITY_TYPES.register("specillager", () -> net.minecraft.world.entity.EntityType.Builder
+                    .of(SpecillagerEntity::new, net.minecraft.world.entity.MobCategory.MONSTER)
+                    .sized(0.6f, 1.95f).eyeHeight(1.62f).clientTrackingRange(10).build("specillager"));
+    public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> SPECILLAGER_EGG =
+            ITEMS.register("specillager_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(SPECILLAGER, 0x3F3E42, 0x3C3D2A, new Item.Properties()));
+
+    // ---- candle holders of the Armored Villagers (GuardHolderBlock)
+
+    public static final Map<CinderTeam, DeferredBlock<GuardHolderBlock>> GUARD_HOLDERS = new EnumMap<>(CinderTeam.class);
+    /** What other teams' candle holders turn into, decoration only. */
+    public static final DeferredBlock<CandleHolderBlock> ENEMY_CANDLE_HOLDER =
+            BLOCKS.register("enemy_candle_holder", () -> new CandleHolderBlock(candleHolder(MapColor.COLOR_BLACK)));
+    public static final DeferredItem<ContractScrollItem> CONTRACT_SCROLL =
+            ITEMS.register("contract_scroll", () -> new ContractScrollItem(guardItem().stacksTo(16).rarity(Rarity.UNCOMMON)));
+    /** Game time at which the fallen guard of a mined candle holder can return (missing = ready). */
+    public static final DeferredHolder<net.minecraft.core.component.DataComponentType<?>, net.minecraft.core.component.DataComponentType<Long>> GUARD_READY_AT =
+            DATA_COMPONENTS.registerComponentType("guard_ready_at", b -> b
+                    .persistent(com.mojang.serialization.Codec.LONG)
+                    .networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.VAR_LONG));
+
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GuardHolderBlockEntity>> GUARD_HOLDER_BE =
+            BLOCK_ENTITIES.register("guard_holder", () -> BlockEntityType.Builder.of(GuardHolderBlockEntity::new,
+                    GUARD_HOLDERS.values().stream().map(DeferredBlock::get).toArray(net.minecraft.world.level.block.Block[]::new)).build(null));
+
+    /**
+     * Banner Stone zones put everyone into adventure mode, so these items may be used on any block there.
+     * Where they really can be placed is decided in GuardHolders.
+     */
+    private static Item.Properties guardItem() {
+        return new Item.Properties().component(net.minecraft.core.component.DataComponents.CAN_PLACE_ON,
+                new net.minecraft.world.item.AdventureModePredicate(java.util.List.of(
+                        net.minecraft.advancements.critereon.BlockPredicate.Builder.block().build()), false));
+    }
+
+    /** Mines like obsidian (also in the tags mineable/pickaxe and needs_diamond_tool). */
+    private static BlockBehaviour.Properties candleHolder(MapColor color) {
+        return BlockBehaviour.Properties.of().mapColor(color).sound(SoundType.LANTERN).noOcclusion()
+                .requiresCorrectToolForDrops().strength(50f, 1200f).lightLevel(CandleHolderBlock::light)
+                .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK);
+    }
 
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BannerStoneBlockEntity>> BANNER_STONE_BE =
@@ -98,6 +237,8 @@ public final class CinderRegistry {
     static {
         ITEMS.registerSimpleBlockItem(BANNER_STONE);
         ITEMS.registerSimpleBlockItem(MID_WAYSTONE);
+        ITEMS.registerSimpleBlockItem(ENEMY_CANDLE_HOLDER);
+        ITEMS.registerSimpleBlockItem(BLACK_MARKET_WAYSTONE);
 
         for (CinderTeam team : CinderTeam.values()) {
             MapColor mapColor = switch (team) {
@@ -123,7 +264,19 @@ public final class CinderRegistry {
                             .strength(5f, 2000f)));
             ITEMS.register(team.portstoneId(), () -> new BlockItem(portstone.get(), new Item.Properties()));
             PORTSTONES.put(team, portstone);
+
+            String color = team.name().toLowerCase(java.util.Locale.ROOT);
+            DeferredBlock<GuardHolderBlock> holder = BLOCKS.register(color + "_candle_holder",
+                    () -> new GuardHolderBlock(team, candleHolder(mapColor)));
+            ITEMS.registerSimpleBlockItem(holder, guardItem());
+            GUARD_HOLDERS.put(team, holder);
+
+            var guard = registerArmoredVillager(color);
+            ARMORED_VILLAGERS.put(team, guard);
+            ARMORED_VILLAGER_EGGS.add(registerArmoredVillagerEgg(color, guard, team.dyeColor()));
         }
+
+        ARMORED_VILLAGER_EGGS.add(registerArmoredVillagerEgg("gray", ARMORED_VILLAGER_GRAY, net.minecraft.world.item.DyeColor.LIGHT_GRAY));
 
         TABS.register("main", () -> CreativeModeTab.builder()
                 .title(Component.translatable("itemGroup.cinder"))
@@ -132,13 +285,25 @@ public final class CinderRegistry {
                     WAYSTONES.values().forEach(b -> out.accept(b.get()));
                     PORTSTONES.values().forEach(b -> out.accept(b.get()));
                     out.accept(MID_WAYSTONE.get());
+                    out.accept(BLACK_MARKET_WAYSTONE.get());
+                    out.accept(BLACK_MARKET_SCROLL.get());
                     out.accept(RAID_POTION.get());
                     out.accept(GAS_MASK.get());
                     out.accept(GAS_MASK_FILTER.get());
                     if (MEDKIT != null) out.accept(MEDKIT.get());
+                    out.accept(WALLET.get());
+                    out.accept(WEAPON_CRATE.get());
+                    out.accept(LockedWeaponCrateItem.cursed(LOCKED_WEAPON_CRATE.get(), params.holders()));
                     out.accept(BANNER_STONE.get());
                     for (CinderTeam team : CinderTeam.values()) out.accept(TeamBanners.create(team, 1));
                     out.accept(TeamBanners.createEnemy(1));
+                    out.accept(CONTRACT_SCROLL.get());
+                    GUARD_HOLDERS.values().forEach(b -> out.accept(b.get()));
+                    out.accept(ENEMY_CANDLE_HOLDER.get());
+                    ARMORED_VILLAGER_EGGS.forEach(e -> out.accept(e.get()));
+                    out.accept(TALLBOY_EGG.get());
+                    out.accept(TALLBOY_CARRIER_EGG.get());
+                    out.accept(SPECILLAGER_EGG.get());
                 })
                 .build());
     }
@@ -151,6 +316,7 @@ public final class CinderRegistry {
         TABS.register(modBus);
         EFFECTS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
+        ENTITY_TYPES.register(modBus);
         RECIPE_SERIALIZERS.register(modBus);
         DATA_COMPONENTS.register(modBus);
         SOUNDS.register(modBus);

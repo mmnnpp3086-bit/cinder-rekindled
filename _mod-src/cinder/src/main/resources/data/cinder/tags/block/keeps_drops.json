@@ -1,6 +1,12 @@
 {
   "replace": false,
   "values": [
-    "minecraft:crafting_table"
+    "minecraft:crafting_table",
+    "cinder:blue_candle_holder",
+    "cinder:red_candle_holder",
+    "cinder:lime_candle_holder",
+    "cinder:orange_candle_holder",
+    "cinder:enemy_candle_holder",
+    "#cinder:not_placeable"
   ]
 }

@@ -22,7 +22,7 @@ public abstract class EnchantmentMixin {
     private void cinder$insuranceSupportsUnstackables(ItemStack stack, CallbackInfoReturnable<Boolean> cir) {
         var tag = definition.supportedItems().unwrapKey();
         if (tag.isPresent() && tag.get().equals(Insurance.SUPPORTED_TAG)) {
-            cir.setReturnValue(stack.getMaxStackSize() == 1);
+            cir.setReturnValue(stack.getMaxStackSize() == 1 && !local.cinder.TeleportationCurse.isCursed(stack));
         }
     }
 }

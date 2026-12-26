@@ -379,7 +379,7 @@ public final class GameManager {
     }
 
     /**
-     * Removes Mid Waystones and other teams' waystones from every waystone selection menu
+     * Removes Mid Waystones, Black Market Waystones and other teams' waystones from every waystone selection menu
      * (waystones, scrolls, warp stones, ...). Creative players still see every team waystone.
      */
     public static void onBuildSelectionMenu(BuildWaystoneSelectionMenuEvent event) {
@@ -388,7 +388,7 @@ public final class GameManager {
         CinderTeam own = CinderTeam.of(player);
         boolean seeAll = player.isCreative() || player.isSpectator();
         event.getWaystones().removeIf(w -> {
-            if (isMidWaystone(server, w)) return true;
+            if (isMidWaystone(server, w) || BlackMarket.isBlackMarket(server, w)) return true;
             if (seeAll) return false;
             CinderTeam owner = teamOf(server, w);
             return owner != null && owner != own;
@@ -425,6 +425,14 @@ public final class GameManager {
             event.setCanceled(true);
             player.displayClientMessage(Component.literal("You can't teleport to the Mid Waystone!")
                     .withStyle(ChatFormatting.RED), true);
+            return;
+        }
+        if (BlackMarket.isBlackMarket(player.server, ctx.getTargetWaystone())) {
+            if (!ctx.getWarpItem().is(CinderRegistry.BLACK_MARKET_SCROLL)) {
+                event.setCanceled(true);
+                player.displayClientMessage(Component.literal("You need a Black Market Scroll to get there!")
+                        .withStyle(ChatFormatting.RED), true);
+            }
             return;
         }
         if (player.isCreative() || player.isSpectator()) return;

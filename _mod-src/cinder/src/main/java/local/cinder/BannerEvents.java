@@ -49,14 +49,14 @@ public final class BannerEvents {
         Inventory inventory = player.getInventory();
         boolean changed = false;
         for (int i = 0; i < inventory.getContainerSize(); i++) {
-            ItemStack converted = convert(inventory.getItem(i), playerTeam);
+            ItemStack converted = convert(inventory.getItem(i), playerTeam, player.level().getGameTime());
             if (converted != null) {
                 inventory.setItem(i, converted);
                 changed = true;
             }
         }
         ItemStack carried = player.containerMenu.getCarried();
-        ItemStack convertedCarried = convert(carried, playerTeam);
+        ItemStack convertedCarried = convert(carried, playerTeam, player.level().getGameTime());
         if (convertedCarried != null) {
             player.containerMenu.setCarried(convertedCarried);
             changed = true;
@@ -66,9 +66,11 @@ public final class BannerEvents {
         }
     }
 
-    /** Enemy banner replacing {@code stack}, or null if the stack stays as it is. */
-    private static ItemStack convert(ItemStack stack, CinderTeam playerTeam) {
+    /** Enemy banner / Enemy Candle Holder replacing {@code stack}, or null if the stack stays as it is. */
+    private static ItemStack convert(ItemStack stack, CinderTeam playerTeam, long gameTime) {
         if (stack.isEmpty()) return null;
+        ItemStack holder = GuardHolders.convert(stack, playerTeam, gameTime);
+        if (holder != null) return holder;
         CinderTeam bannerTeam = TeamBanners.teamOf(stack);
         return bannerTeam != null && bannerTeam != playerTeam ? TeamBanners.createEnemy(stack.getCount()) : null;
     }

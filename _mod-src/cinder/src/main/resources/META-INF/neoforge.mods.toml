@@ -19,6 +19,10 @@ config = "${mod_id}.xaero.mixins.json"
 [[mixins]]
 config = "${mod_id}.punchy.mixins.json"
 
+# Inventory Weight: count what is inside containers (only applied when that mod is installed)
+[[mixins]]
+config = "${mod_id}.weight.mixins.json"
+
 [[dependencies.${mod_id}]]
 modId = "neoforge"
 type = "required"

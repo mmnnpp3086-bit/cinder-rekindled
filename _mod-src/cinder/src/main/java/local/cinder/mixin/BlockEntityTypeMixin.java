@@ -1,5 +1,6 @@
 package local.cinder.mixin;
 
+import local.cinder.BlackMarketWaystoneBlock;
 import local.cinder.MidWaystoneBlock;
 import local.cinder.TeamPortstoneBlock;
 import local.cinder.TeamWaystoneBlock;
@@ -16,7 +17,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class BlockEntityTypeMixin {
     @Inject(method = "isValid", at = @At("HEAD"), cancellable = true)
     private void cinder$acceptTeamWaystones(BlockState state, CallbackInfoReturnable<Boolean> cir) {
-        if ((state.getBlock() instanceof TeamWaystoneBlock || state.getBlock() instanceof MidWaystoneBlock)
+        if ((state.getBlock() instanceof TeamWaystoneBlock || state.getBlock() instanceof MidWaystoneBlock
+                || state.getBlock() instanceof BlackMarketWaystoneBlock)
                 && (Object) this == ModBlockEntities.waystone.get()) {
             cir.setReturnValue(true);
         } else if (state.getBlock() instanceof TeamPortstoneBlock && (Object) this == ModBlockEntities.portstone.get()) {

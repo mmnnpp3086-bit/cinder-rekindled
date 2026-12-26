@@ -43,6 +43,8 @@ public final class ChargeShot {
     public static final int CHARGE_MS = 3000;
     /** Kugeltempo bei voller Ladung: +50 %. */
     public static final double BONUS = 0.5;
+    /** Um so viel weniger streut ein voll geladener Schuss eines Mobs. */
+    private static final double MOB_PRECISION = 0.65;
     /** Kürzer gehalten ist ein normaler Schuss. */
     public static final int TAP_MS = 150;
     /** Pakete brauchen nicht immer gleich lang: so knapp vor voll zählt als voll. */
@@ -89,7 +91,7 @@ public final class ChargeShot {
 
     private static final Map<UUID, Charge> CHARGES = new HashMap<>();
     /** Ladung des Schusses, der gerade abgegeben wird. */
-    private static ServerPlayer firing;
+    private static LivingEntity firing;
     private static double firingCharge;
 
     private ChargeShot() {}
@@ -156,9 +158,47 @@ public final class ChargeShot {
         if (charge != null) tellOthers(charge, ChargeStatePayload.State.ABORTED);
     }
 
+    // ---- Mobs: laden selbst (cinder, TallboyGunGoal), hier nur Anzeige, Ton und der Schuss ----
+
+    /** Ein Mob lädt seit elapsed ms. Alle paar Ticks aufrufen, sonst hört es bei den Clients auf. */
+    public static void mobCharging(LivingEntity mob, int elapsed) {
+        tellAll(mob, ChargeStatePayload.State.CHARGING, elapsed);
+    }
+
+    public static void mobAbort(LivingEntity mob) {
+        tellAll(mob, ChargeStatePayload.State.ABORTED, 0);
+    }
+
+    /** Schießt mit dieser Ladung; false, wenn kein Schuss kam. */
+    public static boolean mobRelease(LivingEntity mob, Vec3 direction, int elapsed) {
+        firing = mob;
+        firingCharge = charge(elapsed);
+        boolean fired;
+        try {
+            fired = GunplayManager.tryFire(mob, direction).fired();
+        } finally {
+            firing = null;
+        }
+        if (!fired) mobAbort(mob);
+        return fired;
+    }
+
+    private static void tellAll(LivingEntity mob, ChargeStatePayload.State state, int elapsed) {
+        ItemStack stack = mob.getMainHandItem();
+        if (!(mob.level() instanceof ServerLevel level) || !Geraet06Item.isGeraet(stack)) return;
+        ChargeStatePayload payload = new ChargeStatePayload(mob.getId(), GeoItem.getOrAssignId(stack, level), 0, state, elapsed, soundPosition(mob));
+        for (ServerPlayer player : List.copyOf(level.players())) {
+            if (state != ChargeStatePayload.State.CHARGING || inRange(player, mob)) send(player, payload);
+        }
+    }
+
     private static void onAboutToShoot(GunAboutToShootEvent event) {
         if (firing == null || event.getEntity() != firing || firingCharge <= 0) return;
         event.getShotProfile().modifyValue(ShotComponents.BULLET_SPEED, new ValueModifier(BONUS * firingCharge, ValueModifier.Operation.MULTIPLY_TOTAL));
+        // Iron's Artifice lässt Mobs dreimal so stark streuen; wer 3 s hörbar lädt, soll auf 40 bis 60 Blöcke auch treffen
+        if (!(firing instanceof ServerPlayer)) {
+            event.getShotProfile().modifyValue(ShotComponents.SPREAD, new ValueModifier(-MOB_PRECISION * firingCharge, ValueModifier.Operation.MULTIPLY_TOTAL));
+        }
     }
 
     /** Druckluft statt Pulver: kein Feuer und kein Rauch vom Schalldämpfer, der Luftstoß an der Mündung kommt aus client/VentAir. */
@@ -196,17 +236,17 @@ public final class ChargeShot {
 
     /** Jeder Schuss bläst die Lüftungsschlitze frei, auch ohne Aufladen (Mechanical Repeater). */
     private static void onShot(GunShootEvent.Post event) {
-        if (!(event.getEntity() instanceof ServerPlayer shooter) || !Geraet06Item.isGeraet(event.getShotProfile().itemStack())) return;
+        if (!(event.getEntity() instanceof LivingEntity shooter) || !(shooter.level() instanceof ServerLevel level) || !Geraet06Item.isGeraet(event.getShotProfile().itemStack())) return;
         boolean charged = firing == shooter;
         ChargeStatePayload payload = new ChargeStatePayload(shooter.getId(), GeoItem.getId(event.getShotProfile().itemStack()), 0,
                 ChargeStatePayload.State.FIRED, charged ? (int) (firingCharge * CHARGE_MS) : 0, soundPosition(shooter));
-        for (ServerPlayer player : List.copyOf(shooter.serverLevel().players())) {
+        for (ServerPlayer player : List.copyOf(level.players())) {
             // der Schütze hat es bei einem aufgeladenen Schuss selbst schon gezeigt
             if (player != shooter || !charged) send(player, payload);
         }
     }
 
-    private static boolean inRange(ServerPlayer listener, ServerPlayer shooter) {
+    private static boolean inRange(ServerPlayer listener, LivingEntity shooter) {
         return listener.level() == shooter.level() && listener.distanceToSqr(shooter) <= SEND_RANGE * SEND_RANGE;
     }
 

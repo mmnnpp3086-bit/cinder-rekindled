@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "cinder:blue_waystone",
+    "cinder:black_market_waystone",
     "cinder:red_waystone",
     "cinder:lime_waystone",
     "cinder:orange_waystone",
@@ -10,6 +11,11 @@
     "cinder:lime_portstone",
     "cinder:orange_portstone",
     "cinder:mid_waystone",
-    "cinder:banner_stone"
+    "cinder:banner_stone",
+    "cinder:blue_candle_holder",
+    "cinder:red_candle_holder",
+    "cinder:lime_candle_holder",
+    "cinder:orange_candle_holder",
+    "cinder:enemy_candle_holder"
   ]
 }

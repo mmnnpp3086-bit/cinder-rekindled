@@ -47,7 +47,8 @@ public final class Insurance {
     }
 
     public static boolean isInsured(ItemStack stack) {
-        if (stack.isEmpty()) return false;
+        // Sonst kaeme eine verfluchte Kiste durch Sterben ohne Laufen ueber die Map.
+        if (stack.isEmpty() || TeleportationCurse.isCursed(stack)) return false;
         // Team-Waystones (Items) sind immer versichert.
         if (stack.getItem() instanceof net.minecraft.world.item.BlockItem blockItem
                 && blockItem.getBlock() instanceof TeamWaystoneBlock) return true;

@@ -1,0 +1,9 @@
+{
+ "parent": "cinder:block/candle_holder/template_4",
+ "textures": {
+  "candle0": "minecraft:block/blue_candle_lit",
+  "candle1": "minecraft:block/blue_candle",
+  "candle2": "minecraft:block/blue_candle",
+  "candle3": "minecraft:block/blue_candle"
+ }
+}

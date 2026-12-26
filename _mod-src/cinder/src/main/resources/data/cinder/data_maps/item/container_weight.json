@@ -1,0 +1,43 @@
+{
+  "values": {
+    "irons_artifice:bullet_box": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "irons_artifice"
+        }
+      ],
+      "reduction": 0.5
+    },
+    "qs_arms_addon:bigger_bullet_box": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "qs_arms_addon"
+        }
+      ],
+      "reduction": 0.5
+    },
+    "cinder:wallet": {
+      "reduction": 1.0
+    },
+    "cinder:weapon_crate": {
+      "reduction": 0.25
+    },
+    "cinder:medkit": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "nomansland"
+        }
+      ],
+      "reduction": 0.75
+    },
+    "minecraft:bundle": {
+      "reduction": 0.3
+    },
+    "#c:shulker_boxes": {
+      "reduction": 0.05
+    }
+  }
+}

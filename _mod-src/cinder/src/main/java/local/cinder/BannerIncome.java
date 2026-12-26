@@ -45,6 +45,7 @@ public final class BannerIncome {
         INTERVAL_SECONDS = b.comment("Time span in seconds that emeraldsPerMinute refers to (60 = per minute).")
                 .defineInRange("intervalSeconds", 60, 1, 3600);
         b.pop();
+        GuardHolders.defineConfig(b);
         SPEC = b.build();
     }
 

@@ -7,3 +7,13 @@
 	# Default: 60
 	# Range: 1 ~ 3600
 	intervalSeconds = 60
+
+[guards]
+	#Seconds until a fallen Armored Villager of a candle holder can return.
+	# Default: 300
+	# Range: 0 ~ 86400
+	respawnCooldownSeconds = 300
+	#true = the guard returns by itself after the cooldown. false = its candle has to be lit again.
+	autoRespawn = false
+	#true = lighting the candle brings the guard back at once, even during the cooldown.
+	relightSkipsCooldown = false

@@ -1,0 +1,304 @@
+{
+ "variants": {
+  "candles=1,facing=north,lit_candles=0": {
+   "model": "cinder:block/candle_holder/blue_1_0"
+  },
+  "candles=1,facing=east,lit_candles=0": {
+   "model": "cinder:block/candle_holder/blue_1_0",
+   "y": 90
+  },
+  "candles=1,facing=south,lit_candles=0": {
+   "model": "cinder:block/candle_holder/blue_1_0",
+   "y": 180
+  },
+  "candles=1,facing=west,lit_candles=0": {
+   "model": "cinder:block/candle_holder/blue_1_0",
+   "y": 270
+  },
+  "candles=1,facing=north,lit_candles=1": {
+   "model": "cinder:block/candle_holder/blue_1_1"
+  },
+  "candles=1,facing=east,lit_candles=1": {
+   "model": "cinder:block/candle_holder/blue_1_1",
+   "y": 90
+  },
+  "candles=1,facing=south,lit_candles=1": {
+   "model": "cinder:block/candle_holder/blue_1_1",
+   "y": 180
+  },
+  "candles=1,facing=west,lit_candles=1": {
+   "model": "cinder:block/candle_holder/blue_1_1",
+   "y": 270
+  },
+  "candles=1,facing=north,lit_candles=2": {
+   "model": "cinder:block/candle_holder/blue_1_1"
+  },
+  "candles=1,facing=east,lit_candles=2": {
+   "model": "cinder:block/candle_holder/blue_1_1",
+   "y": 90
+  },
+  "candles=1,facing=south,lit_candles=2": {
+   "model": "cinder:block/candle_holder/blue_1_1",
+   "y": 180
+  },
+  "candles=1,facing=west,lit_candles=2": {
+   "model": "cinder:block/candle_holder/blue_1_1",
+   "y": 270
+  },
+  "candles=1,facing=north,lit_candles=3": {
+   "model": "cinder:block/candle_holder/blue_1_1"
+  },
+  "candles=1,facing=east,lit_candles=3": {
+   "model": "cinder:block/candle_holder/blue_1_1",
+   "y": 90
+  },
+  "candles=1,facing=south,lit_candles=3": {
+   "model": "cinder:block/candle_holder/blue_1_1",
+   "y": 180
+  },
+  "candles=1,facing=west,lit_candles=3": {
+   "model": "cinder:block/candle_holder/blue_1_1",
+   "y": 270
+  },
+  "candles=1,facing=north,lit_candles=4": {
+   "model": "cinder:block/candle_holder/blue_1_1"
+  },
+  "candles=1,facing=east,lit_candles=4": {
+   "model": "cinder:block/candle_holder/blue_1_1",
+   "y": 90
+  },
+  "candles=1,facing=south,lit_candles=4": {
+   "model": "cinder:block/candle_holder/blue_1_1",
+   "y": 180
+  },
+  "candles=1,facing=west,lit_candles=4": {
+   "model": "cinder:block/candle_holder/blue_1_1",
+   "y": 270
+  },
+  "candles=2,facing=north,lit_candles=0": {
+   "model": "cinder:block/candle_holder/blue_2_0"
+  },
+  "candles=2,facing=east,lit_candles=0": {
+   "model": "cinder:block/candle_holder/blue_2_0",
+   "y": 90
+  },
+  "candles=2,facing=south,lit_candles=0": {
+   "model": "cinder:block/candle_holder/blue_2_0",
+   "y": 180
+  },
+  "candles=2,facing=west,lit_candles=0": {
+   "model": "cinder:block/candle_holder/blue_2_0",
+   "y": 270
+  },
+  "candles=2,facing=north,lit_candles=1": {
+   "model": "cinder:block/candle_holder/blue_2_1"
+  },
+  "candles=2,facing=east,lit_candles=1": {
+   "model": "cinder:block/candle_holder/blue_2_1",
+   "y": 90
+  },
+  "candles=2,facing=south,lit_candles=1": {
+   "model": "cinder:block/candle_holder/blue_2_1",
+   "y": 180
+  },
+  "candles=2,facing=west,lit_candles=1": {
+   "model": "cinder:block/candle_holder/blue_2_1",
+   "y": 270
+  },
+  "candles=2,facing=north,lit_candles=2": {
+   "model": "cinder:block/candle_holder/blue_2_2"
+  },
+  "candles=2,facing=east,lit_candles=2": {
+   "model": "cinder:block/candle_holder/blue_2_2",
+   "y": 90
+  },
+  "candles=2,facing=south,lit_candles=2": {
+   "model": "cinder:block/candle_holder/blue_2_2",
+   "y": 180
+  },
+  "candles=2,facing=west,lit_candles=2": {
+   "model": "cinder:block/candle_holder/blue_2_2",
+   "y": 270
+  },
+  "candles=2,facing=north,lit_candles=3": {
+   "model": "cinder:block/candle_holder/blue_2_2"
+  },
+  "candles=2,facing=east,lit_candles=3": {
+   "model": "cinder:block/candle_holder/blue_2_2",
+   "y": 90
+  },
+  "candles=2,facing=south,lit_candles=3": {
+   "model": "cinder:block/candle_holder/blue_2_2",
+   "y": 180
+  },
+  "candles=2,facing=west,lit_candles=3": {
+   "model": "cinder:block/candle_holder/blue_2_2",
+   "y": 270
+  },
+  "candles=2,facing=north,lit_candles=4": {
+   "model": "cinder:block/candle_holder/blue_2_2"
+  },
+  "candles=2,facing=east,lit_candles=4": {
+   "model": "cinder:block/candle_holder/blue_2_2",
+   "y": 90
+  },
+  "candles=2,facing=south,lit_candles=4": {
+   "model": "cinder:block/candle_holder/blue_2_2",
+   "y": 180
+  },
+  "candles=2,facing=west,lit_candles=4": {
+   "model": "cinder:block/candle_holder/blue_2_2",
+   "y": 270
+  },
+  "candles=3,facing=north,lit_candles=0": {
+   "model": "cinder:block/candle_holder/blue_3_0"
+  },
+  "candles=3,facing=east,lit_candles=0": {
+   "model": "cinder:block/candle_holder/blue_3_0",
+   "y": 90
+  },
+  "candles=3,facing=south,lit_candles=0": {
+   "model": "cinder:block/candle_holder/blue_3_0",
+   "y": 180
+  },
+  "candles=3,facing=west,lit_candles=0": {
+   "model": "cinder:block/candle_holder/blue_3_0",
+   "y": 270
+  },
+  "candles=3,facing=north,lit_candles=1": {
+   "model": "cinder:block/candle_holder/blue_3_1"
+  },
+  "candles=3,facing=east,lit_candles=1": {
+   "model": "cinder:block/candle_holder/blue_3_1",
+   "y": 90
+  },
+  "candles=3,facing=south,lit_candles=1": {
+   "model": "cinder:block/candle_holder/blue_3_1",
+   "y": 180
+  },
+  "candles=3,facing=west,lit_candles=1": {
+   "model": "cinder:block/candle_holder/blue_3_1",
+   "y": 270
+  },
+  "candles=3,facing=north,lit_candles=2": {
+   "model": "cinder:block/candle_holder/blue_3_2"
+  },
+  "candles=3,facing=east,lit_candles=2": {
+   "model": "cinder:block/candle_holder/blue_3_2",
+   "y": 90
+  },
+  "candles=3,facing=south,lit_candles=2": {
+   "model": "cinder:block/candle_holder/blue_3_2",
+   "y": 180
+  },
+  "candles=3,facing=west,lit_candles=2": {
+   "model": "cinder:block/candle_holder/blue_3_2",
+   "y": 270
+  },
+  "candles=3,facing=north,lit_candles=3": {
+   "model": "cinder:block/candle_holder/blue_3_3"
+  },
+  "candles=3,facing=east,lit_candles=3": {
+   "model": "cinder:block/candle_holder/blue_3_3",
+   "y": 90
+  },
+  "candles=3,facing=south,lit_candles=3": {
+   "model": "cinder:block/candle_holder/blue_3_3",
+   "y": 180
+  },
+  "candles=3,facing=west,lit_candles=3": {
+   "model": "cinder:block/candle_holder/blue_3_3",
+   "y": 270
+  },
+  "candles=3,facing=north,lit_candles=4": {
+   "model": "cinder:block/candle_holder/blue_3_3"
+  },
+  "candles=3,facing=east,lit_candles=4": {
+   "model": "cinder:block/candle_holder/blue_3_3",
+   "y": 90
+  },
+  "candles=3,facing=south,lit_candles=4": {
+   "model": "cinder:block/candle_holder/blue_3_3",
+   "y": 180
+  },
+  "candles=3,facing=west,lit_candles=4": {
+   "model": "cinder:block/candle_holder/blue_3_3",
+   "y": 270
+  },
+  "candles=4,facing=north,lit_candles=0": {
+   "model": "cinder:block/candle_holder/blue_4_0"
+  },
+  "candles=4,facing=east,lit_candles=0": {
+   "model": "cinder:block/candle_holder/blue_4_0",
+   "y": 90
+  },
+  "candles=4,facing=south,lit_candles=0": {
+   "model": "cinder:block/candle_holder/blue_4_0",
+   "y": 180
+  },
+  "candles=4,facing=west,lit_candles=0": {
+   "model": "cinder:block/candle_holder/blue_4_0",
+   "y": 270
+  },
+  "candles=4,facing=north,lit_candles=1": {
+   "model": "cinder:block/candle_holder/blue_4_1"
+  },
+  "candles=4,facing=east,lit_candles=1": {
+   "model": "cinder:block/candle_holder/blue_4_1",
+   "y": 90
+  },
+  "candles=4,facing=south,lit_candles=1": {
+   "model": "cinder:block/candle_holder/blue_4_1",
+   "y": 180
+  },
+  "candles=4,facing=west,lit_candles=1": {
+   "model": "cinder:block/candle_holder/blue_4_1",
+   "y": 270
+  },
+  "candles=4,facing=north,lit_candles=2": {
+   "model": "cinder:block/candle_holder/blue_4_2"
+  },
+  "candles=4,facing=east,lit_candles=2": {
+   "model": "cinder:block/candle_holder/blue_4_2",
+   "y": 90
+  },
+  "candles=4,facing=south,lit_candles=2": {
+   "model": "cinder:block/candle_holder/blue_4_2",
+   "y": 180
+  },
+  "candles=4,facing=west,lit_candles=2": {
+   "model": "cinder:block/candle_holder/blue_4_2",
+   "y": 270
+  },
+  "candles=4,facing=north,lit_candles=3": {
+   "model": "cinder:block/candle_holder/blue_4_3"
+  },
+  "candles=4,facing=east,lit_candles=3": {
+   "model": "cinder:block/candle_holder/blue_4_3",
+   "y": 90
+  },
+  "candles=4,facing=south,lit_candles=3": {
+   "model": "cinder:block/candle_holder/blue_4_3",
+   "y": 180
+  },
+  "candles=4,facing=west,lit_candles=3": {
+   "model": "cinder:block/candle_holder/blue_4_3",
+   "y": 270
+  },
+  "candles=4,facing=north,lit_candles=4": {
+   "model": "cinder:block/candle_holder/blue_4_4"
+  },
+  "candles=4,facing=east,lit_candles=4": {
+   "model": "cinder:block/candle_holder/blue_4_4",
+   "y": 90
+  },
+  "candles=4,facing=south,lit_candles=4": {
+   "model": "cinder:block/candle_holder/blue_4_4",
+   "y": 180
+  },
+  "candles=4,facing=west,lit_candles=4": {
+   "model": "cinder:block/candle_holder/blue_4_4",
+   "y": 270
+  }
+ }
+}

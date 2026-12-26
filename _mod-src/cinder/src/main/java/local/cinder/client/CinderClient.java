@@ -28,6 +28,22 @@ public final class CinderClient {
         modBus.addListener(CinderClient::registerLayers);
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) ->
                 e.registerBlockEntityRenderer(CinderRegistry.BANNER_STONE_BE.get(), BannerStoneRenderer::new));
+        modBus.addListener((EntityRenderersEvent.RegisterRenderers e) ->
+                e.registerEntityRenderer(CinderRegistry.GUN_TRADER.get(), GunTraderRenderer::new));
+        modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> {
+            CinderRegistry.ARMORED_VILLAGERS.forEach((team, type) -> e.registerEntityRenderer(type.get(),
+                    context -> new ArmoredVillagerRenderer(context, team.name().toLowerCase(java.util.Locale.ROOT))));
+            e.registerEntityRenderer(CinderRegistry.ARMORED_VILLAGER_GRAY.get(), context -> new ArmoredVillagerRenderer(context, "gray"));
+            e.registerEntityRenderer(CinderRegistry.TALLBOY.get(), TallboyRenderer::new);
+            e.registerEntityRenderer(CinderRegistry.TALLBOY_CARRIER.get(), TallboyRenderer::new);
+            e.registerEntityRenderer(CinderRegistry.SPECILLAGER.get(), SpecillagerRenderer::new);
+        });
+        modBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions e) -> {
+            e.registerLayerDefinition(ArmoredVillagerModel.LAYER, ArmoredVillagerModel::createLayer);
+            e.registerLayerDefinition(TallboyModel.LAYER, TallboyModel::createLayer);
+            e.registerLayerDefinition(SpecillagerModel.LAYER, SpecillagerModel::createLayer);
+            e.registerLayerDefinition(SpecillagerModel.BANNER_LAYER, SpecillagerModel::createBannerLayer);
+        });
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> {
             ScoresPayload.clientScores = null;
             CameraLockPayload.clientLocked = false;
@@ -35,6 +51,7 @@ public final class CinderClient {
             WaystoneIcons.save();
             local.cinder.BannerStonesPayload.clientStones = java.util.List.of();
             local.cinder.BannerStonesPayload.clientVersion++;
+            local.cinder.GuardHolders.Payload.setClient(java.util.List.of());
             local.cinder.TrialSpawnerWaypoints.Payload.clientSpawners = java.util.List.of();
             local.cinder.TrialSpawnerWaypoints.Payload.clientVersion++;
         });
@@ -42,6 +59,7 @@ public final class CinderClient {
             NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> local.cinder.client.xaero.XaeroBannerWaypoints.tick());
         }
         NeoForge.EVENT_BUS.addListener(CinderClient::enforceCameraLock);
+        NeoForge.EVENT_BUS.addListener(SpecillagerRadioSound::onPlay);
         RenderStateGuard.init(modBus);
         VeilHandFix.init();
     }

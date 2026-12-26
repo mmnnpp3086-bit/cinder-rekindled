@@ -133,6 +133,7 @@ public final class LootTableOnlyDrops {
 
     private static void addDrop(LivingDropsEvent event, ServerLevel level, LivingEntity entity, ItemStack stack) {
         if (stack.isEmpty()) return;
+        if (entity instanceof TallboyCarrierEntity) { entity.captureDrops(event.getDrops()); entity.spawnAtLocation(stack, 0); entity.captureDrops(null); return; } // his crate falls from the chains
         ItemEntity item = new ItemEntity(level, entity.getX(), entity.getY(), entity.getZ(), stack);
         item.setDefaultPickUpDelay();
         event.getDrops().add(item);

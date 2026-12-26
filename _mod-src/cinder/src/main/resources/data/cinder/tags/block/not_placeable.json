@@ -1,0 +1,62 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:emerald_block",
+    "minecraft:diamond_block",
+    "minecraft:iron_block",
+    "minecraft:gold_block",
+    "minecraft:copper_block",
+    "minecraft:waxed_copper_block",
+    "minecraft:netherite_block",
+    "minecraft:lapis_block",
+    "minecraft:redstone_block",
+    "minecraft:coal_block",
+    "minecraft:raw_iron_block",
+    "minecraft:raw_gold_block",
+    "minecraft:raw_copper_block",
+    "#c:storage_blocks/emerald",
+    "#c:storage_blocks/diamond",
+    "#c:storage_blocks/iron",
+    "#c:storage_blocks/gold",
+    "#c:storage_blocks/copper",
+    "#c:storage_blocks/netherite",
+    "#c:storage_blocks/lapis",
+    "#c:storage_blocks/redstone",
+    "#c:storage_blocks/coal",
+    "#c:storage_blocks/raw_iron",
+    "#c:storage_blocks/raw_gold",
+    "#c:storage_blocks/raw_copper",
+    {
+      "id": "#c:storage_blocks/raw_zinc",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/zinc",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/brass",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/bronze",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/cast_iron",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/steel",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/nethersteel",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/industrial_iron",
+      "required": false
+    }
+  ]
+}

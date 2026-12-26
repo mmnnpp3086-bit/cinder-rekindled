@@ -14,7 +14,7 @@ import java.util.UUID;
 /**
  * Per-player, per-waystone teleport cooldown: after teleporting to a waystone, the same player can't
  * teleport to that waystone again for {@link #COOLDOWN_MS}. Every waystone has its own timer.
- * Team waystones, the Mid Waystone and guild waystones (name starting with "Guilde") have none.
+ * Team waystones, the Mid Waystone, Black Market Waystones and guild waystones (name starting with "Guilde") have none.
  * Kept in memory only (a server restart clears it).
  */
 public final class WaystoneCooldowns {
@@ -30,6 +30,7 @@ public final class WaystoneCooldowns {
         if (target == null) return false;
         if (GameManager.teamOf(player.server, target) != null) return false;
         if (GameManager.isMidWaystone(player.server, target)) return false;
+        if (BlackMarket.isBlackMarket(player.server, target)) return false;
         String name = target.getName().getString().trim().toLowerCase(Locale.ROOT);
         return !name.startsWith("guilde");
     }

@@ -193,6 +193,7 @@
     "com.simibubi.create.content.contraptions.elevator.ElevatorContactScreen": true,
     "com.simibubi.create.content.redstone.link.controller.LinkedControllerScreen": true,
     "com.codinglitch.simpleradio.client.core.registry.screens.RadiosmitherScreen": true,
-    "de.markusbordihn.easynpc.configui.client.screen.configuration.skin.PlayerSkinConfigurationScreenWrapper": true
+    "de.markusbordihn.easynpc.configui.client.screen.configuration.skin.PlayerSkinConfigurationScreenWrapper": true,
+    "xaero.common.gui.GuiMinimapMain": true
   }
 }

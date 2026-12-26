@@ -49,6 +49,11 @@ public final class XaeroBannerWaypoints {
             appliedTrialVersion = trialVersion;
             applyTrialSpawners(root);
         }
+        int guardVersion = local.cinder.GuardHolders.Payload.clientVersion;
+        if (newRoot || guardVersion != appliedGuardVersion) {
+            appliedGuardVersion = guardVersion;
+            applyGuardHolders(root);
+        }
         if (version == appliedVersion && !newRoot) return;
         appliedVersion = version;
 
@@ -104,6 +109,23 @@ public final class XaeroBannerWaypoints {
                 }
             }
             dimContainer.getThirdPartyWaypointManager().get(origin).add(x + "_" + y + "_" + z, waypoint);
+        }
+    }
+
+    private static int appliedGuardVersion = -1;
+
+    /** Candle holders of the own team's guards, with the number of living guards in the name. */
+    private static void applyGuardHolders(MinimapWorldRootContainer root) {
+        ResourceLocation origin = local.cinder.client.WaystoneIcons.GUARD_ORIGIN;
+        for (MinimapWorldContainer sub : root.getSubContainers()) sub.getThirdPartyWaypointManager().clearOrigin(origin);
+        for (local.cinder.GuardHolders.Payload.Entry e : local.cinder.GuardHolders.Payload.clientHolders) {
+            ResourceKey<net.minecraft.world.level.Level> dim = ResourceKey.create(Registries.DIMENSION, e.dimension());
+            String node = root.getSession().getDimensionHelper().getDimensionDirectoryName(dim);
+            MinimapWorldContainer dimContainer = root.addSubContainer(root.getPath().resolve(node));
+            int x = e.pos().getX(), y = e.pos().getY(), z = e.pos().getZ();
+            String name = e.candles() == 1 ? (e.lit() == 1 ? "Guard" : "Fallen Guard") : "Guards " + e.lit() + "/" + e.candles();
+            dimContainer.getThirdPartyWaypointManager().get(origin).add(x + "_" + y + "_" + z,
+                    new Waypoint(x, y, z, name, "G", color(e.team()), WaypointPurpose.NORMAL));
         }
     }
 

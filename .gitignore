@@ -51,3 +51,8 @@ desktop.ini
 /_mod-src/**/tools/**/*.mp3
 /_mod-src/**/tools/**/*.ogg
 /_mod-src/**/tools/**/ref/
+
+# Working folders of the mod sources (packages, old versions, test logs, vanilla reference files), never published
+/_mod-src/_*/
+# Preview tools of a look that was removed again
+/_mod-src/cinder/tools/armored_villager_removed_*/

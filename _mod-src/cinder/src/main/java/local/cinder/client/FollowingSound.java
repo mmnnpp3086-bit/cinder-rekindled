@@ -13,12 +13,12 @@ import net.minecraft.world.phys.Vec3;
  * direction of its origin, so it can be heard from anywhere and keeps pointing at the origin while the
  * listener moves or turns. No distance attenuation.
  */
-public final class FollowingSound extends AbstractTickableSoundInstance {
+public class FollowingSound extends AbstractTickableSoundInstance {
     private final Vec3 origin;
     private final double offset;
     private final ClientLevel level;
 
-    private FollowingSound(SoundEvent sound, SoundSource source, Vec3 origin, double offset,
+    protected FollowingSound(SoundEvent sound, SoundSource source, Vec3 origin, double offset,
                            float volume, float pitch, long seed) {
         super(sound, source, RandomSource.create(seed));
         this.origin = origin;
@@ -52,6 +52,10 @@ public final class FollowingSound extends AbstractTickableSoundInstance {
     @Override
     public boolean canStartSilent() {
         return true;
+    }
+
+    protected final double distanceToOrigin() {
+        return Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().distanceTo(origin);
     }
 
     private void follow() {

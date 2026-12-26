@@ -26,6 +26,16 @@ public class Cinder {
         container.registerConfig(ModConfig.Type.COMMON, BannerIncome.SPEC);
         CinderRegistry.register(modBus);
         modBus.addListener(Cinder::registerPayloads);
+        modBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent e) ->
+                e.put(CinderRegistry.GUN_TRADER.get(), GunTraderEntity.createAttributes().build()));
+        modBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent e) -> {
+            CinderRegistry.ARMORED_VILLAGERS.values().forEach(type ->
+                    e.put(type.get(), ArmoredVillagerEntity.createAttributes().build()));
+            e.put(CinderRegistry.ARMORED_VILLAGER_GRAY.get(), ArmoredVillagerEntity.createAttributes().build());
+            e.put(CinderRegistry.TALLBOY.get(), TallboyEntity.createAttributes().build());
+            e.put(CinderRegistry.TALLBOY_CARRIER.get(), TallboyEntity.createAttributes().build());
+            e.put(CinderRegistry.SPECILLAGER.get(), SpecillagerEntity.createAttributes().build());
+        });
 
         NeoForge.EVENT_BUS.addListener(Cinder::onServerStarted);
         NeoForge.EVENT_BUS.addListener(Cinder::onServerTick);
@@ -35,9 +45,12 @@ public class Cinder {
         NeoForge.EVENT_BUS.addListener(GameManager::onIncomingDamage);
         NeoForge.EVENT_BUS.addListener(ZoneCommand::register);
         BannerEvents.register();
+        GuardHolders.register();
+        GuardAlarm.register();
         BellAlarm.register();
         EnderEyeCompass.register();
         NoBlockDrops.register();
+        NoStorageBlockPlacing.register();
         LootTableOnlyDrops.register();
         Insurance.register();
         if (net.neoforged.fml.ModList.get().isLoaded(ShopQuickBuy.SHOPS_MOD_ID)) {
@@ -47,11 +60,17 @@ public class Cinder {
         Balm.getEvents().onEvent(WaystoneTeleportEvent.Pre.class, GameManager::onTeleportPre);
         Balm.getEvents().onEvent(WaystoneTeleportEvent.Post.class, GameManager::onTeleportPost);
         Balm.getEvents().onEvent(BuildWaystoneSelectionMenuEvent.class, GameManager::onBuildSelectionMenu);
+        TeleportationCurse.register();
         GameManager.registerWarpConditions();
+        BlackMarket.register();
+        if (net.neoforged.fml.ModList.get().isLoaded("inventory_weight")) ContainerWeight.register(modBus);
         RagToBandage.register();
         SprintMomentum.register();
         EcologicalSuccession.register();
         StealGuard.register();
+        ArmoredVillagerEntity.register();
+        TallboyEntity.register();
+        SpecillagerEntity.register();
         TrialReset.register();
         TrialSpawnerWaypoints.register();
         boolean powerGrid = net.neoforged.fml.ModList.get().isLoaded(WireSlide.POWERGRID);
@@ -67,6 +86,8 @@ public class Cinder {
             local.cinder.client.SuccessionOverlay.init(modBus);
             local.cinder.client.GasMaskClient.init(modBus);
             if (CinderRegistry.MEDKIT != null) local.cinder.client.MedkitClient.init(modBus);
+            local.cinder.client.WalletClient.init(modBus);
+            local.cinder.client.WeaponCrateClient.init(modBus);
             if (powerGrid) {
                 local.cinder.client.WireSlideClient.init();
                 local.cinder.client.WireGhostClient.init();
@@ -87,6 +108,8 @@ public class Cinder {
                 .playToClient(BellGlowPayload.TYPE, BellGlowPayload.CODEC, BellGlowPayload::handle)
                 .playToClient(WireGonePayload.TYPE, WireGonePayload.CODEC, WireGonePayload::handle)
                 .playToClient(BannerStonesPayload.TYPE, BannerStonesPayload.CODEC, BannerStonesPayload::handle)
+                .playToClient(GuardHolders.Payload.TYPE, GuardHolders.Payload.CODEC, GuardHolders.Payload::handle)
+                .playToClient(GuardBellPayload.TYPE, GuardBellPayload.CODEC, GuardBellPayload::handle)
                 .playToClient(TrialSpawnerWaypoints.Payload.TYPE, TrialSpawnerWaypoints.Payload.CODEC, TrialSpawnerWaypoints.Payload::handle)
                 .playToServer(WireSlidePayload.TYPE, WireSlidePayload.CODEC, WireSlidePayload::handle);
     }

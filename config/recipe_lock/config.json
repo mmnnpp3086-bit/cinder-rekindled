@@ -488,7 +488,17 @@
     "minecraft:iron_hull_from_stonecutting",
     "minecraft:big_cannon_sheet_inexpensive",
     "minecraft:cannon_welder_mirrored",
-    "minecraft:wrought_iron_drop_mortar_end_mirrored"
+    "minecraft:wrought_iron_drop_mortar_end_mirrored",
+    "minecraft:emerald",
+    "minecraft:emerald_block",
+    "minecraft:diamond",
+    "minecraft:diamond_block",
+    "minecraft:lapis_lazuli",
+    "minecraft:lapis_block",
+    "minecraft:redstone",
+    "minecraft:redstone_block",
+    "minecraft:coal",
+    "minecraft:coal_block"
   ],
   "keep_namespaces": [
     "aeronautics",

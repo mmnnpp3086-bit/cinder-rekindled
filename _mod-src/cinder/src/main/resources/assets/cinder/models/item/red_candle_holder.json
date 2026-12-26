@@ -1,0 +1,20 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "supplementaries:item/candle_holders/red"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 1
+   },
+   "model": "cinder:item/red_candle_holder_burning"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 2
+   },
+   "model": "cinder:item/red_candle_holder_fallen"
+  }
+ ]
+}

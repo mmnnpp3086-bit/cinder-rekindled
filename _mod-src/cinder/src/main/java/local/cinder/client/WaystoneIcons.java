@@ -60,6 +60,7 @@ public final class WaystoneIcons {
         ResourceLocation id;
         if (origin != null) {
             if (origin.equals(BANNER_STONE)) return stack(BANNER_STONE);
+            if (origin.equals(GUARD_ORIGIN)) return guardIcon(x, y, z);
             if (origin.equals(TRIAL_SPAWNER_ORIGIN)) return stack(ResourceLocation.withDefaultNamespace("trial_spawner"));
             if (origin.equals(MIXER_ORIGIN)) return stack(ResourceLocation.fromNamespaceAndPath("create", "mechanical_mixer"));
             if (origin.equals(PRESS_ORIGIN)) return stack(ResourceLocation.fromNamespaceAndPath("create", "mechanical_press"));
@@ -97,6 +98,26 @@ public final class WaystoneIcons {
     public static final ResourceLocation TRIAL_SPAWNER_ORIGIN = ResourceLocation.fromNamespaceAndPath("cinder", "trial_spawner");
     public static final ResourceLocation MIXER_ORIGIN = ResourceLocation.fromNamespaceAndPath("cinder", "mechanical_mixer");
     public static final ResourceLocation PRESS_ORIGIN = ResourceLocation.fromNamespaceAndPath("cinder", "mechanical_press");
+
+    /** Candle holders of the own team's Armored Villagers. */
+    public static final ResourceLocation GUARD_ORIGIN = ResourceLocation.fromNamespaceAndPath("cinder", "candle_holder");
+    private static final Map<String, ItemStack> GUARD_STACKS = new HashMap<>();
+
+    /** Holder item whose model has an animated flame (all guards alive) or smoking wick (someone has fallen). */
+    @Nullable
+    private static ItemStack guardIcon(int x, int y, int z) {
+        for (local.cinder.GuardHolders.Payload.Entry e : local.cinder.GuardHolders.Payload.clientHolders) {
+            if (e.pos().getX() != x || e.pos().getY() != y || e.pos().getZ() != z) continue;
+            boolean lit = e.lit() >= e.candles();
+            return GUARD_STACKS.computeIfAbsent(e.team() + "/" + lit, k -> {
+                ItemStack stack = new ItemStack(local.cinder.CinderRegistry.GUARD_HOLDERS.get(e.team()).get());
+                stack.set(net.minecraft.core.component.DataComponents.CUSTOM_MODEL_DATA,
+                        new net.minecraft.world.item.component.CustomModelData(lit ? 1 : 2));
+                return stack;
+            });
+        }
+        return null;
+    }
 
     /** Waypoints drawn 30% smaller on the world map. */
     public static boolean isSmallOnMap(@Nullable ResourceLocation origin) {

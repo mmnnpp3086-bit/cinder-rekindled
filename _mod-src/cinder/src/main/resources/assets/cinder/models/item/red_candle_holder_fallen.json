@@ -1,0 +1,59 @@
+{
+ "gui_light": "front",
+ "render_type": "minecraft:cutout",
+ "elements": [
+  {
+   "from": [
+    2.25,
+    -1,
+    8
+   ],
+   "to": [
+    13.75,
+    10.5,
+    8
+   ],
+   "shade": false,
+   "faces": {
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#holder"
+    }
+   }
+  },
+  {
+   "from": [
+    2.25,
+    10.5,
+    8.2
+   ],
+   "to": [
+    13.75,
+    22,
+    8.2
+   ],
+   "shade": false,
+   "faces": {
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#fx"
+    }
+   }
+  }
+ ],
+ "textures": {
+  "holder": "supplementaries:item/candle_holders/red",
+  "fx": "cinder:item/candle_fallen",
+  "particle": "supplementaries:item/candle_holders/red"
+ }
+}

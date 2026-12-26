@@ -1,0 +1,6 @@
+{
+ "parent": "cinder:block/candle_holder/template_1",
+ "textures": {
+  "candle0": "minecraft:block/orange_candle_lit"
+ }
+}

@@ -72,5 +72,12 @@
   "item.cinder.weapon_crate": "Weapon Crate",
   "item.cinder.locked_weapon_crate": "Locked Weapon Crate",
   "enchantment.cinder.teleportation_curse": "Curse of Teleportation",
-  "enchantment.cinder.teleportation_curse.desc": "The item breaks when you teleport with a waystone."
+  "enchantment.cinder.teleportation_curse.desc": "The item breaks when you teleport with a waystone.",
+  "block.cinder.slime_trail": "Slime Trail",
+  "entity.cinder.slithering_trader": "Slithering Trader",
+  "item.cinder.slithering_trader_spawn_egg": "Slithering Trader Spawn Egg",
+  "entity.cinder.slithering_trader.edit": "Trades: price, price 2, goods",
+  "entity.cinder.slithering_trader.no_trades": "You have nothing the Slithering Trader would buy",
+  "entity.cinder.slithering_trader.no_trades_creative": "You have nothing the Slithering Trader would buy. Sneak + right click to edit extra trades",
+  "subtitles.cinder.slithering_trader.crawl": "Slithering Trader squelches"
 }

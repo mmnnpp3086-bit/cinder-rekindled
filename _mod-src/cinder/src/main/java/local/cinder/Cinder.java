@@ -35,6 +35,7 @@ public class Cinder {
             e.put(CinderRegistry.TALLBOY.get(), TallboyEntity.createAttributes().build());
             e.put(CinderRegistry.TALLBOY_CARRIER.get(), TallboyEntity.createAttributes().build());
             e.put(CinderRegistry.SPECILLAGER.get(), SpecillagerEntity.createAttributes().build());
+            e.put(CinderRegistry.SLITHERING_TRADER.get(), SlitheringTraderEntity.createAttributes().build());
         });
 
         NeoForge.EVENT_BUS.addListener(Cinder::onServerStarted);
@@ -73,6 +74,7 @@ public class Cinder {
         SpecillagerEntity.register();
         TrialReset.register();
         TrialSpawnerWaypoints.register();
+        SlitheringTraderWaypoints.register();
         boolean powerGrid = net.neoforged.fml.ModList.get().isLoaded(WireSlide.POWERGRID);
         if (powerGrid) {
             WireSlide.register();
@@ -111,6 +113,7 @@ public class Cinder {
                 .playToClient(GuardHolders.Payload.TYPE, GuardHolders.Payload.CODEC, GuardHolders.Payload::handle)
                 .playToClient(GuardBellPayload.TYPE, GuardBellPayload.CODEC, GuardBellPayload::handle)
                 .playToClient(TrialSpawnerWaypoints.Payload.TYPE, TrialSpawnerWaypoints.Payload.CODEC, TrialSpawnerWaypoints.Payload::handle)
+                .playToClient(SlitheringTraderWaypoints.Payload.TYPE, SlitheringTraderWaypoints.Payload.CODEC, SlitheringTraderWaypoints.Payload::handle)
                 .playToServer(WireSlidePayload.TYPE, WireSlidePayload.CODEC, WireSlidePayload::handle);
     }
 

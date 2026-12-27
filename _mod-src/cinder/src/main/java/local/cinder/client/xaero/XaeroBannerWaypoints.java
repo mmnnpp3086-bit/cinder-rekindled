@@ -54,6 +54,11 @@ public final class XaeroBannerWaypoints {
             appliedGuardVersion = guardVersion;
             applyGuardHolders(root);
         }
+        int traderVersion = local.cinder.SlitheringTraderWaypoints.Payload.clientVersion;
+        if (newRoot || traderVersion != appliedTraderVersion) {
+            appliedTraderVersion = traderVersion;
+            applySlitheringTraders(root);
+        }
         if (version == appliedVersion && !newRoot) return;
         appliedVersion = version;
 
@@ -126,6 +131,21 @@ public final class XaeroBannerWaypoints {
             String name = e.candles() == 1 ? (e.lit() == 1 ? "Guard" : "Fallen Guard") : "Guards " + e.lit() + "/" + e.candles();
             dimContainer.getThirdPartyWaypointManager().get(origin).add(x + "_" + y + "_" + z,
                     new Waypoint(x, y, z, name, "G", color(e.team()), WaypointPurpose.NORMAL));
+        }
+    }
+
+    private static int appliedTraderVersion = -1;
+
+    /** Slithering Traders, black. Moves along with them, above their luggage. */
+    private static void applySlitheringTraders(MinimapWorldRootContainer root) {
+        ResourceLocation origin = local.cinder.client.WaystoneIcons.TRADER_ORIGIN;
+        for (MinimapWorldContainer sub : root.getSubContainers()) sub.getThirdPartyWaypointManager().clearOrigin(origin);
+        for (local.cinder.SlitheringTraderWaypoints.Payload.Entry e : local.cinder.SlitheringTraderWaypoints.Payload.clientTraders) {
+            ResourceKey<net.minecraft.world.level.Level> dim = ResourceKey.create(Registries.DIMENSION, e.dimension());
+            String node = root.getSession().getDimensionHelper().getDimensionDirectoryName(dim);
+            MinimapWorldContainer dimContainer = root.addSubContainer(root.getPath().resolve(node));
+            dimContainer.getThirdPartyWaypointManager().get(origin).add(e.id().toString(),
+                    new Waypoint(e.pos().getX(), e.pos().getY() + 2, e.pos().getZ(), "Slithering Trader", "S", WaypointColor.BLACK, WaypointPurpose.NORMAL));
         }
     }
 

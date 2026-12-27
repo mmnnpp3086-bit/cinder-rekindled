@@ -159,46 +159,127 @@
   "entity.specillager.step": {
     "subtitle": "subtitles.cinder.specillager.step",
     "sounds": [
-      {"name": "cinder:entity/specillager/step_1", "attenuation_distance": 28},
-      {"name": "cinder:entity/specillager/step_2", "attenuation_distance": 28},
-      {"name": "cinder:entity/specillager/step_3", "attenuation_distance": 28},
-      {"name": "cinder:entity/specillager/step_4", "attenuation_distance": 28},
-      {"name": "cinder:entity/specillager/step_5", "attenuation_distance": 28}
+      {
+        "name": "cinder:entity/specillager/step_1",
+        "attenuation_distance": 28
+      },
+      {
+        "name": "cinder:entity/specillager/step_2",
+        "attenuation_distance": 28
+      },
+      {
+        "name": "cinder:entity/specillager/step_3",
+        "attenuation_distance": 28
+      },
+      {
+        "name": "cinder:entity/specillager/step_4",
+        "attenuation_distance": 28
+      },
+      {
+        "name": "cinder:entity/specillager/step_5",
+        "attenuation_distance": 28
+      }
     ]
   },
   "entity.specillager.gear": {
     "subtitle": "subtitles.cinder.specillager.gear",
     "sounds": [
-      {"name": "cinder:entity/specillager/gear_1", "attenuation_distance": 16},
-      {"name": "cinder:entity/specillager/gear_2", "attenuation_distance": 16},
-      {"name": "cinder:entity/specillager/gear_3", "attenuation_distance": 16},
-      {"name": "cinder:entity/specillager/gear_4", "attenuation_distance": 16},
-      {"name": "cinder:entity/specillager/gear_5", "attenuation_distance": 16},
-      {"name": "cinder:entity/specillager/gear_6", "attenuation_distance": 16},
-      {"name": "cinder:entity/specillager/gear_7", "attenuation_distance": 16},
-      {"name": "cinder:entity/specillager/gear_8", "attenuation_distance": 16}
+      {
+        "name": "cinder:entity/specillager/gear_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "cinder:entity/specillager/gear_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "cinder:entity/specillager/gear_3",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "cinder:entity/specillager/gear_4",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "cinder:entity/specillager/gear_5",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "cinder:entity/specillager/gear_6",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "cinder:entity/specillager/gear_7",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "cinder:entity/specillager/gear_8",
+        "attenuation_distance": 16
+      }
     ]
   },
   "entity.specillager.radio_open": {
     "subtitle": "subtitles.simpleradio.radio_open",
     "sounds": [
-      {"name": "simpleradio:radio_open", "stream": true, "attenuation_distance": 32}
+      {
+        "name": "simpleradio:radio_open",
+        "stream": true,
+        "attenuation_distance": 32
+      }
     ]
   },
   "entity.specillager.radio_close": {
     "subtitle": "subtitles.simpleradio.radio_close",
     "sounds": [
-      {"name": "simpleradio:radio_close", "stream": true, "attenuation_distance": 32}
+      {
+        "name": "simpleradio:radio_close",
+        "stream": true,
+        "attenuation_distance": 32
+      }
     ]
   },
   "entity.specillager.radio_death": {
     "subtitle": "subtitles.cinder.specillager.radio_death",
     "sounds": [
-      {"name": "cinder:entity/specillager/radio_death_1", "attenuation_distance": 32},
-      {"name": "cinder:entity/specillager/radio_death_2", "attenuation_distance": 32},
-      {"name": "cinder:entity/specillager/radio_death_3", "attenuation_distance": 32},
-      {"name": "cinder:entity/specillager/radio_death_4", "attenuation_distance": 32},
-      {"name": "cinder:entity/specillager/radio_death_5", "attenuation_distance": 32}
+      {
+        "name": "cinder:entity/specillager/radio_death_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "cinder:entity/specillager/radio_death_2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "cinder:entity/specillager/radio_death_3",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "cinder:entity/specillager/radio_death_4",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "cinder:entity/specillager/radio_death_5",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "entity.slithering_trader.crawl": {
+    "subtitle": "subtitles.cinder.slithering_trader.crawl",
+    "sounds": [
+      {
+        "name": "minecraft:block.honey_block.slide",
+        "type": "event",
+        "volume": 0.3,
+        "pitch": 0.75,
+        "weight": 3
+      },
+      {
+        "name": "minecraft:entity.slime.squish_small",
+        "type": "event",
+        "volume": 0.18,
+        "pitch": 0.6,
+        "weight": 1
+      }
     ]
   }
 }

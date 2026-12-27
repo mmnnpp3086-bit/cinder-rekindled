@@ -1,0 +1,10 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "cinder:block/slime_trail_straight_film",
+  "layer1": "cinder:block/slime_trail_straight_core"
+ },
+ "overrides": [
+  { "predicate": { "custom_model_data": 1 }, "model": "cinder:item/slithering_trader_icon" }
+ ]
+}

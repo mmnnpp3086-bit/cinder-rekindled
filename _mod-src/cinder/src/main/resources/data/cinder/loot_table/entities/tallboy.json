@@ -295,6 +295,98 @@
         {
           "type": "minecraft:item",
           "name": "supplementaries:altimeter"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:wind_charge"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:nautilus_shell"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:shears"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "create:clipboard"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "create:cardboard"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "bits_n_bobs:lightbulb"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "create:electron_tube"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "create:precision_mechanism"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "supplementaries:globe"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "supplementaries:goblet"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "simulated:spring"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "furniture:blueprints"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "supplementaries:hourglass"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "supplementaries:jar"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "supplementaries:slingshot"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "supplementaries:soap"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "create_radar:binoculars"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "supplementaries:statue"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "supplementaries:doormat"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:flint_and_steel"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "furniture:boat_in_a_jar"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "furniture:cash_register"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "simulated:linked_typewriter"
         }
       ]
     }

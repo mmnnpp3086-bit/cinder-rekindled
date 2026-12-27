@@ -193,6 +193,26 @@ public final class CinderRegistry {
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> SPECILLAGER_EGG =
             ITEMS.register("specillager_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(SPECILLAGER, 0x3F3E42, 0x3C3D2A, new Item.Properties()));
 
+    // ---- Slithering Trader, pack snail on a slime trail
+
+    public static final DeferredBlock<SlimeTrailBlock> SLIME_TRAIL = BLOCKS.register("slime_trail",
+            () -> new SlimeTrailBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_LIGHT_GREEN)
+                    .sound(SoundType.SLIME_BLOCK)
+                    .strength(-1f, 3600000f).noLootTable()
+                    .noCollission().noOcclusion()
+                    .isValidSpawn((state, level, pos, type) -> false)
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
+    public static final DeferredHolder<net.minecraft.world.entity.EntityType<?>, net.minecraft.world.entity.EntityType<SlitheringTraderEntity>> SLITHERING_TRADER =
+            ENTITY_TYPES.register("slithering_trader", () -> net.minecraft.world.entity.EntityType.Builder
+                    .of(SlitheringTraderEntity::new, net.minecraft.world.entity.MobCategory.CREATURE)
+                    .sized(1.7f, 2.3f).eyeHeight(0.9f).fireImmune().clientTrackingRange(10).build("slithering_trader"));
+    public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> SLITHERING_TRADER_EGG =
+            ITEMS.register("slithering_trader_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(SLITHERING_TRADER, 0xCFC391, 0x85493A, new Item.Properties()));
+    public static final DeferredHolder<net.minecraft.sounds.SoundEvent, net.minecraft.sounds.SoundEvent> SLITHERING_TRADER_CRAWL =
+            SOUNDS.register("entity.slithering_trader.crawl", () -> net.minecraft.sounds.SoundEvent.createFixedRangeEvent(
+                    net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Cinder.MOD_ID, "entity.slithering_trader.crawl"), 10));
+
     // ---- candle holders of the Armored Villagers (GuardHolderBlock)
 
     public static final Map<CinderTeam, DeferredBlock<GuardHolderBlock>> GUARD_HOLDERS = new EnumMap<>(CinderTeam.class);
@@ -237,6 +257,7 @@ public final class CinderRegistry {
     static {
         ITEMS.registerSimpleBlockItem(BANNER_STONE);
         ITEMS.registerSimpleBlockItem(MID_WAYSTONE);
+        ITEMS.registerSimpleBlockItem(SLIME_TRAIL);
         ITEMS.registerSimpleBlockItem(ENEMY_CANDLE_HOLDER);
         ITEMS.registerSimpleBlockItem(BLACK_MARKET_WAYSTONE);
 
@@ -304,6 +325,8 @@ public final class CinderRegistry {
                     out.accept(TALLBOY_EGG.get());
                     out.accept(TALLBOY_CARRIER_EGG.get());
                     out.accept(SPECILLAGER_EGG.get());
+                    out.accept(SLITHERING_TRADER_EGG.get());
+                    out.accept(SLIME_TRAIL.get());
                 })
                 .build());
     }

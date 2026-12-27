@@ -30,6 +30,7 @@
     "client.EntityBellGlowMixin",
     "client.HandsRenderMixin",
     "client.HungerBarMixin",
+    "client.MerchantScreenMixin",
     "client.RenderTargetMixin",
     "client.ShopPaymentItemDepthMixin",
     "client.WaystoneButtonCooldownMixin",

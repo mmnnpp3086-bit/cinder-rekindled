@@ -37,12 +37,14 @@ public final class CinderClient {
             e.registerEntityRenderer(CinderRegistry.TALLBOY.get(), TallboyRenderer::new);
             e.registerEntityRenderer(CinderRegistry.TALLBOY_CARRIER.get(), TallboyRenderer::new);
             e.registerEntityRenderer(CinderRegistry.SPECILLAGER.get(), SpecillagerRenderer::new);
+            e.registerEntityRenderer(CinderRegistry.SLITHERING_TRADER.get(), SlitheringTraderRenderer::new);
         });
         modBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions e) -> {
             e.registerLayerDefinition(ArmoredVillagerModel.LAYER, ArmoredVillagerModel::createLayer);
             e.registerLayerDefinition(TallboyModel.LAYER, TallboyModel::createLayer);
             e.registerLayerDefinition(SpecillagerModel.LAYER, SpecillagerModel::createLayer);
             e.registerLayerDefinition(SpecillagerModel.BANNER_LAYER, SpecillagerModel::createBannerLayer);
+            e.registerLayerDefinition(SlitheringTraderModel.LAYER, SlitheringTraderModel::createLayer);
         });
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> {
             ScoresPayload.clientScores = null;
@@ -54,6 +56,7 @@ public final class CinderClient {
             local.cinder.GuardHolders.Payload.setClient(java.util.List.of());
             local.cinder.TrialSpawnerWaypoints.Payload.clientSpawners = java.util.List.of();
             local.cinder.TrialSpawnerWaypoints.Payload.clientVersion++;
+            local.cinder.SlitheringTraderWaypoints.Payload.setClient(java.util.List.of());
         });
         if (net.neoforged.fml.ModList.get().isLoaded("xaerominimap")) {
             NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> local.cinder.client.xaero.XaeroBannerWaypoints.tick());
@@ -62,6 +65,7 @@ public final class CinderClient {
         NeoForge.EVENT_BUS.addListener(SpecillagerRadioSound::onPlay);
         RenderStateGuard.init(modBus);
         VeilHandFix.init();
+        ItemPrices.init(modBus);
     }
 
     /** Outside of safe zones the server locks the camera: F5 is undone right after the key is handled, before rendering. */

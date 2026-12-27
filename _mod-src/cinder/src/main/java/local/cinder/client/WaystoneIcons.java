@@ -61,6 +61,7 @@ public final class WaystoneIcons {
         if (origin != null) {
             if (origin.equals(BANNER_STONE)) return stack(BANNER_STONE);
             if (origin.equals(GUARD_ORIGIN)) return guardIcon(x, y, z);
+            if (origin.equals(TRADER_ORIGIN)) return traderIcon();
             if (origin.equals(TRIAL_SPAWNER_ORIGIN)) return stack(ResourceLocation.withDefaultNamespace("trial_spawner"));
             if (origin.equals(MIXER_ORIGIN)) return stack(ResourceLocation.fromNamespaceAndPath("create", "mechanical_mixer"));
             if (origin.equals(PRESS_ORIGIN)) return stack(ResourceLocation.fromNamespaceAndPath("create", "mechanical_press"));
@@ -117,6 +118,21 @@ public final class WaystoneIcons {
             });
         }
         return null;
+    }
+
+    /** Slithering Traders. */
+    public static final ResourceLocation TRADER_ORIGIN = ResourceLocation.fromNamespaceAndPath("cinder", "slithering_trader");
+    @Nullable
+    private static ItemStack traderStack;
+
+    /** Slime Trail item with the model of a little snail. */
+    private static ItemStack traderIcon() {
+        if (traderStack == null) {
+            ItemStack stack = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("cinder", "slime_trail")));
+            stack.set(net.minecraft.core.component.DataComponents.CUSTOM_MODEL_DATA, new net.minecraft.world.item.component.CustomModelData(1));
+            traderStack = stack;
+        }
+        return traderStack;
     }
 
     /** Waypoints drawn 30% smaller on the world map. */

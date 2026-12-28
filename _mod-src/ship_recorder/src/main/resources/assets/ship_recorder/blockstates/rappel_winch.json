@@ -1,0 +1,40 @@
+{
+ "variants": {
+  "facing=north,hanging=false": {
+   "model": "ship_recorder:block/rappel_winch",
+   "y": 0
+  },
+  "facing=north,hanging=true": {
+   "model": "ship_recorder:block/rappel_winch",
+   "x": 180,
+   "y": 180
+  },
+  "facing=east,hanging=false": {
+   "model": "ship_recorder:block/rappel_winch",
+   "y": 90
+  },
+  "facing=east,hanging=true": {
+   "model": "ship_recorder:block/rappel_winch",
+   "x": 180,
+   "y": 270
+  },
+  "facing=south,hanging=false": {
+   "model": "ship_recorder:block/rappel_winch",
+   "y": 180
+  },
+  "facing=south,hanging=true": {
+   "model": "ship_recorder:block/rappel_winch",
+   "x": 180,
+   "y": 0
+  },
+  "facing=west,hanging=false": {
+   "model": "ship_recorder:block/rappel_winch",
+   "y": 270
+  },
+  "facing=west,hanging=true": {
+   "model": "ship_recorder:block/rappel_winch",
+   "x": 180,
+   "y": 90
+  }
+ }
+}

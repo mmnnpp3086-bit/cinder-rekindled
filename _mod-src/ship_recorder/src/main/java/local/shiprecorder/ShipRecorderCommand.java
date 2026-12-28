@@ -21,10 +21,10 @@ import org.joml.Vector3d;
 
 /**
  * /shiprec start &lt;ship&gt; &lt;route&gt;, stop &lt;ship&gt;, play &lt;ship&gt; &lt;route&gt; [once|loop] [recorded|here] [speed],
- * release &lt;ship&gt;, delete &lt;route&gt;, list, status, compare &lt;a&gt; &lt;b&gt;. A ship is a Sable selector (@v = the one looked at) or its UUID.
+ * release &lt;ship&gt;, drop &lt;ship&gt;, plan ... (see {@link ShipPlanCommand}), delete &lt;route&gt;, list, status, compare &lt;a&gt; &lt;b&gt;. A ship is a Sable selector (@v = the one looked at) or its UUID.
  */
 final class ShipRecorderCommand {
-    private static final DynamicCommandExceptionType ERROR = new DynamicCommandExceptionType(o -> Component.literal(o.toString()));
+    static final DynamicCommandExceptionType ERROR = new DynamicCommandExceptionType(o -> Component.literal(o.toString()));
     /** Blocks per tick on the added stretch that closes a loop. */
     private static final double RETURN_SPEED = 0.4;
 
@@ -52,11 +52,13 @@ final class ShipRecorderCommand {
             }
             route.then(mode);
         }
+        root.then(ShipPlanCommand.build());
+        root.then(Commands.literal("drop").then(ship().executes(ShipRecorderCommand::drop)));
         root.then(Commands.literal("play").then(ship().then(route)));
         event.getDispatcher().register(root);
     }
 
-    private static RequiredArgumentBuilder<CommandSourceStack, ?> ship() {
+    static RequiredArgumentBuilder<CommandSourceStack, ?> ship() {
         return Commands.argument("ship", SubLevelArgumentType.singleSubLevel());
     }
 
@@ -113,7 +115,7 @@ final class ShipRecorderCommand {
             route = route.closed(RETURN_SPEED);
         }
         ShipRecorder.release(ship);
-        ShipRecorder.startPlayback(new Playback(ship, name, route, loop, speed));
+        ShipRecorder.startPlayback(new Playback(ship, name, route, loop, speed, 0.0));
         return say(ctx, format("%s flies route %s (%.1f s%s)", label(ship), name, (route.size() - 1) / 20.0 / speed, loop ? ", looping" : ""));
     }
 
@@ -123,6 +125,17 @@ final class ShipRecorderCommand {
             throw ERROR.create("This ship is not flying a route");
         }
         return say(ctx, label(ship) + " is back under normal physics");
+    }
+
+    /** Lets the squads of all winches on a ship down, wherever it is. */
+    private static int drop(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+        ServerSubLevel ship = SubLevelArgumentType.getSingleSubLevel(ctx, "ship");
+        var winches = RappelWinchBlockEntity.on(ship);
+        if (winches.isEmpty()) {
+            throw ERROR.create("There is no Rappel Winch on this ship");
+        }
+        winches.forEach(RappelWinchBlockEntity::startDrop);
+        return say(ctx, "Dropping the squad from " + winches.size() + " winch(es)");
     }
 
     private static int delete(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
@@ -152,7 +165,7 @@ final class ShipRecorderCommand {
         for (Playback p : ShipRecorder.PLAYBACKS.values()) {
             var pos = p.ship.logicalPose().position();
             say(ctx, format("PLAY %s: %s, %.1f / %.1f s%s, at %.2f %.2f %.2f", p.name, label(p.ship), p.seconds(), p.lengthSeconds(),
-                p.isHolding() ? ", holding at the end" : p.loop ? ", looping" : "", pos.x, pos.y, pos.z));
+                p.state(), pos.x, pos.y, pos.z));
         }
         int count = ShipRecorder.RECORDINGS.size() + ShipRecorder.PLAYBACKS.size();
         if (count == 0) {
@@ -199,15 +212,15 @@ final class ShipRecorderCommand {
         }
     }
 
-    private static String label(ServerSubLevel ship) {
+    static String label(ServerSubLevel ship) {
         return ship.getName() != null ? ship.getName() : ship.getUniqueId().toString();
     }
 
-    private static String format(String pattern, Object... args) {
+    static String format(String pattern, Object... args) {
         return String.format(Locale.ROOT, pattern, args);
     }
 
-    private static int say(CommandContext<CommandSourceStack> ctx, String message) {
+    static int say(CommandContext<CommandSourceStack> ctx, String message) {
         ctx.getSource().sendSuccess(() -> Component.literal(message), true);
         return 1;
     }

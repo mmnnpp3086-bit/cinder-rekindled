@@ -121,7 +121,8 @@
     "de.maxhenkel.voicechat.gui.audiodevice.SelectSpeakerScreen": true,
     "de.maxhenkel.voicechat.gui.audiodevice.SelectMicrophoneScreen": true,
     "com.codinglitch.simpleradio.client.core.registry.screens.RadiosmitherScreen": true,
-    "de.markusbordihn.easynpc.configui.client.screen.configuration.skin.PlayerSkinConfigurationScreenWrapper": true
+    "de.markusbordihn.easynpc.configui.client.screen.configuration.skin.PlayerSkinConfigurationScreenWrapper": true,
+    "dev.simulated_team.simulated.content.entities.diagram.screen.DiagramScreen": true
   },
   "hideBackground": {
     "net.blay09.mods.waystones.client.gui.screen.WaystoneEditScreen": true,

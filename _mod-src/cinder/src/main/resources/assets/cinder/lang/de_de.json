@@ -73,6 +73,8 @@
   "item.cinder.locked_weapon_crate": "Locked Weapon Crate",
   "enchantment.cinder.teleportation_curse": "Curse of Teleportation",
   "enchantment.cinder.teleportation_curse.desc": "The item breaks when you teleport with a waystone.",
+  "block.cinder.ornithopter_sound": "Ornithopter Sound",
+  "subtitles.cinder.ornithopter": "Ornithopter flaps",
   "block.cinder.slime_trail": "Slime Trail",
   "entity.cinder.slithering_trader": "Slithering Trader",
   "item.cinder.slithering_trader_spawn_egg": "Slithering Trader Spawn Egg",

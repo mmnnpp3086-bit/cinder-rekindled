@@ -14,9 +14,13 @@ import net.minecraft.world.level.storage.LevelResource;
 import org.joml.Quaterniond;
 import org.joml.Vector3d;
 
-/** A recorded flight: one pose (x, y, z, qx, qy, qz, qw) per server tick. */
-public record Route(String dimension, double[] data) {
+/** A flight, recorded or calculated by a {@link FlightPlan}: one pose (x, y, z, qx, qy, qz, qw) per server tick. */
+public record Route(String dimension, double[] data, List<Stop> stops) {
     public static final int STRIDE = 7;
+
+    /** The ship waits at this pose; with drop until its squad has roped down. */
+    public record Stop(int index, double seconds, boolean drop) {
+    }
 
     public int size() {
         return data.length / STRIDE;
@@ -64,7 +68,7 @@ public record Route(String dimension, double[] data) {
             double eased = t * t * (3.0 - 2.0 * t);
             write(out, last + i, end.lerp(start, eased, new Vector3d()), endRot.slerp(startRot, eased, new Quaterniond()));
         }
-        return new Route(dimension, out);
+        return new Route(dimension, out, stops);
     }
 
     /** Moves and turns the whole route so that it starts at the given pose. */
@@ -78,7 +82,7 @@ public record Route(String dimension, double[] data) {
             turn.transform(position(i, p).sub(origin)).add(position);
             write(out, i, p, turn.mul(orientation(i, q), q).normalize());
         }
-        return new Route(dimension, out);
+        return new Route(dimension, out, stops);
     }
 
     static void write(double[] out, int index, Vector3d p, Quaterniond q) {
@@ -139,7 +143,7 @@ public record Route(String dimension, double[] data) {
         for (int i = 0; i < bits.length; i++) {
             data[i] = Double.longBitsToDouble(bits[i]);
         }
-        return new Route(tag.getString("dimension"), data);
+        return new Route(tag.getString("dimension"), data, List.of());
     }
 
     public void save(MinecraftServer server, String name) throws IOException {

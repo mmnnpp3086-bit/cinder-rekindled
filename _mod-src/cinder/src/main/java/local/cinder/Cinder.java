@@ -75,6 +75,7 @@ public class Cinder {
         TrialReset.register();
         TrialSpawnerWaypoints.register();
         SlitheringTraderWaypoints.register();
+        OrnithopterSounds.register();
         boolean powerGrid = net.neoforged.fml.ModList.get().isLoaded(WireSlide.POWERGRID);
         if (powerGrid) {
             WireSlide.register();
@@ -85,6 +86,7 @@ public class Cinder {
             CinderClient.init(modBus);
             ZoneTitleOverlay.init(modBus);
             StealClient.init();
+            OrnithopterSoundClient.init();
             local.cinder.client.SuccessionOverlay.init(modBus);
             local.cinder.client.GasMaskClient.init(modBus);
             if (CinderRegistry.MEDKIT != null) local.cinder.client.MedkitClient.init(modBus);
@@ -114,6 +116,7 @@ public class Cinder {
                 .playToClient(GuardBellPayload.TYPE, GuardBellPayload.CODEC, GuardBellPayload::handle)
                 .playToClient(TrialSpawnerWaypoints.Payload.TYPE, TrialSpawnerWaypoints.Payload.CODEC, TrialSpawnerWaypoints.Payload::handle)
                 .playToClient(SlitheringTraderWaypoints.Payload.TYPE, SlitheringTraderWaypoints.Payload.CODEC, SlitheringTraderWaypoints.Payload::handle)
+                .playToClient(OrnithopterSounds.Payload.TYPE, OrnithopterSounds.Payload.CODEC, OrnithopterSounds.Payload::handle)
                 .playToServer(WireSlidePayload.TYPE, WireSlidePayload.CODEC, WireSlidePayload::handle);
     }
 

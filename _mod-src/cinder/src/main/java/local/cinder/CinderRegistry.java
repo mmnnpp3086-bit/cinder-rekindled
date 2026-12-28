@@ -213,6 +213,30 @@ public final class CinderRegistry {
             SOUNDS.register("entity.slithering_trader.crawl", () -> net.minecraft.sounds.SoundEvent.createFixedRangeEvent(
                     net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Cinder.MOD_ID, "entity.slithering_trader.crawl"), 10));
 
+    // ---- ornithopter sound, invisible dev block
+
+    public static final DeferredBlock<OrnithopterSoundBlock> ORNITHOPTER_SOUND = BLOCKS.register("ornithopter_sound",
+            () -> new OrnithopterSoundBlock(BlockBehaviour.Properties.of()
+                    .strength(-1f, 3600000.8f).noLootTable()
+                    .noCollission().noOcclusion()
+                    .isValidSpawn((state, level, pos, type) -> false)
+                    .isRedstoneConductor((state, level, pos) -> false)
+                    .isSuffocating((state, level, pos) -> false)
+                    .isViewBlocking((state, level, pos) -> false)
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OrnithopterSoundBlock.Source>> ORNITHOPTER_SOUND_BE =
+            BLOCK_ENTITIES.register("ornithopter_sound", () -> BlockEntityType.Builder.of(OrnithopterSoundBlock.Source::new,
+                    ORNITHOPTER_SOUND.get()).build(null));
+    /** One loop per distance stage, nearest first. */
+    public static final java.util.List<DeferredHolder<net.minecraft.sounds.SoundEvent, net.minecraft.sounds.SoundEvent>> ORNITHOPTER_LOOPS =
+            java.util.Arrays.stream(OrnithopterSounds.STAGES).map(CinderRegistry::ornithopterSound).toList();
+
+    private static DeferredHolder<net.minecraft.sounds.SoundEvent, net.minecraft.sounds.SoundEvent> ornithopterSound(String distance) {
+        return SOUNDS.register("ornithopter." + distance, () -> net.minecraft.sounds.SoundEvent.createVariableRangeEvent(
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Cinder.MOD_ID, "ornithopter." + distance)));
+    }
+
     // ---- candle holders of the Armored Villagers (GuardHolderBlock)
 
     public static final Map<CinderTeam, DeferredBlock<GuardHolderBlock>> GUARD_HOLDERS = new EnumMap<>(CinderTeam.class);
@@ -258,6 +282,7 @@ public final class CinderRegistry {
         ITEMS.registerSimpleBlockItem(BANNER_STONE);
         ITEMS.registerSimpleBlockItem(MID_WAYSTONE);
         ITEMS.registerSimpleBlockItem(SLIME_TRAIL);
+        ITEMS.registerSimpleBlockItem(ORNITHOPTER_SOUND, new Item.Properties().rarity(Rarity.EPIC));
         ITEMS.registerSimpleBlockItem(ENEMY_CANDLE_HOLDER);
         ITEMS.registerSimpleBlockItem(BLACK_MARKET_WAYSTONE);
 
@@ -327,6 +352,7 @@ public final class CinderRegistry {
                     out.accept(SPECILLAGER_EGG.get());
                     out.accept(SLITHERING_TRADER_EGG.get());
                     out.accept(SLIME_TRAIL.get());
+                    out.accept(ORNITHOPTER_SOUND.get());
                 })
                 .build());
     }

@@ -12,13 +12,26 @@ import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.function.Supplier;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.Unit;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
 import org.slf4j.Logger;
 
 @Mod(ShipRecorder.ID)
@@ -32,12 +45,32 @@ public final class ShipRecorder {
     static final Map<UUID, Recording> RECORDINGS = new LinkedHashMap<>();
     static final Map<UUID, Playback> PLAYBACKS = new LinkedHashMap<>();
 
-    public ShipRecorder() {
+    private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ID);
+    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ID);
+    private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ID);
+    public static final DeferredBlock<RappelWinchBlock> RAPPEL_WINCH = BLOCKS.registerBlock("rappel_winch", RappelWinchBlock::new,
+        BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(4.0F, 6.0F).sound(SoundType.NETHERITE_BLOCK).noOcclusion());
+    private static final DeferredItem<BlockItem> RAPPEL_WINCH_ITEM = ITEMS.registerSimpleBlockItem(RAPPEL_WINCH);
+    public static final Supplier<BlockEntityType<RappelWinchBlockEntity>> RAPPEL_WINCH_ENTITY = BLOCK_ENTITIES.register("rappel_winch",
+        () -> BlockEntityType.Builder.of(RappelWinchBlockEntity::new, RAPPEL_WINCH.get()).build(null));
+
+    public ShipRecorder(IEventBus modBus) {
+        BLOCKS.register(modBus);
+        ITEMS.register(modBus);
+        BLOCK_ENTITIES.register(modBus);
+        modBus.addListener(ShipRecorder::onCreativeTab);
+        NeoForge.EVENT_BUS.addListener(RappelWinchBlockEntity::onJoin);
         NeoForge.EVENT_BUS.addListener(ShipRecorderCommand::register);
         NeoForge.EVENT_BUS.addListener(ShipRecorder::onPrePhysics);
         NeoForge.EVENT_BUS.addListener(ShipRecorder::onPostPhysics);
         NeoForge.EVENT_BUS.addListener(ShipRecorder::onLevelTick);
         NeoForge.EVENT_BUS.addListener(ShipRecorder::onServerStopping);
+    }
+
+    private static void onCreativeTab(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
+            event.accept(RAPPEL_WINCH_ITEM);
+        }
     }
 
     static void startPlayback(Playback playback) {
@@ -111,9 +144,14 @@ public final class ShipRecorder {
         }
         for (Iterator<Playback> it = PLAYBACKS.values().iterator(); it.hasNext();) {
             Playback playback = it.next();
-            if (playback.ship.getLevel() == event.getLevel() && playback.ship.isRemoved()) {
+            if (playback.ship.getLevel() != event.getLevel()) {
+                continue;
+            }
+            if (playback.ship.isRemoved()) {
                 LOGGER.info("Ship {} is gone, playback of route {} ended", playback.ship, playback.name);
                 it.remove();
+            } else {
+                playback.tick();
             }
         }
     }

@@ -281,5 +281,59 @@
         "weight": 1
       }
     ]
+  },
+  "ornithopter.close": {
+    "subtitle": "subtitles.cinder.ornithopter",
+    "sounds": [
+      {
+        "name": "cinder:ornithopter/close",
+        "preload": true
+      }
+    ]
+  },
+  "ornithopter.near": {
+    "subtitle": "subtitles.cinder.ornithopter",
+    "sounds": [
+      {
+        "name": "cinder:ornithopter/near",
+        "preload": true
+      }
+    ]
+  },
+  "ornithopter.mid": {
+    "subtitle": "subtitles.cinder.ornithopter",
+    "sounds": [
+      {
+        "name": "cinder:ornithopter/mid",
+        "preload": true
+      }
+    ]
+  },
+  "ornithopter.far": {
+    "subtitle": "subtitles.cinder.ornithopter",
+    "sounds": [
+      {
+        "name": "cinder:ornithopter/far",
+        "preload": true
+      }
+    ]
+  },
+  "ornithopter.distant": {
+    "subtitle": "subtitles.cinder.ornithopter",
+    "sounds": [
+      {
+        "name": "cinder:ornithopter/distant",
+        "preload": true
+      }
+    ]
+  },
+  "ornithopter.horizon": {
+    "subtitle": "subtitles.cinder.ornithopter",
+    "sounds": [
+      {
+        "name": "cinder:ornithopter/horizon",
+        "preload": true
+      }
+    ]
   }
 }

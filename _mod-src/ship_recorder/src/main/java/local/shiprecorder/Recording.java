@@ -3,6 +3,7 @@ package local.shiprecorder;
 import dev.ryanhcode.sable.companion.math.Pose3d;
 import dev.ryanhcode.sable.sublevel.ServerSubLevel;
 import java.util.Arrays;
+import java.util.List;
 import org.joml.Vector3d;
 
 /** A running recording of one ship. */
@@ -37,6 +38,6 @@ final class Recording {
 
     Route toRoute() {
         String dimension = ship.getLevel().dimension().location().toString();
-        return new Route(dimension, Arrays.copyOf(data, size * Route.STRIDE));
+        return new Route(dimension, Arrays.copyOf(data, size * Route.STRIDE), List.of());
     }
 }

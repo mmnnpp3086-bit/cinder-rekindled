@@ -22,10 +22,11 @@ import net.minecraft.commands.arguments.coordinates.Vec3Argument;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Quaterniond;
+import org.joml.Quaterniondc;
 import org.joml.Vector3d;
 
 /**
- * /shiprec plan add &lt;plan&gt; &lt;ship&gt; (its current position), addpos &lt;plan&gt; &lt;pos&gt; [yaw], hover &lt;plan&gt; &lt;seconds&gt;, drop &lt;plan&gt;
+ * /shiprec plan add &lt;plan&gt; &lt;ship&gt; (its current position), addpos &lt;plan&gt; &lt;pos&gt; [yaw [pitch roll]], hover &lt;plan&gt; &lt;seconds&gt;, drop &lt;plan&gt;
  * (both for the last point), undo, show, delete, fly &lt;ship&gt; &lt;plan&gt; [speed] [shake] [once|loop].
  */
 final class ShipPlanCommand {
@@ -40,8 +41,9 @@ final class ShipPlanCommand {
         LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("plan");
         root.then(Commands.literal("add").then(plan().then(ship().executes(ShipPlanCommand::add))));
         root.then(Commands.literal("addpos").then(plan().then(Commands.argument("pos", Vec3Argument.vec3())
-            .executes(ctx -> addPos(ctx, false))
-            .then(Commands.argument("yaw", DoubleArgumentType.doubleArg(-360.0, 360.0)).executes(ctx -> addPos(ctx, true))))));
+            .executes(ctx -> addPos(ctx, 0))
+            .then(angle("yaw").executes(ctx -> addPos(ctx, 1))
+                .then(angle("pitch").then(angle("roll").executes(ctx -> addPos(ctx, 3))))))));
         root.then(Commands.literal("hover").then(plan().then(Commands.argument("seconds", DoubleArgumentType.doubleArg(0.0, 600.0))
             .executes(ctx -> edit(ctx, plan -> {
                 double seconds = DoubleArgumentType.getDouble(ctx, "seconds");
@@ -76,6 +78,20 @@ final class ShipPlanCommand {
         return root;
     }
 
+    private static RequiredArgumentBuilder<CommandSourceStack, Double> angle(String name) {
+        return Commands.argument(name, DoubleArgumentType.doubleArg(-360.0, 360.0));
+    }
+
+    static Quaterniond orientation(double yaw, double pitch, double roll) {
+        return new Quaterniond().rotationYXZ(-Math.toRadians(yaw), Math.toRadians(pitch), Math.toRadians(roll));
+    }
+
+    /** Yaw, pitch and roll in degrees, the reverse of {@link #orientation}. */
+    static Vector3d angles(Quaterniondc orientation) {
+        Vector3d euler = orientation.getEulerAnglesYXZ(new Vector3d());
+        return new Vector3d(-Math.toDegrees(euler.y), Math.toDegrees(euler.x), Math.toDegrees(euler.z));
+    }
+
     private static double get(CommandContext<CommandSourceStack> ctx, String argument) {
         return DoubleArgumentType.getDouble(ctx, argument);
     }
@@ -90,9 +106,10 @@ final class ShipPlanCommand {
         return append(ctx, new Vector3d(ship.logicalPose().position()), new Quaterniond(ship.logicalPose().orientation()));
     }
 
-    private static int addPos(CommandContext<CommandSourceStack> ctx, boolean withYaw) throws CommandSyntaxException {
+    private static int addPos(CommandContext<CommandSourceStack> ctx, int angles) throws CommandSyntaxException {
         Vec3 pos = Vec3Argument.getVec3(ctx, "pos");
-        Quaterniond orientation = withYaw ? new Quaterniond().rotationY(-Math.toRadians(get(ctx, "yaw"))) : null;
+        Quaterniond orientation = angles == 0 ? null
+            : orientation(get(ctx, "yaw"), angles == 3 ? get(ctx, "pitch") : 0.0, angles == 3 ? get(ctx, "roll") : 0.0);
         return append(ctx, new Vector3d(pos.x, pos.y, pos.z), orientation);
     }
 

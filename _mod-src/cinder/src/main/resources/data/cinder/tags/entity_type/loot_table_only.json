@@ -29,6 +29,7 @@
     },
     "cinder:tallboy",
     "cinder:tallboy_carrier",
-    "cinder:specillager"
+    "cinder:specillager",
+    "cinder:commandant"
   ]
 }

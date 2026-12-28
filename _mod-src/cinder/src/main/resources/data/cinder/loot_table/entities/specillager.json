@@ -145,6 +145,10 @@
           "name": "cinder:black_market_scroll"
         },
         {
+          "type": "minecraft:item",
+          "name": "cinder:special_order_scroll"
+        },
+        {
           "type": "minecraft:loot_table",
           "value": {
             "pools": [
@@ -343,10 +347,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:flint_and_steel"
-        },
-        {
-          "type": "minecraft:item",
-          "name": "furniture:boat_in_a_jar"
         },
         {
           "type": "minecraft:item",

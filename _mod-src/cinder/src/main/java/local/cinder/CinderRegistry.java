@@ -110,6 +110,9 @@ public final class CinderRegistry {
                     .strength(5f, 2000f)));
     public static final DeferredItem<BlackMarketScrollItem> BLACK_MARKET_SCROLL =
             ITEMS.register("black_market_scroll", () -> new BlackMarketScrollItem(new Item.Properties().rarity(Rarity.UNCOMMON)));
+    /** Pillager scroll that calls in the ornithopter mob drop of ship_recorder. */
+    public static final DeferredItem<SpecialOrderScrollItem> SPECIAL_ORDER_SCROLL =
+            ITEMS.register("special_order_scroll", () -> new SpecialOrderScrollItem(new Item.Properties().rarity(Rarity.UNCOMMON)));
 
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, Cinder.MOD_ID);
@@ -122,6 +125,12 @@ public final class CinderRegistry {
             ENTITY_TYPES.register("gun_trader", () -> net.minecraft.world.entity.EntityType.Builder
                     .of(GunTraderEntity::new, net.minecraft.world.entity.MobCategory.CREATURE)
                     .sized(0.6f, 1.95f).eyeHeight(1.62f).clientTrackingRange(10).build("gun_trader"));
+
+    /** Another look for Easy NPC's Doppler. */
+    public static final DeferredHolder<net.minecraft.world.entity.EntityType<?>, net.minecraft.world.entity.EntityType<OwlPrincessEntity>> OWL_PRINCESS =
+            ENTITY_TYPES.register("owl_princess", () -> net.minecraft.world.entity.EntityType.Builder
+                    .of(OwlPrincessEntity::new, net.minecraft.world.entity.MobCategory.CREATURE)
+                    .sized(0.6f, 1.95f).eyeHeight(1.62f).clientTrackingRange(10).build("owl_princess"));
 
     /** Armed team guards, one type per team so the Doppler can offer each shirt colour. */
     public static final Map<CinderTeam, DeferredHolder<net.minecraft.world.entity.EntityType<?>, net.minecraft.world.entity.EntityType<ArmoredVillagerEntity>>> ARMORED_VILLAGERS =
@@ -192,6 +201,31 @@ public final class CinderRegistry {
                     .sized(0.6f, 1.95f).eyeHeight(1.62f).clientTrackingRange(10).build("specillager"));
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> SPECILLAGER_EGG =
             ITEMS.register("specillager_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(SPECILLAGER, 0x3F3E42, 0x3C3D2A, new Item.Properties()));
+
+    // ---- Commandant, pillager officer with revolver, horn and flare launcher
+
+    /** The far ones are heard 200 blocks away, the others only add the direct sound close by. */
+    public static final DeferredHolder<net.minecraft.sounds.SoundEvent, net.minecraft.sounds.SoundEvent>
+            COMMANDANT_HORN = commandantSound("horn", 64), COMMANDANT_HORN_FAR = commandantSound("horn_far", 200),
+            COMMANDANT_FLARE = commandantSound("flare", 64), COMMANDANT_FLARE_FAR = commandantSound("flare_far", 200),
+            COMMANDANT_FLARE_RISE = commandantSound("flare_rise", 96), COMMANDANT_FLARE_BURN = commandantSound("flare_burn", 128);
+
+    private static DeferredHolder<net.minecraft.sounds.SoundEvent, net.minecraft.sounds.SoundEvent> commandantSound(String name, float range) {
+        return SOUNDS.register("entity.commandant." + name, () -> net.minecraft.sounds.SoundEvent.createFixedRangeEvent(
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Cinder.MOD_ID, "entity.commandant." + name), range));
+    }
+
+    public static final DeferredHolder<net.minecraft.world.entity.EntityType<?>, net.minecraft.world.entity.EntityType<CommandantEntity>> COMMANDANT =
+            ENTITY_TYPES.register("commandant", () -> net.minecraft.world.entity.EntityType.Builder
+                    .of(CommandantEntity::new, net.minecraft.world.entity.MobCategory.MONSTER)
+                    .sized(0.6f, 1.95f).eyeHeight(1.62f).nameTagOffset(2.9f).clientTrackingRange(10).build("commandant"));
+    public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> COMMANDANT_EGG =
+            ITEMS.register("commandant_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(COMMANDANT, 0x2A2D3A, 0xC9A04A, new Item.Properties()));
+    /** Clients move it on their own, see CommandantFlareEntity. */
+    public static final DeferredHolder<net.minecraft.world.entity.EntityType<?>, net.minecraft.world.entity.EntityType<CommandantFlareEntity>> COMMANDANT_FLARE_ENTITY =
+            ENTITY_TYPES.register("commandant_flare", () -> net.minecraft.world.entity.EntityType.Builder
+                    .<CommandantFlareEntity>of(CommandantFlareEntity::new, net.minecraft.world.entity.MobCategory.MISC)
+                    .sized(0.4f, 0.4f).fireImmune().clientTrackingRange(32).updateInterval(20).build("commandant_flare"));
 
     // ---- Slithering Trader, pack snail on a slime trail
 
@@ -333,6 +367,7 @@ public final class CinderRegistry {
                     out.accept(MID_WAYSTONE.get());
                     out.accept(BLACK_MARKET_WAYSTONE.get());
                     out.accept(BLACK_MARKET_SCROLL.get());
+                    out.accept(SPECIAL_ORDER_SCROLL.get());
                     out.accept(RAID_POTION.get());
                     out.accept(GAS_MASK.get());
                     out.accept(GAS_MASK_FILTER.get());
@@ -350,6 +385,7 @@ public final class CinderRegistry {
                     out.accept(TALLBOY_EGG.get());
                     out.accept(TALLBOY_CARRIER_EGG.get());
                     out.accept(SPECILLAGER_EGG.get());
+                    out.accept(COMMANDANT_EGG.get());
                     out.accept(SLITHERING_TRADER_EGG.get());
                     out.accept(SLIME_TRAIL.get());
                     out.accept(ORNITHOPTER_SOUND.get());

@@ -31,11 +31,11 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
  * client gets the position by itself. The loops are played by {@link OrnithopterSoundClient}.
  */
 public final class OrnithopterSounds {
-    public static final double RANGE = 2000;
+    public static final double RANGE = 3000;
     /** Distance stages of the sound, each has its own loop (sounds/ornithopter/<name>.ogg). */
     static final String[] STAGES = {"close", "near", "mid", "far", "distant", "horizon"};
     /** Distance in blocks at which only the loop of that stage is heard, in between they are blended. */
-    static final double[] STAGE_DISTANCES = {12, 50, 160, 420, 900, 1700};
+    static final double[] STAGE_DISTANCES = {12, 50, 160, 420, 1000, 2100};
     /** Ticks between two positions of a moving source. */
     private static final int MOVE_INTERVAL = 2;
     /** A source that stands still is repeated this often, the client drops it after {@link OrnithopterSoundClient#TIMEOUT} ticks. */

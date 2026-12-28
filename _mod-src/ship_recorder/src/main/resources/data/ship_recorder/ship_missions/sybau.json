@@ -1,0 +1,30 @@
+{
+  "ship": "d5cdeda4-77c4-466a-9473-d93d426f79f0",
+  "dimension": "minecraft:overworld",
+  "shake": 1.0,
+  "shake_speed": 22.4,
+  "guards": [
+    {"between": [[20481032, 124, 20481054], [20481033, 124, 20481053]], "look": [-1, 0]},
+    {"between": [[20481036, 124, 20481053], [20481035, 124, 20481054]], "look": [1, 0]},
+    {"between": [[20481036, 124, 20481036], [20481037, 124, 20481036]], "look": [1, 0]},
+    {"between": [[20481031, 124, 20481036], [20481032, 124, 20481036]], "look": [-1, 0]}
+  ],
+  "squad": 4,
+  "points": [
+    {"name": "spawn", "pos": [3420.00, 230.00, -762.00], "yaw": -92.8, "pitch": 0.0, "roll": 0.0, "speed": 80},
+    {"name": "inbound", "pos": [1950.00, 200.00, -494.00], "yaw": -92.8, "pitch": 0.0, "roll": 0.0, "speed": 80},
+    {"name": "map edge in", "pos": [1334.52, 164.60, -381.34], "yaw": -92.8, "pitch": 0.7, "roll": -3.0, "speed": 24},
+    {"name": "approach", "pos": [653.44, 225.70, -256.71], "yaw": -92.5, "pitch": -1.5, "roll": -0.3, "speed": 24, "do": ["guards"]},
+    {"name": "glide", "pos": [384.09, 118.12, -292.68], "yaw": -116.8, "pitch": 0.0, "roll": 0.0, "speed": 7},
+    {"name": "drop", "pos": [357.45, 105.77, -274.74], "yaw": -116.9, "pitch": 0.0, "roll": 0.1, "speed": 2.6, "do": ["alarm", "drop"]},
+    {"name": "drop end", "pos": [357.77, 113.49, -251.52], "yaw": -140.2, "pitch": 0.0, "roll": 0.2, "speed": 2.6, "seconds": 10, "do": ["wait_for_squad"]},
+    {"name": "leave 1", "pos": [311.59, 138.47, -176.36], "yaw": -160.5, "pitch": -2.9, "roll": 3.0, "speed": 16},
+    {"name": "leave 2", "pos": [326.19, 133.53, -59.49], "yaw": 178.0, "pitch": -3.5, "roll": 2.4, "speed": 20},
+    {"name": "leave 3", "pos": [326.43, 141.04, 54.96], "yaw": 144.1, "pitch": 1.7, "roll": 5.9, "speed": 20},
+    {"name": "leave 4", "pos": [378.10, 134.70, 143.48], "yaw": 127.2, "pitch": 5.2, "roll": 11.6, "speed": 22},
+    {"name": "leave 5", "pos": [626.99, 221.30, 285.14], "yaw": 90.6, "pitch": 0.0, "roll": 0.0, "speed": 28, "do": ["remove_guards"]},
+    {"name": "map edge out", "pos": [1518.00, 206.24, 279.26], "yaw": 90.7, "pitch": 0.0, "roll": 0.0, "speed": 32},
+    {"name": "outbound", "pos": [2050.00, 215.00, 275.70], "yaw": 90.7, "pitch": 0.0, "roll": 0.0, "speed": 80},
+    {"name": "despawn", "pos": [3420.00, 230.00, 266.00], "yaw": 90.7, "pitch": 0.0, "roll": 0.0, "speed": 80}
+  ]
+}

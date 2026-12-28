@@ -36,6 +36,20 @@ public record Route(String dimension, double[] data, List<Stop> stops) {
         return dest.set(data[i + 3], data[i + 4], data[i + 5], data[i + 6]);
     }
 
+    /** Blocks per tick at this time. */
+    double speed(double time) {
+        int from = (int) Math.max(0.0, Math.min(time, size() - 2));
+        return size() < 2 ? 0.0 : position(from, new Vector3d()).distance(position(from + 1, new Vector3d()));
+    }
+
+    double topSpeed() {
+        double top = 0.0;
+        for (int i = 0; i < size() - 1; i++) {
+            top = Math.max(top, speed(i));
+        }
+        return top;
+    }
+
     /** Pose at a fractional tick, clamped to the ends of the route. */
     public void sample(double time, Vector3d position, Quaterniond orientation) {
         double clamped = Math.max(0.0, Math.min(time, size() - 1));

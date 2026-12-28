@@ -22,7 +22,7 @@ public final class OrnithopterSoundClient {
     /** Ticks without news from the server until a source fades out. */
     static final int TIMEOUT = 60;
     /** Loudness by distance: {blocks, dB}. */
-    private static final double[][] LEVELS = {{1, 0}, {8, 0}, {50, -4}, {200, -7.5}, {500, -10}, {1000, -13}, {2000, -18}};
+    private static final double[][] LEVELS = {{1, 0}, {8, 0}, {50, -3}, {200, -5.5}, {500, -7.5}, {1000, -9.5}, {2000, -13}, {3000, -18}};
     private static final double SPEED_OF_SOUND = 343;
     /** Farther sources play this many blocks in front of the ear, which only sets their direction. */
     private static final double EAR_DISTANCE = 4;

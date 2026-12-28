@@ -2,6 +2,7 @@ package local.shiprecorder;
 
 import dev.ryanhcode.sable.Sable;
 import dev.ryanhcode.sable.mixinterface.clip_overwrite.ClipContextExtension;
+import dev.ryanhcode.sable.mixinterface.entity.entity_sublevel_collision.EntityMovementExtension;
 import dev.ryanhcode.sable.sublevel.ServerSubLevel;
 import dev.ryanhcode.sable.sublevel.SubLevel;
 import java.util.ArrayList;
@@ -10,7 +11,6 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.ResourceLocation;
@@ -18,9 +18,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -30,13 +28,9 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
-import net.neoforged.neoforge.event.EventHooks;
-import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 
 /** Lets a squad down on a rope. Works on a flying ship as well as on normal ground. */
 public class RappelWinchBlockEntity extends BlockEntity {
-    /** Mark on mobs that hang on a rope, to free those that were saved in the middle of it. */
-    private static final String HANGING = "ship_recorder:hanging";
     /** 96 blocks, and some slack because the ship bobs and the arm sits above its floor. */
     static final double MAX_ROPE = 100.0;
     public static final int MAX_SQUAD = 8;
@@ -59,13 +53,18 @@ public class RappelWinchBlockEntity extends BlockEntity {
             this.side = side;
             this.depth = mob.getBbHeight();
         }
+
+        float yaw() {
+            return (float) Math.toDegrees(Mth.atan2(side.x, -side.z));
+        }
     }
 
     private int squad = 3;
-    private ResourceLocation mobId = ResourceLocation.fromNamespaceAndPath("cinder", "specillager");
+    private ResourceLocation mobId = Passengers.SPECILLAGER;
     private State state = State.IDLE;
     private int left;
     private int cooldown;
+    private int interval = TICKS_BETWEEN;
     private final List<Climber> climbers = new ArrayList<>();
     /** Length of the rope in blocks; the client follows it smoothly. */
     private double rope, ropeO;
@@ -93,8 +92,13 @@ public class RappelWinchBlockEntity extends BlockEntity {
     }
 
     void startDrop() {
+        startDrop(squad, TICKS_BETWEEN);
+    }
+
+    void startDrop(int size, int ticksBetween) {
         if (state == State.IDLE) {
-            left = squad;
+            left = size;
+            interval = ticksBetween;
             cooldown = 0;
             state = State.LOWER;
             sound(SoundEvents.CHAIN_PLACE, 0.8F);
@@ -132,7 +136,12 @@ public class RappelWinchBlockEntity extends BlockEntity {
 
     static void serverTick(Level level, BlockPos pos, BlockState blockState, RappelWinchBlockEntity winch) {
         if (winch.state != State.IDLE) {
-            winch.run((ServerLevel) level);
+            try {
+                winch.run((ServerLevel) level);
+            } catch (RuntimeException e) {
+                ShipRecorder.LOGGER.error("Rappel winch at {} failed and stops", pos, e);
+                winch.cancel();
+            }
         }
     }
 
@@ -155,7 +164,7 @@ public class RappelWinchBlockEntity extends BlockEntity {
                 rope = ground < 0.0 ? rope : ground;
                 if (left > 0 && --cooldown <= 0) {
                     left--;
-                    cooldown = TICKS_BETWEEN;
+                    cooldown = interval;
                     spawn(level, top);
                 }
                 slide(top);
@@ -188,8 +197,8 @@ public class RappelWinchBlockEntity extends BlockEntity {
     }
 
     private void spawn(ServerLevel level, Vec3 top) {
-        EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.getOptional(mobId).orElse(EntityType.PILLAGER);
-        if (!(type.create(level) instanceof Mob mob)) {
+        Mob mob = Passengers.create(level, mobId);
+        if (mob == null) {
             return;
         }
         SubLevel ship = Sable.HELPER.getContaining(this);
@@ -199,15 +208,11 @@ public class RappelWinchBlockEntity extends BlockEntity {
             out = ship.logicalPose().transformNormal(out);
         }
         Climber climber = new Climber(mob, new Vec3(out.x, 0.0, out.z).normalize().scale(0.3));
-        float yaw = (float) Math.toDegrees(Mth.atan2(out.x, -out.z));
+        float yaw = climber.yaw();
         mob.moveTo(top.x + climber.side.x, top.y - climber.depth, top.z + climber.side.z, yaw, 0.0F);
         mob.setYHeadRot(yaw);
         mob.setYBodyRot(yaw);
-        EventHooks.finalizeMobSpawn(mob, level, level.getCurrentDifficultyAt(mob.blockPosition()), MobSpawnType.EVENT, null);
-        mob.setPersistenceRequired();
-        mob.setNoAi(true);
-        mob.setNoGravity(true);
-        mob.getPersistentData().putBoolean(HANGING, true);
+        Passengers.prepare(level, mob, ship);
         climbers.add(climber);
         if (!level.addFreshEntity(mob)) {
             climbers.remove(climber);
@@ -221,28 +226,25 @@ public class RappelWinchBlockEntity extends BlockEntity {
             Climber climber = it.next();
             Mob mob = climber.mob;
             if (!mob.isAlive() || mob.isRemoved()) {
-                letGo(mob);
+                Passengers.letGo(mob);
                 it.remove();
                 continue;
             }
             double toGround = rope - climber.depth;
             climber.depth = Math.min(rope, climber.depth + (toGround < 1.5 ? LAND : SLIDE));
             mob.setPos(top.x + climber.side.x, top.y - climber.depth, top.z + climber.side.z);
+            Passengers.face(mob, climber.yaw());
             mob.setDeltaMovement(Vec3.ZERO);
             mob.resetFallDistance();
+            // so that clients move the mob together with the ship and the rope
+            ((EntityMovementExtension) mob).sable$setTrackingSubLevel(Sable.HELPER.getContaining(this));
             if (climber.depth >= rope - 0.01) {
-                letGo(mob);
+                Passengers.letGo(mob);
                 // everybody steps aside in another direction, so that the next one has room
                 mob.setDeltaMovement(climber.side.yRot((left % 3 - 1) * 1.2F).scale(1.2));
                 it.remove();
             }
         }
-    }
-
-    private static void letGo(Mob mob) {
-        mob.setNoAi(false);
-        mob.setNoGravity(false);
-        mob.getPersistentData().remove(HANGING);
     }
 
     private void sound(net.minecraft.sounds.SoundEvent sound, float pitch) {
@@ -255,15 +257,22 @@ public class RappelWinchBlockEntity extends BlockEntity {
     /** The winch is gone or unloaded: whoever still hangs on the rope falls. */
     @Override
     public void setRemoved() {
-        climbers.forEach(climber -> letGo(climber.mob));
-        climbers.clear();
+        freeClimbers();
         super.setRemoved();
     }
 
-    static void onJoin(EntityJoinLevelEvent event) {
-        if (event.loadedFromDisk() && event.getEntity() instanceof Mob mob && mob.getPersistentData().getBoolean(HANGING)) {
-            letGo(mob);
+    /** Pulls the rope in; whoever hangs on it falls. */
+    void cancel() {
+        if (state != State.IDLE) {
+            freeClimbers();
+            left = 0;
+            state = State.RAISE;
         }
+    }
+
+    private void freeClimbers() {
+        climbers.forEach(climber -> Passengers.letGo(climber.mob));
+        climbers.clear();
     }
 
     // ---------------------------------------------------------------- saving

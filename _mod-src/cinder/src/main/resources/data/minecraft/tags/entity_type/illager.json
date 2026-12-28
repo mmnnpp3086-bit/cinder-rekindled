@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "cinder:specillager"
+    "cinder:specillager",
+    "cinder:commandant"
   ]
 }

@@ -15,6 +15,8 @@
   "block.cinder.black_market_waystone.desc": "Can only be reached with a Black Market Scroll",
   "item.cinder.black_market_scroll": "Black Market Scroll",
   "item.cinder.black_market_scroll.desc": "Teleports you to the Black Market Waystone, single use",
+  "item.cinder.special_order_scroll": "Special Order Scroll",
+  "item.cinder.special_order_scroll.desc": "Calls in an ornithopter drop, single use",
   "block.cinder.banner_stone": "Banner Stone",
   "item.cinder.blue_team_banner": "Blue Team Banner",
   "item.cinder.red_team_banner": "Red Team Banner",
@@ -30,6 +32,7 @@
   "item.cinder.medkit": "Medkit",
   "item.cinder.wallet": "Wallet",
   "entity.cinder.gun_trader": "Gun Trader",
+  "entity.cinder.owl_princess": "Owl Princess",
   "entity.cinder.armored_villager_gray": "Gray Armored Villager",
   "item.cinder.armored_villager_gray_spawn_egg": "Gray Armored Villager Spawn Egg",
   "entity.cinder.armored_villager_blue": "Blue Armored Villager",
@@ -81,5 +84,11 @@
   "entity.cinder.slithering_trader.edit": "Trades: price, price 2, goods",
   "entity.cinder.slithering_trader.no_trades": "You have nothing the Slithering Trader would buy",
   "entity.cinder.slithering_trader.no_trades_creative": "You have nothing the Slithering Trader would buy. Sneak + right click to edit extra trades",
-  "subtitles.cinder.slithering_trader.crawl": "Slithering Trader squelches"
+  "subtitles.cinder.slithering_trader.crawl": "Slithering Trader squelches",
+  "entity.cinder.commandant": "Commandant",
+  "item.cinder.commandant_spawn_egg": "Commandant Spawn Egg",
+  "entity.cinder.commandant_flare": "Signal Flare",
+  "subtitles.cinder.commandant.horn": "War horn blows",
+  "subtitles.cinder.commandant.flare": "Flare launches",
+  "subtitles.cinder.commandant.flare_burn": "Flare burns"
 }

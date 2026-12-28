@@ -335,5 +335,64 @@
         "preload": true
       }
     ]
+  },
+  "entity.commandant.horn": {
+    "subtitle": "subtitles.cinder.commandant.horn",
+    "sounds": [
+      {
+        "name": "cinder:commandant/horn",
+        "volume": 1,
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "entity.commandant.horn_far": {
+    "subtitle": "subtitles.cinder.commandant.horn",
+    "sounds": [
+      {
+        "name": "cinder:commandant/horn_far",
+        "volume": 0.9,
+        "attenuation_distance": 250
+      }
+    ]
+  },
+  "entity.commandant.flare": {
+    "subtitle": "subtitles.cinder.commandant.flare",
+    "sounds": [
+      {
+        "name": "cinder:commandant/flare_launch",
+        "volume": 1,
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "entity.commandant.flare_far": {
+    "subtitle": "subtitles.cinder.commandant.flare",
+    "sounds": [
+      {
+        "name": "cinder:commandant/flare_far",
+        "volume": 0.8,
+        "attenuation_distance": 250
+      }
+    ]
+  },
+  "entity.commandant.flare_rise": {
+    "sounds": [
+      {
+        "name": "cinder:commandant/flare_rise",
+        "volume": 0.8,
+        "attenuation_distance": 110
+      }
+    ]
+  },
+  "entity.commandant.flare_burn": {
+    "subtitle": "subtitles.cinder.commandant.flare_burn",
+    "sounds": [
+      {
+        "name": "cinder:commandant/flare_burn",
+        "volume": 0.8,
+        "attenuation_distance": 140
+      }
+    ]
   }
 }

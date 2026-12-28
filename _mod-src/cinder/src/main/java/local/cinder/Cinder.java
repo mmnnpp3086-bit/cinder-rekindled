@@ -28,6 +28,8 @@ public class Cinder {
         modBus.addListener(Cinder::registerPayloads);
         modBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent e) ->
                 e.put(CinderRegistry.GUN_TRADER.get(), GunTraderEntity.createAttributes().build()));
+        modBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent e) ->
+                e.put(CinderRegistry.OWL_PRINCESS.get(), OwlPrincessEntity.createAttributes().build()));
         modBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent e) -> {
             CinderRegistry.ARMORED_VILLAGERS.values().forEach(type ->
                     e.put(type.get(), ArmoredVillagerEntity.createAttributes().build()));
@@ -35,6 +37,7 @@ public class Cinder {
             e.put(CinderRegistry.TALLBOY.get(), TallboyEntity.createAttributes().build());
             e.put(CinderRegistry.TALLBOY_CARRIER.get(), TallboyEntity.createAttributes().build());
             e.put(CinderRegistry.SPECILLAGER.get(), SpecillagerEntity.createAttributes().build());
+            e.put(CinderRegistry.COMMANDANT.get(), CommandantEntity.createAttributes().build());
             e.put(CinderRegistry.SLITHERING_TRADER.get(), SlitheringTraderEntity.createAttributes().build());
         });
 
@@ -72,6 +75,7 @@ public class Cinder {
         ArmoredVillagerEntity.register();
         TallboyEntity.register();
         SpecillagerEntity.register();
+        CommandantEntity.register();
         TrialReset.register();
         TrialSpawnerWaypoints.register();
         SlitheringTraderWaypoints.register();
@@ -87,6 +91,8 @@ public class Cinder {
             ZoneTitleOverlay.init(modBus);
             StealClient.init();
             OrnithopterSoundClient.init();
+            CommandantClient.init(modBus);
+            OwlPrincessClient.init(modBus);
             local.cinder.client.SuccessionOverlay.init(modBus);
             local.cinder.client.GasMaskClient.init(modBus);
             if (CinderRegistry.MEDKIT != null) local.cinder.client.MedkitClient.init(modBus);

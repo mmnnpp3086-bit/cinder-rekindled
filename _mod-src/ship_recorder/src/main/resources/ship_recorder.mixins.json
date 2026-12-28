@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "local.shiprecorder.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "PhysicsChunkTicketManagerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

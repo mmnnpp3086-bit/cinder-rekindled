@@ -8,6 +8,9 @@ version="${mod_version}"
 displayName="Ship Recorder"
 description='''Records the movement of a Sable sub-level (Create Aeronautics ship) and plays it back.'''
 
+[[mixins]]
+config="ship_recorder.mixins.json"
+
 [[dependencies.${mod_id}]]
 modId="minecraft"
 type="required"

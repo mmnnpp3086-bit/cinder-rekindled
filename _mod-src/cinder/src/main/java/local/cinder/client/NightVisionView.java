@@ -90,7 +90,7 @@ public final class NightVisionView {
         static void keys(ClientTickEvent.Pre event) {
             Minecraft mc = Minecraft.getInstance();
             if (mc.player == null) return;
-            boolean glasses = !BumpHelmetItem.wornGlasses(mc.player).isEmpty(), pressed = false;
+            boolean glasses = !BumpHelmetItem.wornGlasses(mc.player).isEmpty() || !BumpHelmetItem.wornMask(mc.player).isEmpty(), pressed = false;
             while (KEY.consumeClick()) pressed = true;
             if (!pressed || !glasses) return;
             for (KeyMapping other : mc.options.keyMappings) {

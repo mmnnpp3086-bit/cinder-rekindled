@@ -1,0 +1,18 @@
+{
+  "required": false,
+  "minVersion": "0.8.5",
+  "package": "local.cindermap",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "WindowAccessor",
+    "MouseAccessor",
+    "MinecraftAccessor",
+    "BoardHandsMixin",
+    "MapScreenMixin",
+    "TeammatesOnMapMixin",
+    "ShowTeammatesMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

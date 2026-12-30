@@ -73,3 +73,7 @@ side = "BOTH"
 # Inventory out of the backpack (its screen only when Spatial GUI is installed)
 [[mixins]]
 config = "${mod_id}.backpack.mixins.json"
+
+# World map on a wooden board, teammates on it (only applied when Xaero is installed)
+[[mixins]]
+config = "cinder.map.mixins.json"

@@ -6,11 +6,13 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Equipable;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.level.Level;
 
 import java.util.EnumMap;
@@ -61,6 +63,16 @@ public class BeltItem extends ModularItem implements Equipable {
     @Override
     public boolean fits(ItemStack host, List<ItemStack> inside, ItemStack module) {
         return place(places(host), module, EnumSet.noneOf(Place.class));
+    }
+
+    @Override
+    public ItemAttributeModifiers getDefaultAttributeModifiers(ItemStack stack) {
+        return Attachments.attributes(stack, EquipmentSlotGroup.LEGS, super.getDefaultAttributeModifiers(stack));
+    }
+
+    /** What is at the front, or nothing. */
+    public static ItemStack front(ItemStack belt) {
+        return places(belt).getOrDefault(Place.FRONT, ItemStack.EMPTY);
     }
 
     public static ItemStack worn(LivingEntity entity) {

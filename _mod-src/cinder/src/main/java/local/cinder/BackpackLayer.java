@@ -13,6 +13,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ItemStack;
 
 /**
  * The backpack every player always wears: cosmetic, not an item. Below it a rolled up banner in the colour of his
@@ -41,7 +42,8 @@ final class BackpackLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<
         int overlay = LivingEntityRenderer.getOverlayCoords(player, 0), color = ArmorClient.teamColor(player);
         PlayerModel<AbstractClientPlayer> model = getParentModel();
         boolean armor = !player.getItemBySlot(EquipmentSlot.CHEST).isEmpty();
-        float back = armor || BeltItem.places(BeltItem.worn(player)).containsKey(BeltItem.Place.BACK) ? OVER_ARMOR : 0;
+        ItemStack below = BeltItem.places(BeltItem.worn(player)).getOrDefault(BeltItem.Place.BACK, ItemStack.EMPTY);
+        float back = armor || !below.isEmpty() ? OVER_ARMOR : 0;
         pose.pushPose();
         model.body.translateAndRotate(pose);
         pose.translate(.5F, 14 / 16F, -.5F);
@@ -51,8 +53,11 @@ final class BackpackLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<
         ArmorClient.model(pose, buffers, light, overlay, BAG);
         ArmorClient.tinted(pose, buffers, light, overlay, ROLL, color);
         lid(pose, buffers, light, overlay, player, 0);
-        pose.rotateAround(Axis.XP.rotation(-cloth(model, age, CLOTH_Z + back)), .5F, (14 - CLOTH_Y) / 16, (8 + CLOTH_Z) / 16);
-        ArmorClient.tinted(pose, buffers, light, overlay, CLOTH, color);
+        // the loose end would cover the med bag
+        if (!(below.getItem() instanceof MedPouchItem)) {
+            pose.rotateAround(Axis.XP.rotation(-cloth(model, age, CLOTH_Z + back)), .5F, (14 - CLOTH_Y) / 16, (8 + CLOTH_Z) / 16);
+            ArmorClient.tinted(pose, buffers, light, overlay, CLOTH, color);
+        }
         pose.popPose();
     }
 

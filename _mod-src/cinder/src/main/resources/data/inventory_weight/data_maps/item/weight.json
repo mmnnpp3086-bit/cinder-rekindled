@@ -34,6 +34,34 @@
       "weight": 16.0,
       "extra_capacity": 0.0
     },
+    "cinder:helmet_plate": {
+      "weight": 8.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:brass_mask": {
+      "weight": 8.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:brass_pauldron": {
+      "weight": 4.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:iron_pauldron": {
+      "weight": 8.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:brass_leg_plate": {
+      "weight": 8.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:iron_leg_plate": {
+      "weight": 12.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:iron_helmet_plate": {
+      "weight": 12.0,
+      "extra_capacity": 0.0
+    },
     "cinder:pano_glasses": {
       "weight": 8.0,
       "extra_capacity": 0.0
@@ -48,6 +76,10 @@
     },
     "cinder:iron_carrier": {
       "weight": 32.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:leather_rig": {
+      "weight": 8.0,
       "extra_capacity": 0.0
     },
     "cinder:armor_plate": {
@@ -83,6 +115,18 @@
       "extra_capacity": 0.0
     },
     "cinder:belt": {
+      "weight": 4.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:welding_tank": {
+      "weight": 4.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:med_pouch": {
+      "weight": 4.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:mag_pouch": {
       "weight": 4.0,
       "extra_capacity": 0.0
     },

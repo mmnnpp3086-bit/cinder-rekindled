@@ -1,5 +1,12 @@
 {
   "values": [
-    "cinder:chorus_fruit_holder"
+    "cinder:brass_leg_plate",
+    "cinder:iron_leg_plate",
+    "cinder:chorus_fruit_holder",
+    "cinder:welding_tank",
+    "cinder:mag_pouch",
+    "cinder:med_pouch",
+    "minecraft:rabbit_foot",
+    "minecraft:totem_of_undying"
   ]
 }

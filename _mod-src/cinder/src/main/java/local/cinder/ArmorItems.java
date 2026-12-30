@@ -55,6 +55,7 @@ public final class ArmorItems {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> CHARGE =
             CinderRegistry.DATA_COMPONENTS.registerComponentType("battery_charge", b -> b
                     .persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+    /** on glasses: switched on; on a mask: folded down (both are what the key does to them) */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Boolean>> NIGHT_VISION =
             CinderRegistry.DATA_COMPONENTS.registerComponentType("night_vision", b -> b
                     .persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL));
@@ -64,13 +65,30 @@ public final class ArmorItems {
                     .persistent(Codec.FLOAT).networkSynchronized(ByteBufCodecs.FLOAT));
 
     // one module of each kind on a helmet, except for the cards
-    public static final TagKey<Item> NVG = tag("nvg"), HELMET_BACK = tag("helmetback"), HELMET_HEADSET = tag("helmetheadset"), CARD = tag("card"), CARRIER_FRONT = tag("carrierfront"), CARRIER_LEFT = tag("carrierleft"),
+    public static final TagKey<Item> NVG = tag("nvg"), HELMET_BACK = tag("helmetback"), HELMET_HEADSET = tag("helmetheadset"), HELMET_PLATE = tag("helmetplate"), HELMET_MASK = tag("helmetmask"), CARD = tag("card"), CARRIER_FRONT = tag("carrierfront"), CARRIER_LEFT = tag("carrierleft"), SHOULDER_LEFT = tag("shoulderleft"), SHOULDER_RIGHT = tag("shoulderright"),
             BELT_RIGHT = tag("beltright"), BELT_LEFT = tag("beltleft"), BELT_FRONT = tag("beltfront"), BELT_BACK = tag("beltback");
 
     public static final DeferredItem<BumpHelmetItem> BUMP_HELMET = CinderRegistry.ITEMS.register("bump_helmet",
             () -> new BumpHelmetItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<PanoGlassesItem> PANO_GLASSES = CinderRegistry.ITEMS.register("pano_glasses",
             () -> new PanoGlassesItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<HelmetPlateItem> HELMET_PLATE_ITEM = CinderRegistry.ITEMS.register("helmet_plate",
+            () -> new HelmetPlateItem(new Item.Properties().stacksTo(1)));
+    /** the Bounces become armor HP and the armor also takes headshots, see {@link BulletArmor} */
+    public static final DeferredItem<ArmorPieceItem> IRON_HELMET_PLATE = CinderRegistry.ITEMS.register("iron_helmet_plate", () -> new ArmorPieceItem(new Item.Properties().stacksTo(1), BumpHelmetItem.BOUNCE_HP) {
+        @Override
+        Component effect() {
+            return ModulesTooltip.HEAD;
+        }
+
+        @Override
+        public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+            tooltip.add(ModulesTooltip.CONVERTS);
+            super.appendHoverText(stack, context, tooltip, flag);
+        }
+    });
+    public static final DeferredItem<BrassMaskItem> BRASS_MASK = CinderRegistry.ITEMS.register("brass_mask",
+            () -> new BrassMaskItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<BatteryItem> BATTERY = CinderRegistry.ITEMS.register("battery",
             () -> new BatteryItem(new Item.Properties().stacksTo(16)));
     public static final DeferredItem<BatteryPouchItem> BATTERY_POUCH = CinderRegistry.ITEMS.register("battery_pouch",
@@ -86,6 +104,26 @@ public final class ArmorItems {
             .map(n -> CinderRegistry.ITEMS.register("playcard_" + n, () -> new Item(new Item.Properties().stacksTo(16)))).toList();
     public static final DeferredItem<IronCarrierItem> IRON_CARRIER = CinderRegistry.ITEMS.register("iron_carrier",
             () -> new IronCarrierItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<ArmorPieceItem> BRASS_PAULDRON = CinderRegistry.ITEMS.register("brass_pauldron",
+            () -> new ArmorPieceItem(new Item.Properties().stacksTo(1), 2));
+    /** the armor also takes what hits the arm below it, see {@link BulletArmor} */
+    public static final DeferredItem<Item> IRON_PAULDRON = CinderRegistry.ITEMS.register("iron_pauldron", () -> new Item(new Item.Properties().stacksTo(1)) {
+        @Override
+        public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+            tooltip.add(ModulesTooltip.ARM);
+        }
+    });
+    public static final DeferredItem<ArmorPieceItem> BRASS_LEG_PLATE = CinderRegistry.ITEMS.register("brass_leg_plate",
+            () -> new ArmorPieceItem(new Item.Properties().stacksTo(1), 4));
+    /** the armor also takes what hits the legs */
+    public static final DeferredItem<Item> IRON_LEG_PLATE = CinderRegistry.ITEMS.register("iron_leg_plate", () -> new Item(new Item.Properties().stacksTo(1)) {
+        @Override
+        public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+            tooltip.add(ModulesTooltip.LEGS);
+        }
+    });
+    public static final DeferredItem<ChestRigItem> LEATHER_RIG = CinderRegistry.ITEMS.register("leather_rig",
+            () -> new ChestRigItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<ArmorPlateItem> ARMOR_PLATE = CinderRegistry.ITEMS.register("armor_plate",
             () -> new ArmorPlateItem(new Item.Properties().stacksTo(4)));
 
@@ -97,6 +135,12 @@ public final class ArmorItems {
     });
     public static final DeferredItem<BeltItem> BELT = CinderRegistry.ITEMS.register("belt",
             () -> new BeltItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<WeldingTankItem> WELDING_TANK = CinderRegistry.ITEMS.register("welding_tank",
+            () -> new WeldingTankItem(new Item.Properties().stacksTo(16)));
+    public static final DeferredItem<MagPouchItem> MAG_POUCH = CinderRegistry.ITEMS.register("mag_pouch",
+            () -> new MagPouchItem(new Item.Properties().stacksTo(16)));
+    public static final DeferredItem<MedPouchItem> MED_POUCH = CinderRegistry.ITEMS.register("med_pouch",
+            () -> new MedPouchItem(new Item.Properties().stacksTo(16)));
     public static final DeferredItem<ChorusHolderItem> CHORUS_HOLDER = CinderRegistry.ITEMS.register("chorus_fruit_holder",
             () -> new ChorusHolderItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<PlateWelderItem> PLATE_WELDER = CinderRegistry.ITEMS.register("plate_welder",
@@ -127,7 +171,7 @@ public final class ArmorItems {
     }
 
     private static boolean isWorn(ItemStack stack, EquipmentSlot slot) {
-        return (stack.getItem() instanceof ModularHost || stack.getItem() instanceof IronCarrierItem) && stack.getItem() instanceof Equipable worn && worn.getEquipmentSlot() == slot;
+        return stack.getItem() instanceof ModularHost && stack.getItem() instanceof Equipable worn && worn.getEquipmentSlot() == slot;
     }
 
     static void register(IEventBus modBus) {
@@ -140,32 +184,41 @@ public final class ArmorItems {
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> {
             if (e.getEntity() instanceof ServerPlayer player) ChorusHolderItem.tick(player);
         });
-        modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1").optional().playToServer(Toggle.TYPE, Toggle.CODEC, Toggle::handle));
+        modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1").optional().playToServer(Toggle.TYPE, Toggle.CODEC, Toggle::handle)
+                .playToClient(MaskHit.TYPE, MaskHit.CODEC, MaskHit::handle));
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (!e.getTabKey().location().getNamespace().equals(Cinder.MOD_ID)) return;
-            Stream.of(BUMP_HELMET, PANO_GLASSES, BATTERY, BATTERY_POUCH).forEach(e::accept);
+            Stream.of(BUMP_HELMET, HELMET_PLATE_ITEM, IRON_HELMET_PLATE, BRASS_MASK, PANO_GLASSES, BATTERY, BATTERY_POUCH).forEach(e::accept);
             if (HEADSET != null) {
                 e.accept(HEADSET);
                 e.accept(RADIO_HEADSET);
             }
             CARDS.forEach(e::accept);
             e.accept(IRON_CARRIER);
+            e.accept(BRASS_PAULDRON);
+            e.accept(IRON_PAULDRON);
+            e.accept(LEATHER_RIG);
             e.accept(CARRIER_POUCHES);
             e.accept(BELT);
+            e.accept(BRASS_LEG_PLATE);
+            e.accept(IRON_LEG_PLATE);
             e.accept(CHORUS_HOLDER);
+            e.accept(WELDING_TANK);
+            e.accept(MAG_POUCH);
+            e.accept(MED_POUCH);
             e.accept(ARMOR_PLATE);
             e.accept(PLATE_WELDER);
         });
         if (FMLEnvironment.dist == Dist.CLIENT) ArmorClient.init(modBus);
     }
 
-    /** The wearer pressed the night vision key. */
+    /** The wearer pressed the key for the glasses or the mask. */
     public record Toggle() implements CustomPacketPayload {
         public static final Type<Toggle> TYPE = new Type<>(id("toggle_night_vision"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Toggle> CODEC = StreamCodec.unit(new Toggle());
 
         static void handle(Toggle payload, IPayloadContext context) {
-            BumpHelmetItem.toggleNightVision(context.player());
+            BumpHelmetItem.toggle(context.player());
         }
 
         @Override

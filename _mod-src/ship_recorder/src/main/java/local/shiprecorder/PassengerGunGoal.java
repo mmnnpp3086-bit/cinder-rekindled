@@ -80,10 +80,12 @@ final class PassengerGunGoal extends Goal {
     }
 
     static void takeFrom(Mob mob) {
-        if (of(mob) == null) {
+        PassengerGunGoal goal = of(mob);
+        if (goal == null) {
             return;
         }
-        mob.goalSelector.removeAllGoals(goal -> goal instanceof PassengerGunGoal);
+        // not removeAllGoals: that does not stop it, and as it cannot be interrupted, the mob could never walk or fight again
+        mob.goalSelector.removeGoal(goal);
         mob.targetSelector.enableControlFlag(Flag.TARGET);
         mob.setTarget(null);
     }

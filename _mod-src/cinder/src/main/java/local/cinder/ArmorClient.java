@@ -55,7 +55,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
@@ -99,8 +103,8 @@ public final class ArmorClient {
         return id;
     }
 
-    private static final ModelResourceLocation SHELL = part("shell"), PANO = part("pano"), PHONES = part("headset"), POUCH = part("battery_pouch"), RADIO = part("radio_headset"), RADIO_POUCH = part("radio_pouch"),
-            BASE = part("carrier_base"), POUCHES = part("carrier_pouches"), BELT = part("belt"), CHORUS_HOLDER = part("chorus_fruit_holder"), CHORUS_FRUIT = part("chorus_fruit"),
+    private static final ModelResourceLocation SHELL = part("shell"), MASK = part("brass_mask"), HELMET_PLATE = part("helmet_plate"), IRON_HELMET_PLATE = part("iron_helmet_plate"), PANO = part("pano"), PHONES = part("headset"), POUCH = part("battery_pouch"), RADIO = part("radio_headset"), RADIO_POUCH = part("radio_pouch"),
+            BASE = part("carrier_base"), LEG_BRASS_LEFT = part("brass_leg_plate_left"), LEG_BRASS_RIGHT = part("brass_leg_plate_right"), LEG_IRON_LEFT = part("iron_leg_plate_left"), LEG_IRON_RIGHT = part("iron_leg_plate_right"), BRASS_LEFT = part("brass_pauldron_left"), BRASS_RIGHT = part("brass_pauldron_right"), IRON_LEFT = part("iron_pauldron_left"), IRON_RIGHT = part("iron_pauldron_right"), RIG = part("leather_rig"), POUCHES = part("carrier_pouches"), BELT = part("belt"), CHORUS_HOLDER = part("chorus_fruit_holder"), CHORUS_FRUIT = part("chorus_fruit"), TANK = part("welding_tank"), MAG_POUCH = part("mag_pouch"), MED_POUCH = part("med_pouch"), MED_BAG = part("med_bag"), BELT_LOOP = part("belt_loop"),
             FLAME = part("welder_flame"), SPARK = part("welder_spark"), SEAM = part("welder_seam"), WELDER = ModelResourceLocation.standalone(ArmorItems.id("item/plate_welder")), PLATE = ModelResourceLocation.standalone(ArmorItems.id("item/armor_plate"));
     private static final List<ModelResourceLocation> CARDS = ArmorItems.CARD_NAMES.stream().map(n -> part("playcard_" + n)).toList();
 
@@ -116,8 +120,8 @@ public final class ArmorClient {
             if (ArmorItems.RADIO_HEADSET != null) e.registerItem(renderer(Radio::new), ArmorItems.RADIO_HEADSET.get());
         });
         modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> {
-            ItemProperties.register(ArmorItems.IRON_CARRIER.get(), ArmorItems.id("pouches"),
-                    (stack, level, entity, seed) -> IronCarrierItem.front(stack).is(ArmorItems.CARRIER_POUCHES.get()) ? 1 : 0);
+            for (ChestRigItem rig : List.of(ArmorItems.IRON_CARRIER.get(), ArmorItems.LEATHER_RIG.get())) ItemProperties.register(rig, ArmorItems.id("pouches"),
+                    (stack, level, entity, seed) -> ChestRigItem.front(stack).is(ArmorItems.CARRIER_POUCHES.get()) ? 1 : 0);
             ItemProperties.register(ArmorItems.CHORUS_HOLDER.get(), ArmorItems.id("fruit"), (stack, level, entity, seed) -> ChorusHolderItem.isFull(stack) ? 1 : 0);
         }));
         modBus.addListener((EntityRenderersEvent.AddLayers e) -> {
@@ -134,8 +138,17 @@ public final class ArmorClient {
         });
         modBus.addListener((RegisterParticleProvidersEvent e) -> e.registerSpriteSet(ArmorItems.SPARK.get(), SparkProvider::new));
         modBus.addListener((RegisterClientTooltipComponentFactoriesEvent e) -> e.register(ModulesTooltip.class, Rows::new));
-        // the bonus of the pouches is already below their name
-        NeoForge.EVENT_BUS.addListener((GatherSkippedAttributeTooltipsEvent e) -> e.skipId(ArmorItems.id("carrier_pouches")));
+        // the bonus of an attachment is already below its name
+        NeoForge.EVENT_BUS.addListener((GatherSkippedAttributeTooltipsEvent e) -> {
+            for (EquipmentSlotGroup slot : List.of(EquipmentSlotGroup.CHEST, EquipmentSlotGroup.LEGS)) {
+                e.skipId(Attachments.reloadId(slot));
+                e.skipId(Attachments.moveId(slot));
+            }
+        });
+        // the other attachments say it themselves, this one is from vanilla (what a totem does is known)
+        NeoForge.EVENT_BUS.addListener((ItemTooltipEvent e) -> {
+            if (e.getItemStack().is(Items.RABBIT_FOOT)) e.getToolTip().add(Math.min(1, e.getToolTip().size()), ModulesTooltip.MOVES);
+        });
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> tick());
     }
 
@@ -157,26 +170,28 @@ public final class ArmorClient {
     }
 
     static void model(PoseStack pose, MultiBufferSource buffers, int light, int overlay, ModelResourceLocation id) {
-        Minecraft mc = Minecraft.getInstance();
-        mc.getItemRenderer().renderModelLists(mc.getModelManager().getModel(id), ItemStack.EMPTY, light, overlay, pose, buffers.getBuffer(Sheets.cutoutBlockSheet()));
+        model(pose, buffers, light, overlay, Minecraft.getInstance().getModelManager().getModel(id), ItemStack.EMPTY, 1);
     }
 
     private static final RandomSource RANDOM = RandomSource.create();
 
     /** Fades instead of cutting out. */
     private static void model(PoseStack pose, MultiBufferSource buffers, int light, int overlay, ModelResourceLocation id, float alpha) {
-        if (alpha > .99F) model(pose, buffers, light, overlay, id);
-        if (alpha > .99F || alpha < .01F) return;
-        quads(pose, buffers.getBuffer(Sheets.translucentCullBlockSheet()), light, overlay, id, 0xFFFFFF, alpha);
+        model(pose, buffers, light, overlay, Minecraft.getInstance().getModelManager().getModel(id), ItemStack.EMPTY, alpha);
+    }
+
+    /** The item is asked for the colour of tinted faces, which every flat item has. With an empty one Sodium takes what other mods have registered for air. */
+    private static void model(PoseStack pose, MultiBufferSource buffers, int light, int overlay, BakedModel baked, ItemStack item, float alpha) {
+        if (alpha > .99F) Minecraft.getInstance().getItemRenderer().renderModelLists(baked, item, light, overlay, pose, buffers.getBuffer(Sheets.cutoutBlockSheet()));
+        else if (alpha > .01F) quads(pose, buffers.getBuffer(Sheets.translucentCullBlockSheet()), light, overlay, baked, 0xFFFFFF, alpha);
     }
 
     /** For gray models that take a colour. */
     static void tinted(PoseStack pose, MultiBufferSource buffers, int light, int overlay, ModelResourceLocation id, int color) {
-        quads(pose, buffers.getBuffer(Sheets.cutoutBlockSheet()), light, overlay, id, color, 1);
+        quads(pose, buffers.getBuffer(Sheets.cutoutBlockSheet()), light, overlay, Minecraft.getInstance().getModelManager().getModel(id), color, 1);
     }
 
-    private static void quads(PoseStack pose, VertexConsumer to, int light, int overlay, ModelResourceLocation id, int color, float alpha) {
-        BakedModel baked = Minecraft.getInstance().getModelManager().getModel(id);
+    private static void quads(PoseStack pose, VertexConsumer to, int light, int overlay, BakedModel baked, int color, float alpha) {
         float red = (color >> 16 & 255) / 255F, green = (color >> 8 & 255) / 255F, blue = (color & 255) / 255F;
         for (int side = 0; side <= 6; side++) {
             RANDOM.setSeed(42);
@@ -256,6 +271,16 @@ public final class ArmorClient {
                     if (!module.has(ArmorItems.NIGHT_VISION.get())) pose.rotateAround(Axis.XP.rotationDegrees(82), .5F, 10.5F / 16, 2.8F / 16);
                     model(pose, buffers, light, overlay, PANO);
                     pose.popPose();
+                } else if (module.is(ArmorItems.BRASS_MASK.get())) {
+                    pose.pushPose();
+                    // turns on the bolts at the temples
+                    if (!BumpHelmetItem.isDown(module)) pose.rotateAround(Axis.XP.rotationDegrees(78), .5F, 10.55F / 16, 6.2F / 16);
+                    model(pose, buffers, light, overlay, MASK);
+                    pose.popPose();
+                } else if (module.is(ArmorItems.HELMET_PLATE_ITEM.get())) {
+                    model(pose, buffers, light, overlay, HELMET_PLATE);
+                } else if (module.is(ArmorItems.IRON_HELMET_PLATE.get())) {
+                    model(pose, buffers, light, overlay, IRON_HELMET_PLATE);
                 } else if (module.getItem() instanceof BatteryPouchItem) {
                     model(pose, buffers, light, overlay, POUCH);
                 } else if (module.is(ArmorItems.CARD) && card < FAN.length) {
@@ -337,10 +362,10 @@ public final class ArmorClient {
                     run.plan = ArmorPlateItem.plan(player);
                     run.slot = player.getInventory().selected;
                 }
-                run.time = Mth.clamp(run.plan.end() - player.getUseItemRemainingTicks(), 0, run.plan.end());
+                run.time = run.plan.at(run.plan.ticks() - player.getUseItemRemainingTicks());
             } else if (run != null) {
                 // the two sides are a few ticks apart at most
-                if (run.tail < 0 && run.time > run.plan.end() - 4) run.time = run.plan.end();
+                if (run.tail < 0 && run.time > run.plan.end() - 4 * run.plan.speed()) run.time = run.plan.end();
                 if (++run.tail == 4 && run.time > 2) sound(player, ArmorItems.CLOSE.get());
                 boolean putAway = player == mc.player && (run.slot != player.getInventory().selected || player.isUsingItem());
                 if (run.tail >= CLOSE || run.time < 2 || putAway) {
@@ -393,6 +418,8 @@ public final class ArmorClient {
             until = (int) run.time / INSERT * INSERT + DONE;
             volume = .7F;
             pitch = .97F + player.getRandom().nextFloat() * .06F;
+            // with a tank the arc burns shorter
+            pitch *= Math.min(run.plan.speed(), 1.2F);
             follow();
         }
 
@@ -405,7 +432,7 @@ public final class ArmorClient {
         @Override
         public void tick() {
             follow();
-            if (player.isRemoved() || run.tail >= 0 && run.time < until - 2 || RUNS.get(player.getId()) != run) {
+            if (player.isRemoved() || run.tail >= 0 && run.time < until - 2 || RUNS.get(player.getId()) != run || run.plan.speed() > 1 && run.time >= until) {
                 volume -= .25F;
                 if (volume <= 0) stop();
             }
@@ -424,7 +451,7 @@ public final class ArmorClient {
         Now(Run run, float partial) {
             this.run = run;
             boolean ended = run.tail >= 0;
-            t = ended ? run.time : Math.min(run.time + partial, run.plan.end());
+            t = ended ? run.time : Math.min(run.time + partial * run.plan.speed(), run.plan.end());
             tail = ended ? run.tail + partial : -1;
             int done = Math.min((int) (t / INSERT), run.plan.count());
             insert = done >= run.plan.count() ? -1 : t - done * INSERT;
@@ -563,10 +590,29 @@ public final class ArmorClient {
         return new Matrix3f(along, b, new Vector3f(along).cross(b));
     }
 
+    /** At the sides things hang lower, below the hand, on a loop around the belt. */
+    private static void side(PoseStack pose, MultiBufferSource buffers, int light, int overlay, ItemStack module, int left) {
+        pose.pushPose();
+        moveTo(pose, 4.65F * left, SIDE_Y, 0, 90 * left);
+        model(pose, buffers, light, overlay, BELT_LOOP);
+        pose.popPose();
+        hang(pose, buffers, light, overlay, module, 1, 4.65F * left, SIDE_Y, 0, 90 * left);
+    }
+
+    private static final float SIDE_Y = 11.1F;
+
+    /** the straps of the rig are closer to the body than the plate, model pixels */
+    private static final float RIG_IN = .5F;
+
     private static void attachments(PoseStack pose, MultiBufferSource buffers, int light, int overlay, ItemStack carrier, Now now) {
         float alpha = now == null ? 1 : now.attached;
         for (ItemStack module : ModularItem.peek(carrier)) {
-            if (module.is(ArmorItems.CARRIER_POUCHES.get())) model(pose, buffers, light, overlay, POUCHES, alpha);
+            if (module.is(ArmorItems.CARRIER_POUCHES.get())) {
+                pose.pushPose();
+                if (!(carrier.getItem() instanceof IronCarrierItem)) pose.translate(0, 0, RIG_IN / 16);
+                model(pose, buffers, light, overlay, POUCHES, alpha);
+                pose.popPose();
+            }
             // on the buckles, in front of the arm
             else if (module.is(ArmorItems.CARRIER_LEFT)) hang(pose, buffers, light, overlay, module, alpha, 4.45F, 6.1F, -3.3F, 90);
         }
@@ -574,7 +620,7 @@ public final class ArmorClient {
 
     private static final ResourceLocation PATCH = ArmorItems.id("item/armor/name_patch");
     /** the flat name patch on the upper step of the front plate, below the buckles, model pixels: middle, size, depth */
-    private static final float PATCH_X = 8, PATCH_Y = 11.38F, PATCH_W = 5.5F, PATCH_H = 1.3F, PATCH_Z = 4.75F;
+    private static final float PATCH_X = 8, PATCH_Y = 11.38F, PATCH_W = 5.5F, PATCH_H = 1.3F, PATCH_Z = 4.75F, RIG_PATCH_Z = 5.2F;
     /** blocks; further away only the colour is drawn, which is a single quad */
     private static final double NAME_DISTANCE = 12;
 
@@ -626,7 +672,7 @@ public final class ArmorClient {
 
         @Override
         public void render(PoseStack pose, MultiBufferSource buffers, int light, T entity, float limbSwing, float limbSwingAmount, float partial, float age, float headYaw, float headPitch) {
-            boolean carrier = !IronCarrierItem.worn(entity).isEmpty(), belt = !BeltItem.worn(entity).isEmpty();
+            boolean carrier = !ChestRigItem.on(entity).isEmpty(), belt = !BeltItem.worn(entity).isEmpty();
             if (entity.isInvisible() || !carrier && !belt) return;
             int overlay = LivingEntityRenderer.getOverlayCoords(entity, 0);
             pose.pushPose();
@@ -647,40 +693,91 @@ public final class ArmorClient {
         pose.scale(-1, -1, 1);
         model(pose, buffers, light, overlay, BELT);
         BeltItem.places(belt).forEach((place, module) -> {
-            // at the sides below the hand
             switch (place) {
-                case RIGHT -> hang(pose, buffers, light, overlay, module, 1, -4.6F, 11.6F, 0, -90);
-                case LEFT -> hang(pose, buffers, light, overlay, module, 1, 4.6F, 11.6F, 0, 90);
+                case RIGHT -> side(pose, buffers, light, overlay, module, -1);
+                case LEFT -> side(pose, buffers, light, overlay, module, 1);
                 case FRONT -> hang(pose, buffers, light, overlay, module, 1, 2.95F, 10.1F, -2.6F, 0);
                 case BACK -> hang(pose, buffers, light, overlay, module, 1, 0, 10.1F, 2.6F, 180);
             }
         });
         pose.popPose();
+        ItemStack front = BeltItem.front(belt);
+        boolean brass = front.is(ArmorItems.BRASS_LEG_PLATE.get());
+        if (!brass && !front.is(ArmorItems.IRON_LEG_PLATE.get())) return;
+        limb(model.leftLeg, pose, buffers, light, overlay, brass ? LEG_BRASS_LEFT : LEG_IRON_LEFT, 0);
+        limb(model.rightLeg, pose, buffers, light, overlay, brass ? LEG_BRASS_RIGHT : LEG_IRON_RIGHT, 0);
+    }
+
+    /** the Rabbit's Foot and the totem: size, and how far the middle is below the upper end and off the body, model pixels */
+    private static final float ITEM_SIZE = .36F, ITEM_DOWN = 2.3F, ITEM_OUT = .6F;
+
+    private static void moveTo(PoseStack pose, float x, float y, float z, float turn) {
+        pose.translate(-x / 16, (6 - y) / 16, z / 16);
+        pose.rotateAround(Axis.YP.rotationDegrees(turn), .5F, .5F, .5F);
     }
 
     /** An attachment on the body: where its upper end is, in model pixels of the body (his left is +x), and where it faces. */
     private static void hang(PoseStack pose, MultiBufferSource buffers, int light, int overlay, ItemStack module, float alpha, float x, float y, float z, float turn) {
-        if (!(module.getItem() instanceof ChorusHolderItem)) return;
+        Item item = module.getItem();
+        ModelResourceLocation part = item instanceof WeldingTankItem ? TANK : item instanceof MagPouchItem ? MAG_POUCH : item instanceof MedPouchItem ? turn == 180 ? MED_BAG : MED_POUCH
+                : item instanceof ChorusHolderItem ? CHORUS_HOLDER : null;
+        boolean vanilla = item == Items.RABBIT_FOOT || item == Items.TOTEM_OF_UNDYING;
+        if (part == null && !vanilla) return;
         pose.pushPose();
-        pose.translate(-x / 16, (6 - y) / 16, z / 16);
-        pose.rotateAround(Axis.YP.rotationDegrees(turn), .5F, .5F, .5F);
-        model(pose, buffers, light, overlay, CHORUS_HOLDER, alpha);
-        if (ChorusHolderItem.isFull(module)) model(pose, buffers, light, overlay, CHORUS_FRUIT, alpha);
+        moveTo(pose, x, y, z, turn);
+        // everything hangs upright, but at the back it lies across, except for the fruit; there the med pouch is a whole bag
+        if (part != CHORUS_HOLDER && part != MED_BAG && turn == 180) {
+            pose.translate(0, 1.6F / 16, 0);
+            pose.rotateAround(Axis.ZP.rotationDegrees(90), .5F, (part == TANK ? 5.3F : 5.7F) / 16, .5F);
+        }
+        if (vanilla) {
+            // the item itself, its picture to the outside
+            pose.translate(.5F, .5F - ITEM_DOWN / 16, .5F - ITEM_OUT / 16);
+            pose.mulPose(Axis.YP.rotationDegrees(180));
+            pose.scale(ITEM_SIZE, ITEM_SIZE, 1);
+            pose.translate(-.5F, -.5F, -.5F);
+            model(pose, buffers, light, overlay, Minecraft.getInstance().getItemRenderer().getItemModelShaper().getItemModel(module), module, alpha);
+        } else model(pose, buffers, light, overlay, part, alpha);
+        if (part == CHORUS_HOLDER && ChorusHolderItem.isFull(module)) model(pose, buffers, light, overlay, CHORUS_FRUIT, alpha);
         pose.popPose();
     }
 
-    /** The carrier and what the animation adds, on a posed model. */
+    /** The carrier or the rig and what the animation adds, on a posed model. */
     private static void carrier(HumanoidModel<?> model, PoseStack pose, MultiBufferSource buffers, int light, int overlay, LivingEntity entity, Now now) {
         pose.pushPose();
         model.body.translateAndRotate(pose);
         pose.translate(.5F, 14 / 16F, -.5F);
         pose.scale(-1, -1, 1);
-        model(pose, buffers, light, overlay, BASE);
-        attachments(pose, buffers, light, overlay, IronCarrierItem.worn(entity), now);
-        if (entity instanceof Player player) patch(pose, buffers, light, overlay, player, now == null ? 1 : now.attached, PATCH_Y, PATCH_W, PATCH_H, PATCH_Z);
+        ItemStack worn = ChestRigItem.on(entity);
+        boolean iron = worn.getItem() instanceof IronCarrierItem;
+        model(pose, buffers, light, overlay, iron ? BASE : RIG);
+        attachments(pose, buffers, light, overlay, worn, now);
+        if (entity instanceof Player player) patch(pose, buffers, light, overlay, player, now == null ? 1 : now.attached, PATCH_Y, PATCH_W, PATCH_H, iron ? PATCH_Z : RIG_PATCH_Z);
         if (now != null) glow(pose, buffers, overlay, now);
         pose.popPose();
+        if (iron) {
+            ItemStack[] shoulders = IronCarrierItem.shoulders(ModularItem.peek(worn));
+            boolean slim = entity instanceof AbstractClientPlayer player && player.getSkin().model() == PlayerSkin.Model.SLIM;
+            for (int side = 0; side < 2; side++) pauldron(side == 0 ? model.leftArm : model.rightArm, pose, buffers, light, overlay, shoulders[side], side == 0, slim);
+        }
         if (now != null) hands(model, pose, buffers, light, overlay, now);
+    }
+
+    /** Moves with the arm. */
+    private static void pauldron(ModelPart arm, PoseStack pose, MultiBufferSource buffers, int light, int overlay, ItemStack module, boolean left, boolean slim) {
+        ModelResourceLocation part = module.is(ArmorItems.BRASS_PAULDRON.get()) ? left ? BRASS_LEFT : BRASS_RIGHT : module.is(ArmorItems.IRON_PAULDRON.get()) ? left ? IRON_LEFT : IRON_RIGHT : null;
+        // slim arms are a pixel narrower on the outside
+        if (part != null) limb(arm, pose, buffers, light, overlay, part, !slim ? 0 : left ? -.7F : .7F);
+    }
+
+    /** A part that is modelled in the space of an arm or a leg; aside: model pixels to his left. */
+    private static void limb(ModelPart limb, PoseStack pose, MultiBufferSource buffers, int light, int overlay, ModelResourceLocation part, float aside) {
+        pose.pushPose();
+        limb.translateAndRotate(pose);
+        pose.translate(.5F + aside / 16, .5F, -.5F);
+        pose.scale(-1, -1, 1);
+        model(pose, buffers, light, overlay, part);
+        pose.popPose();
     }
 
     /** What he holds: the plate on its way between the hip and the chest, the welder with its flame at the seam. */

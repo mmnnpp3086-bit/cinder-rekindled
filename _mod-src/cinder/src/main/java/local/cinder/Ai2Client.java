@@ -52,8 +52,6 @@ import java.util.UUID;
  */
 public final class Ai2Client {
     private static final int USE = 44, END = 74;
-    /** time line units per tick */
-    private static final float SPEED = (float) USE / Ai2Item.USE_TICKS;
     // time line
     private static final float HANDOVER = 9, OPEN = 10, OPENED = 16, GRAB = 21, LIFTED = 26, AIMED = 32, STUCK = 34, EMPTY = 41,
             OUT = USE + 3, STOWED = USE + 9, SHUT = USE + 14, THROW = USE + 20;
@@ -93,6 +91,8 @@ public final class Ai2Client {
 
     private static final class Run {
         boolean blue, tail;
+        /** time line units per tick */
+        float speed;
         InteractionHand hand;
         /** place on the time line, and the last whole unit the sounds were played for */
         float time;
@@ -106,8 +106,13 @@ public final class Ai2Client {
         return player.isUsingItem() && player.getUseItem().getItem() instanceof Ai2Item;
     }
 
+    /** time line units per tick while he uses it, more with a {@link MedPouchItem} */
+    private static float speed(Player player) {
+        return (float) USE / player.getUseItem().getUseDuration(player);
+    }
+
     private static float used(Player player, float partial) {
-        return Mth.clamp((Ai2Item.USE_TICKS - player.getUseItemRemainingTicks() + partial) * SPEED, 0, USE);
+        return Mth.clamp((player.getTicksUsingItem() + partial) * speed(player), 0, USE);
     }
 
     private static void tick() {
@@ -125,15 +130,16 @@ public final class Ai2Client {
                 run.blue = player.getUseItem().is(CinderRegistry.AI2_BLUE.get());
                 run.hand = player.getUsedItemHand();
                 run.slot = player.getInventory().selected;
+                run.speed = speed(player);
                 run.time = used(player, 0);
             } else if (run != null) {
                 // the two sides are a few ticks apart at most, anything earlier is a cancelled use
-                if (!run.tail && run.time < USE - 4 * SPEED) {
+                if (!run.tail && run.time < USE - 4 * run.speed) {
                     RUNS.remove(player.getId());
                     continue;
                 }
                 run.tail = true;
-                run.time = Math.max(run.time + SPEED, USE);
+                run.time = Math.max(run.time + run.speed, USE);
                 boolean putAway = player == mc.player && (run.slot != player.getInventory().selected || player.isUsingItem());
                 if (run.time >= END || putAway) {
                     RUNS.remove(player.getId());
@@ -171,8 +177,8 @@ public final class Ai2Client {
         Run run = RUNS.get(player.getId());
         if (run == null) return -1;
         // the use has just finished and the next tick is still to come, or it was cancelled
-        if (!run.tail) return run.time < USE - 4 * SPEED ? -1 : USE;
-        return Math.min(run.time + partial * SPEED, END);
+        if (!run.tail) return run.time < USE - 4 * run.speed ? -1 : USE;
+        return Math.min(run.time + partial * run.speed, END);
     }
 
     /** Both hands are busy with it. */

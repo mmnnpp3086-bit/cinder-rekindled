@@ -84,6 +84,7 @@ public class Cinder {
         TrialReset.register();
         TrialSpawnerWaypoints.register();
         SlitheringTraderWaypoints.register();
+        Teammates.register();
         OrnithopterSounds.register();
         boolean powerGrid = net.neoforged.fml.ModList.get().isLoaded(WireSlide.POWERGRID);
         if (powerGrid) {
@@ -106,6 +107,7 @@ public class Cinder {
             if (CinderRegistry.MEDKIT != null) local.cinder.client.MedkitClient.init(modBus);
             local.cinder.client.WalletClient.init(modBus);
             local.cinder.client.WeaponCrateClient.init(modBus);
+            if (net.neoforged.fml.ModList.get().isLoaded(ShopQuickBuy.SHOPS_MOD_ID)) local.cinder.client.ShopTurnClient.init();
             if (powerGrid) {
                 local.cinder.client.WireSlideClient.init();
                 local.cinder.client.WireGhostClient.init();
@@ -130,7 +132,9 @@ public class Cinder {
                 .playToClient(GuardBellPayload.TYPE, GuardBellPayload.CODEC, GuardBellPayload::handle)
                 .playToClient(TrialSpawnerWaypoints.Payload.TYPE, TrialSpawnerWaypoints.Payload.CODEC, TrialSpawnerWaypoints.Payload::handle)
                 .playToClient(SlitheringTraderWaypoints.Payload.TYPE, SlitheringTraderWaypoints.Payload.CODEC, SlitheringTraderWaypoints.Payload::handle)
+                .playToClient(Teammates.Payload.TYPE, Teammates.Payload.CODEC, Teammates.Payload::handle)
                 .playToClient(OrnithopterSounds.Payload.TYPE, OrnithopterSounds.Payload.CODEC, OrnithopterSounds.Payload::handle)
+                .playToServer(ShopTurnPayload.TYPE, ShopTurnPayload.CODEC, ShopTurnPayload::handle)
                 .playToServer(WireSlidePayload.TYPE, WireSlidePayload.CODEC, WireSlidePayload::handle);
     }
 

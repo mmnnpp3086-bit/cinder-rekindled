@@ -25,26 +25,30 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.Map;
 import java.util.WeakHashMap;
 
 /**
  * Bullets (damage type tag irons_artifice:bullet) by the part of the body they hit, for players and everything built like one:
- * head +50 %, arms and legs half. A helmet with Bounce ignores a headshot every ten seconds; a carrier takes what hits
- * the chest until its plates are gone. All other damage is left alone.
+ * head +50 %, arms and legs half. A helmet ignores as many headshots within ten seconds as it has Bounces, or with an
+ * Iron Helmet Plate leaves them to the armor like hits on the chest; a carrier takes what hits
+ * the chest until its plates are gone, then each {@link ArmorPieceItem} does. With an Iron Pauldron on
+ * that shoulder it takes what hits the arm as well, with an Iron Leg Plate what hits the legs. All other damage is left alone.
  */
 public final class BulletArmor {
     public static final float HEAD = 1.5F, LIMB = .5F;
     public static final int BOUNCE_COOLDOWN = 200;
     private static final TagKey<DamageType> BULLET = TagKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath("irons_artifice", "bullet"));
 
-    public enum Part { HEAD, CHEST, LIMB, OTHER }
+    public enum Part { HEAD, CHEST, ARM_LEFT, ARM_RIGHT, LEG, OTHER }
 
     /** where, and which way the bullet was going */
     public record Hit(Part part, Vec3 at, Vec3 direction) {}
 
-    /** game time of the last bounce */
-    private static final Map<LivingEntity, Long> BOUNCED = new WeakHashMap<>();
+    /** game times of the bounces of the last ten seconds, the oldest first */
+    private static final Map<LivingEntity, Deque<Long>> BOUNCED = new WeakHashMap<>();
 
     private BulletArmor() {}
 
@@ -60,7 +64,12 @@ public final class BulletArmor {
         Hit hit = hit(target, source.getDirectEntity());
         switch (hit.part) {
             case HEAD -> {
-                if (bounce(target)) {
+                if (target instanceof ServerPlayer player && BumpHelmetItem.isDown(BumpHelmetItem.wornMask(player))) MaskHit.send(player);
+                // without a carrier there is no armor to take it, so the helmet still bounces
+                if (BumpHelmetItem.isIron(target.getItemBySlot(EquipmentSlot.HEAD)) && !IronCarrierItem.worn(target).isEmpty()) {
+                    event.setAmount(event.getAmount() * HEAD);
+                    absorb(event, level, target, hit);
+                } else if (bounce(target)) {
                     event.setCanceled(true);
                     sparks(level, hit, 26, .42);
                     sound(level, source.getEntity(), target, hit.at, ArmorItems.BOUNCE.get(), 1.3F);
@@ -68,20 +77,37 @@ public final class BulletArmor {
                     event.setAmount(event.getAmount() * HEAD);
                 }
             }
-            case LIMB -> event.setAmount(event.getAmount() * LIMB);
-            case CHEST -> {
-                ItemStack carrier = IronCarrierItem.worn(target);
-                float hp = carrier.isEmpty() ? 0 : IronCarrierItem.hp(carrier), left = event.getAmount() - hp;
-                if (hp <= 0 || event.getAmount() <= 0) return;
-                IronCarrierItem.setHp(carrier, Math.max(0, -left));
-                sparks(level, hit, 18, .32);
-                sound(level, source.getEntity(), target, hit.at, ArmorItems.HIT.get(), 1.1F);
-                if (IronCarrierItem.plates(IronCarrierItem.hp(carrier)) < IronCarrierItem.plates(hp)) sound(level, source.getEntity(), target, hit.at, ArmorItems.BREAK.get(), 1);
-                if (left > .001F) event.setAmount(left);
-                else event.setCanceled(true);
+            case LEG -> {
+                event.setAmount(event.getAmount() * LIMB);
+                if (BeltItem.front(BeltItem.worn(target)).is(ArmorItems.IRON_LEG_PLATE.get()) && !IronCarrierItem.worn(target).isEmpty()) absorb(event, level, target, hit);
             }
+            case ARM_LEFT, ARM_RIGHT -> {
+                event.setAmount(event.getAmount() * LIMB);
+                ItemStack shoulder = IronCarrierItem.shoulders(ModularItem.peek(IronCarrierItem.worn(target)))[hit.part == Part.ARM_LEFT ? 0 : 1];
+                if (shoulder.is(ArmorItems.IRON_PAULDRON.get())) absorb(event, level, target, hit);
+            }
+            case CHEST -> absorb(event, level, target, hit);
             default -> {}
         }
+    }
+
+    /** The armor HP take the damage: first those of the carrier, then those of the other pieces. */
+    private static void absorb(LivingIncomingDamageEvent event, ServerLevel level, LivingEntity target, Hit hit) {
+        ItemStack carrier = IronCarrierItem.worn(target);
+        float hp = carrier.isEmpty() ? 0 : IronCarrierItem.hp(carrier), more = ArmorPieceItem.worn(target, false), left = event.getAmount() - hp;
+        if (hp + more <= 0 || event.getAmount() <= 0) return;
+        if (hp > 0) IronCarrierItem.setHp(carrier, Math.max(0, -left));
+        boolean broken = hp > 0 && IronCarrierItem.plates(Math.max(0, -left)) < IronCarrierItem.plates(hp);
+        if (left > 0 && more > 0) {
+            broken |= left >= more;
+            left = ArmorPieceItem.take(target, left);
+        }
+        Entity shooter = event.getSource().getEntity();
+        sparks(level, hit, 18, .32);
+        sound(level, shooter, target, hit.at, ArmorItems.HIT.get(), 1.1F);
+        if (broken) sound(level, shooter, target, hit.at, ArmorItems.BREAK.get(), 1);
+        if (left > .001F) event.setAmount(left);
+        else event.setCanceled(true);
     }
 
     /** All pellets of one shot arrive in the same tick and count as one headshot. */
@@ -89,11 +115,16 @@ public final class BulletArmor {
         ItemStack helmet = target.getItemBySlot(EquipmentSlot.HEAD);
         if (!(helmet.getItem() instanceof BumpHelmetItem)) return false;
         long now = target.level().getGameTime();
-        Long last = BOUNCED.get(target);
-        if (last != null && now != last && now - last < BOUNCE_COOLDOWN && now > last) return false;
-        BOUNCED.put(target, last != null && last == now ? last : now);
-        // shows the cooldown on the item
-        if (target instanceof Player player) player.getCooldowns().addCooldown(helmet.getItem(), BOUNCE_COOLDOWN);
+        Deque<Long> used = BOUNCED.computeIfAbsent(target, t -> new ArrayDeque<>());
+        if (!used.isEmpty() && used.peekLast() == now) return true;
+        used.removeIf(at -> now - at >= BOUNCE_COOLDOWN || at > now);
+        int bounces = BumpHelmetItem.bounces(helmet);
+        if (used.size() >= bounces) return false;
+        used.addLast(now);
+        // none left: shows on the item how long until the next one is back
+        if (used.size() == bounces && target instanceof Player player) {
+            player.getCooldowns().addCooldown(helmet.getItem(), (int) (BOUNCE_COOLDOWN - (now - used.peekFirst())));
+        }
         return true;
     }
 
@@ -123,6 +154,9 @@ public final class BulletArmor {
 
     // ---------------------------------------------------------------- which part
 
+    /** in the order of the boxes below */
+    private static final Part[] PARTS = {Part.HEAD, Part.CHEST, Part.ARM_LEFT, Part.ARM_RIGHT, Part.LEG};
+
     public static Hit hit(LivingEntity target, Entity bullet) {
         Vec3 middle = target.position().add(0, target.getBbHeight() * .65, 0);
         if (bullet == null || bullet == target || bullet instanceof LivingEntity) {
@@ -150,13 +184,13 @@ public final class BulletArmor {
             Vec3 p = boxes[i].clip(a, a.add(d.scale(256))).orElse(null);
             if (p == null || p.distanceTo(a) >= best) continue;
             best = p.distanceTo(a);
-            part = i == 0 ? Part.HEAD : i == 1 ? Part.CHEST : Part.LIMB;
+            part = PARTS[i];
         }
         if (part == null) { // the hit box is wider than the body: where it passes closest to its middle
             double flat = d.x * d.x + d.z * d.z;
             best = flat < 1e-6 ? 2 : Math.max(0, -(a.x * d.x + a.z * d.z) / flat);
             Vec3 p = a.add(d.scale(best));
-            part = p.y > neck ? Part.HEAD : p.y < legs || Math.abs(p.x) > .25 ? Part.LIMB : Part.CHEST;
+            part = p.y > neck ? Part.HEAD : p.y < legs ? Part.LEG : p.x > .25 ? Part.ARM_LEFT : p.x < -.25 ? Part.ARM_RIGHT : Part.CHEST;
         }
         return new Hit(part, from.add(dir.scale(best)), dir);
     }

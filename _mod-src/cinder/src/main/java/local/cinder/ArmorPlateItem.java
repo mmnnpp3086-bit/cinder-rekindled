@@ -31,16 +31,27 @@ public class ArmorPlateItem extends Item {
     public static final int OUT = 10, WELD = 20, DONE = 60;
 
     /** One use, fixed when it starts so that both sides and all viewers agree on its length. */
-    public record Plan(float hp, int count) {
+    public record Plan(float hp, int count, float speed) {
         static Plan of(Player player) {
             ItemStack carrier = IronCarrierItem.worn(player);
             float hp = carrier.isEmpty() ? IronCarrierItem.FULL : IronCarrierItem.hp(carrier);
             int free = IronCarrierItem.PLATES - IronCarrierItem.plates(hp);
-            return new Plan(hp, Mth.clamp(Math.min(plates(player), PlateWelderItem.uses(player)), 1, Math.max(1, free)));
+            return new Plan(hp, Mth.clamp(Math.min(plates(player), PlateWelderItem.uses(player)), 1, Math.max(1, free)), WeldingTankItem.speed(player));
         }
 
+        /** in the ticks above, which pass faster with a {@link WeldingTankItem} */
         int end() {
             return count * INSERT;
+        }
+
+        /** the real length */
+        int ticks() {
+            return Mth.ceil(end() / speed - .001F);
+        }
+
+        /** where in the plan he is after so many real ticks */
+        float at(int used) {
+            return Mth.clamp(used * speed, 0, end());
         }
     }
 
@@ -72,7 +83,7 @@ public class ArmorPlateItem extends Item {
     public int getUseDuration(ItemStack stack, LivingEntity entity) {
         if (!(entity instanceof Player player)) return INSERT;
         if (player.getUseItem().isEmpty()) PLANS.put(player, Plan.of(player));
-        return plan(player).end();
+        return plan(player).ticks();
     }
 
     @Override
@@ -83,7 +94,7 @@ public class ArmorPlateItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand), carrier = IronCarrierItem.worn(player);
-        String problem = carrier.isEmpty() ? "You need to wear a carrier" : IronCarrierItem.hp(carrier) >= IronCarrierItem.FULL ? "Your armor is full"
+        String problem = carrier.isEmpty() ? "You need to wear an Iron Carrier" : IronCarrierItem.hp(carrier) >= IronCarrierItem.FULL && !ArmorPieceItem.damaged(player) ? "Your armor is full"
                 : PlateWelderItem.uses(player) <= 0 ? "You need a Plate Welder" : null;
         if (problem != null) {
             if (level.isClientSide) player.displayClientMessage(Component.literal(problem), true);
@@ -102,8 +113,9 @@ public class ArmorPlateItem extends Item {
             return;
         }
         Plan plan = plan(player);
-        int time = plan.end() - remaining;
-        if (time > 0 && time % INSERT == 0) insert(player, carrier, stack);
+        int used = plan.ticks() - remaining, done = (int) (plan.at(used) / INSERT);
+        // the last one is put in at the end of the use
+        if (done > (int) (plan.at(used - 1) / INSERT) && done < plan.count) insert(player, carrier, stack);
     }
 
     @Override
@@ -118,6 +130,7 @@ public class ArmorPlateItem extends Item {
                 float hp = plan.hp;
                 for (int i = 0; i < plan.count; i++) hp = with(hp);
                 IronCarrierItem.setHp(carrier, hp);
+                ArmorPieceItem.mend(player);
             }
         }
         return stack;
@@ -131,6 +144,7 @@ public class ArmorPlateItem extends Item {
     private static void insert(Player player, ItemStack carrier, ItemStack held) {
         if (PlateWelderItem.uses(player) <= 0) return;
         IronCarrierItem.setHp(carrier, with(IronCarrierItem.hp(carrier)));
+        ArmorPieceItem.mend(player);
         if (player.hasInfiniteMaterials()) return;
         if (player instanceof ServerPlayer owner) PlateWelderItem.wear(owner);
         // the last one in the hand goes last, the use would end without it

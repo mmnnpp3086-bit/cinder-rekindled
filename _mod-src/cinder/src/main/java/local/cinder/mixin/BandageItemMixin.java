@@ -1,8 +1,11 @@
 package local.cinder.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
+import local.cinder.MedPouchItem;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemCooldowns;
 import net.minecraft.world.item.ItemStack;
@@ -16,7 +19,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 /**
  * No Man's Land bandages: the normal 2 s wrap animation stays, but there is no cooldown afterwards
  * (bandageCooldown in nomansland-common.toml is ignored), and the Medicinal Bandage heals 8 HP (4 hearts)
- * instead of the shared config value. Common mixin: must be on client and server.
+ * instead of the shared config value. The Med Pouch makes the wrapping faster. Common mixin: must be on client and server.
  */
 @Pseudo
 @Mixin(targets = "com.farcr.nomansland.common.item.BandageItem")
@@ -30,6 +33,12 @@ public abstract class BandageItemMixin {
             target = "Lnet/minecraft/world/item/ItemCooldowns;addCooldown(Lnet/minecraft/world/item/Item;I)V"),
             require = 1, allow = 8)
     private void cinder$noCooldown(ItemCooldowns cooldowns, Item item, int ticks) {
+    }
+
+    /** Also for the Medkit, which extends it. No Man's Land's own animation follows the duration. */
+    @ModifyReturnValue(method = "getUseDuration", at = @At("RETURN"))
+    private int cinder$medPouch(int ticks, @Local(argsOnly = true) LivingEntity entity) {
+        return MedPouchItem.ticks(entity, ticks);
     }
 
     @ModifyArg(method = "finishUsingItem",

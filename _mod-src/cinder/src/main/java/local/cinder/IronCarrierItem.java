@@ -1,88 +1,51 @@
 package local.cinder;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.Holder;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Equipable;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.ItemAttributeModifiers;
-import net.minecraft.world.level.Level;
 
 import java.util.List;
 
 /**
  * Holds two armor plates of 5 HP that take the bullets for the chest, see {@link BulletArmor}. Only their sum is stored:
  * a damaged plate always takes everything until it is gone, so at most one of them is damaged. New ones come with both.
- * Attachments go on like on the helmet; there is one place for each of the tags cinder:carrierfront and carrierleft.
+ * Besides the places of the rig it has one on each shoulder, for the tags cinder:shoulderleft and shoulderright.
  */
-public class IronCarrierItem extends ModularItem implements Equipable {
+public class IronCarrierItem extends ChestRigItem {
     public static final float PLATE = 5;
     public static final int PLATES = 2;
     public static final float FULL = PLATE * PLATES;
-
-    /** how much faster guns reload with the pouches */
-    public static final double FASTER = .15;
-    private static final ResourceLocation RELOAD_SPEED = ResourceLocation.fromNamespaceAndPath("irons_artifice", "reload_speed_multiplier");
 
     public IronCarrierItem(Properties properties) {
         super(properties);
     }
 
-    @Override
-    public EquipmentSlot getEquipmentSlot() {
-        return EquipmentSlot.CHEST;
-    }
-
-    @Override
-    public Holder<SoundEvent> getEquipSound() {
-        return ArmorItems.GEAR_IN;
-    }
-
-    @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-        return swapWithEquipmentSlot(this, level, player, hand);
+    public static ItemStack worn(LivingEntity entity) {
+        ItemStack chest = entity.getItemBySlot(EquipmentSlot.CHEST);
+        return chest.getItem() instanceof IronCarrierItem ? chest : ItemStack.EMPTY;
     }
 
     @Override
     public boolean fits(ItemStack host, List<ItemStack> inside, ItemStack module) {
-        for (TagKey<Item> tag : List.of(ArmorItems.CARRIER_FRONT, ArmorItems.CARRIER_LEFT)) {
-            if (module.is(tag)) return inside.stream().noneMatch(s -> s.is(tag));
+        return super.fits(host, inside, module) || shoulder(module, shoulders(inside)) >= 0;
+    }
+
+    /** What is on his left and his right shoulder. What fits on both goes to the left one first. */
+    public static ItemStack[] shoulders(Iterable<ItemStack> modules) {
+        ItemStack[] on = {ItemStack.EMPTY, ItemStack.EMPTY};
+        for (ItemStack module : modules) {
+            int side = shoulder(module, on);
+            if (side >= 0) on[side] = module;
         }
-        return false;
+        return on;
     }
 
-    /** What is at the front, or nothing; for looking only. */
-    public static ItemStack front(ItemStack carrier) {
-        for (ItemStack module : peek(carrier)) if (module.is(ArmorItems.CARRIER_FRONT)) return module;
-        return ItemStack.EMPTY;
-    }
-
-    /** The pouches keep the ammo at hand: guns reload faster. The attribute is from Iron's Artifice. */
-    @Override
-    public ItemAttributeModifiers getDefaultAttributeModifiers(ItemStack stack) {
-        if (!front(stack).is(ArmorItems.CARRIER_POUCHES.get())) return super.getDefaultAttributeModifiers(stack);
-        return BuiltInRegistries.ATTRIBUTE.getHolder(RELOAD_SPEED).map(speed -> ItemAttributeModifiers.builder()
-                .add(speed, new AttributeModifier(ArmorItems.id("carrier_pouches"), FASTER, AttributeModifier.Operation.ADD_MULTIPLIED_BASE), EquipmentSlotGroup.CHEST).build())
-                .orElse(ItemAttributeModifiers.EMPTY);
-    }
-
-    public static ItemStack worn(LivingEntity entity) {
-        ItemStack chest = entity.getItemBySlot(EquipmentSlot.CHEST);
-        return chest.getItem() instanceof IronCarrierItem ? chest : ItemStack.EMPTY;
+    private static int shoulder(ItemStack module, ItemStack[] on) {
+        return module.is(ArmorItems.SHOULDER_LEFT) && on[0].isEmpty() ? 0 : module.is(ArmorItems.SHOULDER_RIGHT) && on[1].isEmpty() ? 1 : -1;
     }
 
     public static float hp(ItemStack carrier) {

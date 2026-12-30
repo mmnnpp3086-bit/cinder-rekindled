@@ -191,7 +191,7 @@ public final class BackpackClient {
         buffers.endBatch();
     }
 
-    private static void arm(PoseStack pose, MultiBufferSource buffers, LocalPlayer player, int light, Vector3f hand, Vector3f elbow, int side) {
+    static void arm(PoseStack pose, MultiBufferSource buffers, LocalPlayer player, int light, Vector3f hand, Vector3f elbow, int side) {
         PlayerModel<?> model = ArmorClient.ownModel(player);
         boolean right = side > 0;
         ModelPart arm = right ? model.rightArm : model.leftArm, sleeve = right ? model.rightSleeve : model.leftSleeve;

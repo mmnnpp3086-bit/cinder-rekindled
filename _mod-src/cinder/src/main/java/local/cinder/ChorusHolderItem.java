@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 
-/** Holds one chorus fruit on the {@link BeltItem} or the {@link IronCarrierItem}, which is eaten on its own once the wearer is badly hurt: with the sounds, but the hands stay free. */
+/** Holds one chorus fruit on the {@link BeltItem} or a {@link ChestRigItem}, which is eaten on its own once the wearer is badly hurt: with the sounds, but the hands stay free. */
 public class ChorusHolderItem extends ModularItem {
     /** HP */
     public static final int LOW = 8;
@@ -41,7 +41,7 @@ public class ChorusHolderItem extends ModularItem {
         Integer before = PROGRESS.get(player);
         if (before == null && player.getHealth() > LOW) return;
         if (player.isAlive() && !player.isCreative() && !player.isSpectator()) {
-            for (ItemStack host : List.of(IronCarrierItem.worn(player), BeltItem.worn(player))) {
+            for (ItemStack host : List.of(ChestRigItem.on(player), BeltItem.worn(player))) {
                 List<ItemStack> attached = modules(host);
                 for (ItemStack holder : attached) {
                     if (!(holder.getItem() instanceof ChorusHolderItem) || !isFull(holder)) continue;

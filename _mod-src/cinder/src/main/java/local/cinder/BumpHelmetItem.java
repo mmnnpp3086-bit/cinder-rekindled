@@ -23,12 +23,16 @@ import java.util.List;
 import java.util.function.Predicate;
 
 /**
- * Helmet with 1 Bounce (see {@link BulletArmor}) and one slot for each of the tags cinder:nvg, helmetback and
- * helmetheadset, and three for cinder:card. It runs its modules while it is worn.
+ * Helmet with 1 Bounce (see {@link BulletArmor}) and one slot for each of the tags cinder:nvg, helmetmask, helmetback,
+ * helmetheadset and helmetplate, and three for cinder:card. Glasses and mask are in each other's way: only one of the
+ * two. It runs its modules while it is worn.
+ * With an Iron Helmet Plate it has armor HP instead of Bounces and the armor also takes headshots.
  */
 public class BumpHelmetItem extends ModularItem implements Equipable {
     public static final int CARDS = 3;
-    private static final List<TagKey<Item>> SINGLE = List.of(ArmorItems.NVG, ArmorItems.HELMET_BACK, ArmorItems.HELMET_HEADSET);
+    /** what a Bounce is worth in armor HP with an Iron Helmet Plate */
+    public static final float BOUNCE_HP = 2;
+    private static final List<TagKey<Item>> SINGLE = List.of(ArmorItems.HELMET_BACK, ArmorItems.HELMET_HEADSET, ArmorItems.HELMET_PLATE);
 
     public BumpHelmetItem(Properties properties) {
         super(properties);
@@ -52,6 +56,7 @@ public class BumpHelmetItem extends ModularItem implements Equipable {
     @Override
     public boolean fits(ItemStack host, List<ItemStack> inside, ItemStack module) {
         if (module.is(ArmorItems.CARD)) return inside.stream().filter(s -> s.is(ArmorItems.CARD)).count() < CARDS;
+        if (module.is(ArmorItems.NVG) || module.is(ArmorItems.HELMET_MASK)) return inside.stream().noneMatch(s -> s.is(ArmorItems.NVG) || s.is(ArmorItems.HELMET_MASK));
         for (TagKey<Item> tag : SINGLE) {
             if (module.is(tag)) return inside.stream().noneMatch(s -> s.is(tag));
         }
@@ -71,13 +76,44 @@ public class BumpHelmetItem extends ModularItem implements Equipable {
         return worn(entity, s -> s.getItem() instanceof PanoGlassesItem);
     }
 
-    // ---------------------------------------------------------------- night vision
+    /** The mask on the worn helmet, or empty. It is down while it has {@link ArmorItems#NIGHT_VISION}. */
+    public static ItemStack wornMask(LivingEntity entity) {
+        return worn(entity, s -> s.is(ArmorItems.HELMET_MASK));
+    }
 
-    static void toggleNightVision(Player player) {
+    public static boolean isDown(ItemStack mask) {
+        return mask.has(ArmorItems.NIGHT_VISION.get());
+    }
+
+    /** Whether it has an Iron Helmet Plate. */
+    public static boolean isIron(ItemStack helmet) {
+        for (ItemStack module : peek(helmet)) if (module.is(ArmorItems.IRON_HELMET_PLATE.get())) return true;
+        return false;
+    }
+
+    /** How many headshots it takes before it needs time again: its own and the mask while that is down. */
+    public static int bounces(ItemStack helmet) {
+        int count = 1;
+        for (ItemStack module : peek(helmet)) if (module.is(ArmorItems.HELMET_MASK) && isDown(module)) count++;
+        return count;
+    }
+
+    // ---------------------------------------------------------------- the key: mask up and down, night vision
+
+    static void toggle(Player player) {
         ItemStack helmet = player.getItemBySlot(EquipmentSlot.HEAD);
         if (!(helmet.getItem() instanceof BumpHelmetItem) || !player.isAlive() || player.isSpectator()) return;
         List<ItemStack> inside = modules(helmet);
         for (ItemStack glasses : inside) {
+            if (glasses.is(ArmorItems.HELMET_MASK)) {
+                boolean down = !isDown(glasses);
+                if (down) glasses.set(ArmorItems.NIGHT_VISION.get(), true);
+                else glasses.remove(ArmorItems.NIGHT_VISION.get());
+                setModules(helmet, inside);
+                player.level().playSound(null, player.getX(), player.getEyeY(), player.getZ(), down ? SoundEvents.IRON_TRAPDOOR_CLOSE : SoundEvents.IRON_TRAPDOOR_OPEN,
+                        SoundSource.PLAYERS, .35F, down ? 1.5F : 1.7F);
+                return;
+            }
             if (!(glasses.getItem() instanceof PanoGlassesItem)) continue;
             if (glasses.has(ArmorItems.NIGHT_VISION.get())) {
                 glasses.remove(ArmorItems.NIGHT_VISION.get());
@@ -140,6 +176,13 @@ public class BumpHelmetItem extends ModularItem implements Equipable {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.literal("1 Bounce").withStyle(ChatFormatting.GREEN).append(Component.literal(" (ignores a headshot every 10 s)").withStyle(ChatFormatting.GRAY)));
+        int count = bounces(stack);
+        if (isIron(stack)) {
+            tooltip.add(Component.literal("+" + IronCarrierItem.number(count * BOUNCE_HP) + " Armor").withStyle(ChatFormatting.GREEN)
+                    .append(Component.literal(count == 1 ? " (instead of 1 Bounce)" : " (instead of " + count + " Bounces)").withStyle(ChatFormatting.GRAY)));
+            return;
+        }
+        tooltip.add(Component.literal(count == 1 ? "1 Bounce" : count + " Bounces").withStyle(ChatFormatting.GREEN)
+                .append(Component.literal(count == 1 ? " (ignores a headshot every 10 s)" : " (ignores " + count + " headshots every 10 s)").withStyle(ChatFormatting.GRAY)));
     }
 }

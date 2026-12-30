@@ -17,6 +17,7 @@
     "PortalProcessorCurseMixin",
     "ServerGamePacketListenerAccessor",
     "ServerGamePacketListenerStealMixin",
+    "ShopInventoryDelegateAccessor",
     "SlotCurseMixin",
     "StorageTerminalStealMixin",
     "ToolboxEquipStealMixin",
@@ -33,6 +34,8 @@
     "client.MerchantScreenMixin",
     "client.RenderTargetMixin",
     "client.ShopPaymentItemDepthMixin",
+    "client.ShopShelfTurnMixin",
+    "client.ShopTurnMixin",
     "client.WaystoneButtonCooldownMixin",
     "client.WaystoneSelectionSortMixin"
   ],

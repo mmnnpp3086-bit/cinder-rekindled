@@ -21,7 +21,7 @@ import java.util.List;
  * comes after that and is only an animation ({@link Ai2Client}).
  */
 public class Ai2Item extends Item {
-    /** until the syringe is empty */
+    /** until the syringe is empty, without a {@link MedPouchItem} */
     public static final int USE_TICKS = 32;
     /** closing the box and throwing it away; the next one can't be used before that */
     public static final int TAIL_TICKS = 22;
@@ -54,7 +54,7 @@ public class Ai2Item extends Item {
 
     @Override
     public int getUseDuration(ItemStack stack, LivingEntity entity) {
-        return USE_TICKS;
+        return MedPouchItem.ticks(entity, USE_TICKS);
     }
 
     @Override
@@ -68,8 +68,9 @@ public class Ai2Item extends Item {
             entity.addEffect(new MobEffectInstance(CinderRegistry.FIRST_AID, MobEffectInstance.INFINITE_DURATION, level, false, false, true));
         }
         if (entity instanceof Player player) {
-            player.getCooldowns().addCooldown(CinderRegistry.AI2_ORANGE.get(), TAIL_TICKS);
-            player.getCooldowns().addCooldown(CinderRegistry.AI2_BLUE.get(), TAIL_TICKS);
+            int tail = MedPouchItem.ticks(player, TAIL_TICKS);
+            player.getCooldowns().addCooldown(CinderRegistry.AI2_ORANGE.get(), tail);
+            player.getCooldowns().addCooldown(CinderRegistry.AI2_BLUE.get(), tail);
         }
         stack.consume(1, entity);
         return stack;

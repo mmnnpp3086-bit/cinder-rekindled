@@ -16,7 +16,7 @@ import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
 /**
- * Replaces the vanilla armor bar: small armor plates that show the armor HP of the Iron Carrier and act like the
+ * Replaces the vanilla armor bar: small armor plates that show the armor HP of the Iron Carrier and of each {@link ArmorPieceItem} and act like the
  * hearts (1 plate = 2 HP, half and empty ones, blinking when HP are lost or added, shaking when almost gone). Vanilla
  * armor points are not shown any more; without a carrier there is no bar.
  */
@@ -27,8 +27,10 @@ public final class ArmorBar {
     private static final int LOW = 2;
     private static final RandomSource RANDOM = RandomSource.create();
 
-    /** what is worn now, what it was before the last change (shown while blinking), -1 = no carrier */
+    /** what is worn now, what it was before the last change (shown while blinking), -1 = none */
     private static int now = -1, before;
+    /** how many it could be */
+    private static int most;
     private static long changed;
     private static int blinkUntil;
 
@@ -46,11 +48,12 @@ public final class ArmorBar {
         Minecraft mc = Minecraft.getInstance();
         if (mc.options.hideGui || mc.gameMode == null || !mc.gameMode.canHurtPlayer() || !(mc.getCameraEntity() instanceof Player player)) return;
         ItemStack carrier = IronCarrierItem.worn(player);
-        if (carrier.isEmpty()) {
-            now = -1;
-            return;
-        }
-        draw(event.getGuiGraphics(), mc, Mth.ceil(IronCarrierItem.hp(carrier)));
+        int max = Mth.ceil((carrier.isEmpty() ? 0 : IronCarrierItem.FULL) + ArmorPieceItem.worn(player, true));
+        // something put on or taken off is not a hit
+        if (max != most) now = -1;
+        most = max;
+        if (max == 0) return;
+        draw(event.getGuiGraphics(), mc, Mth.ceil((carrier.isEmpty() ? 0 : IronCarrierItem.hp(carrier)) + ArmorPieceItem.worn(player, false)));
     }
 
     /** the timing is the one of the hearts in {@link net.minecraft.client.gui.Gui} */
@@ -71,7 +74,7 @@ public final class ArmorBar {
         int left = graphics.guiWidth() / 2 - 91, top = graphics.guiHeight() - mc.gui.leftHeight;
         RANDOM.setSeed(tick * 312871L);
         RenderSystem.enableBlend();
-        for (int i = 0; i < IronCarrierItem.FULL / 2; i++) {
+        for (int i = 0; i * 2 < most; i++) {
             int x = left + i * 8, y = top + (hp > 0 && hp <= LOW ? RANDOM.nextInt(2) : 0);
             graphics.blitSprite(blink ? EMPTY_BLINKING : EMPTY, x, y, 9, 9);
             if (blink) part(graphics, before - i * 2, FULL_BLINKING, HALF_BLINKING, x, y);

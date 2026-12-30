@@ -16,10 +16,14 @@ import java.util.*;
  */
 public class GenLerckerAnimations {
     static final String GRIP = "-0.5 -2.9 0.2", GRIP_ROT = "-100 0 0";
-    static final String LEFT = "0.2 -2.2 -10.6", LEFT_ROT = "-60 30 92.5";
+    /** Lercker Elite: foregrip further in front, magazine twice as long (held at its new floor plate), no sliding stock. Same times. */
+    static boolean ELITE;
+    static final String LEFT_ROT = "-60 30 92.5";
+    static String LEFT = "0.2 -2.2 -10.6";
+    static double HOLD_Y, HOLD_Z;
     static final double STROKE = 3, BOLT = 3.8, DROP = 0.4, INSERT = 1.4, PULL = 1.96, BACK = 2.24, RELEASE = 2.36, STOCK_IN = -6.1, STOCK_FROM = 0.36, STOCK_OUT = 0.6;
 
-    static final JsonObject ANIMS = new JsonObject();
+    static JsonObject ANIMS = new JsonObject();
 
     static String t(double d) { return new java.math.BigDecimal(d).setScale(4, java.math.RoundingMode.HALF_UP).stripTrailingZeros().toPlainString(); }
 
@@ -27,6 +31,7 @@ public class GenLerckerAnimations {
         JsonObject a = new JsonObject(), bones = new JsonObject();
         if (loop) a.addProperty("loop", true); else a.addProperty("animation_length", length);
         for (String[] k : keys) {
+            if (k == null) continue;
             if (!bones.has(k[0])) bones.add(k[0], new JsonObject());
             JsonObject ch = new JsonObject();
             if (k.length == 3) ch.add("vector", vec(k[2].split(" "), 0));
@@ -42,6 +47,8 @@ public class GenLerckerAnimations {
         a.add("bones", bones);
         ANIMS.add(name, a);
     }
+    /** Finger tip on the magazine: the normal one plus the way to the place where the other magazine is held. */
+    static String hold(double x, double y, double z) { return t(x) + " " + t(y + HOLD_Y) + " " + t(z + HOLD_Z); }
     static JsonArray vec(String[] p, int from) {
         JsonArray v = new JsonArray();
         for (int j = from; j < from + 3; j++) v.add(new java.math.BigDecimal(p[j]));
@@ -49,12 +56,19 @@ public class GenLerckerAnimations {
     }
 
     public static void main(String[] a) throws Exception {
+        write(a[0], "lercker");
+        ELITE = true; LEFT = "0.2 -2.2 -14"; HOLD_Y = -6; HOLD_Z = 0.85;
+        write(a[0], "lercker_elite");
+    }
+
+    static void write(String dir, String name) throws Exception {
         String[] rightRot = {"right_arm", "rotation", GRIP_ROT}, rightPos = {"right_arm", "position", GRIP};
         String[] leftRot = {"left_arm", "rotation", LEFT_ROT}, leftPos = {"left_arm", "position", LEFT};
+        ANIMS = new JsonObject();
         // everything the other animations move has its rest pose here: a cancelled reload always ends with the cap in front and the magazine in
         anim("idle", 0, true, new String[]{"cap", "position", "0 0 0"}, new String[]{"bolt", "position", "0 0 0"},
             new String[]{"magazine", "position", "0 0 0"}, new String[]{"magazine", "rotation", "0 0 0"},
-            new String[]{"stock", "position", "0 0 0"}, rightRot, rightPos, leftRot, leftPos);
+            ELITE ? null : new String[]{"stock", "position", "0 0 0"}, rightRot, rightPos, leftRot, leftPos);
 
         // 0.5 s between shots; the cap stays where it is, only the small bolt slide runs back and forth
         anim("fire", 0.4, false,
@@ -87,7 +101,7 @@ public class GenLerckerAnimations {
                 "0.88 8 -24 12", "1.2 0.6 -9.6 1.4 easeOutSine", "1.28 0 -6.8 0.96", in + " 0 0 0 easeInQuad"},
             new String[]{"magazine", "rotation", "0.0 0 0 0", t(DROP + 0.14) + " 0 0 0", t(DROP + 0.44) + " -80 0 30 linear", t(DROP + 0.45) + " -20 0 -35 linear",
                 "0.88 -20 0 -35", "1.2 -4 0 -4 easeOutSine", "1.28 0 0 0", in + " 0 0 0"},
-            new String[]{"left_arm", "position", "0.0 " + LEFT, "0.14 5.5 -8 -7", "0.36 9 -18 4", "0.7 8.3 -33 12", "0.88 8.3 -31 11.4", "1.2 0.9 -16.8 1.6 easeOutSine", "1.28 0.3 -14 1.1", in + " 0.3 -7.2 0.1 easeInQuad", "1.46 0.4 -7.4 0.1",
+            new String[]{"left_arm", "position", "0.0 " + LEFT, "0.14 5.5 -8 -7", "0.36 9 -18 4", "0.7 " + hold(8.3, -33, 12), "0.88 " + hold(8.3, -31, 11.4), "1.2 " + hold(0.9, -16.8, 1.6) + " easeOutSine", "1.28 " + hold(0.3, -14, 1.1), in + " " + hold(0.3, -7.2, 0.1) + " easeInQuad", "1.46 " + hold(0.4, -7.4, 0.1),
                 "1.62 5.5 -11 5", "1.8 5.5 -4 9.5", t(PULL - 0.04) + " " + cap, pull + " " + cap, back + " 2.5 0.7 " + t(c) + " easeInSine", go + " 2.5 0.7 " + t(c),
                 // opens and stays behind when the cap jumps
                 t(RELEASE + 0.08) + " 4.4 0.4 " + t(c + 0.8) + " easeOutSine", t(RELEASE + 0.24) + " 7 -8 3", "2.88 " + LEFT},
@@ -98,7 +112,14 @@ public class GenLerckerAnimations {
         // raised with the stock pushed in, the butt end turned into view: the left hand pulls the rear grip out until it clicks (STOCK_OUT,
         // the sound geraet_06/equip has its click there), then into the shoulder. Same as the PPR
         String from = t(STOCK_FROM), out = t(STOCK_OUT);
-        anim("equip", 0.95, false,
+        // Elite: only a quick look at the right side of the gun, both hands stay where they are
+        if (ELITE) anim("equip", 0.95, false,
+            new String[]{"root", "rotation", "0.0 -50 -20 20", "0.26 14 66 10 easeOutSine", "0.56 10 76 6", "0.84 1.2 -1 0", "0.94 0 0 0"},
+            new String[]{"root", "position", "0.0 -2 -14 0", "0.26 0 3 -9.5 easeOutSine", "0.56 2 3.8 -9.5", "0.84 0 -0.2 0.3", "0.94 0 0 0"},
+            new String[]{"cap", "position", "0 0 0"}, leftRot, leftPos, rightPos,
+            // the forearm drops meanwhile, otherwise it would cover the side of the gun
+            new String[]{"right_arm", "rotation", "0.0 " + GRIP_ROT, "0.24 -168 -8 0", "0.58 -168 -8 0", "0.86 " + GRIP_ROT});
+        else anim("equip", 0.95, false,
             new String[]{"root", "rotation", "0.0 -50 -20 20", "0.3 -10 38 -12 easeOutSine", from + " -9 40 -12", out + " -5 34 -10 easeInSine", t(STOCK_OUT + 0.05) + " -9 40 -14 easeOutSine", "0.84 1.2 -1 0", "0.94 0 0 0"},
             new String[]{"root", "position", "0.0 -2 -14 0", "0.3 -3 0.5 -12 easeOutSine", from + " -3 0.6 -12.4", out + " -2.6 0.6 -11 easeInSine", t(STOCK_OUT + 0.05) + " -2.6 0.4 -9.6 easeOutSine", "0.84 0 -0.2 0.3", "0.94 0 0 0"},
             new String[]{"stock", "position", "0.0 0 0 " + t(STOCK_IN), from + " 0 0 " + t(STOCK_IN), out + " 0 0 0 easeInSine", t(STOCK_OUT + 0.03) + " 0 0 -0.35 easeOutSine", t(STOCK_OUT + 0.07) + " 0 0 0"},
@@ -110,6 +131,6 @@ public class GenLerckerAnimations {
         JsonObject root = new JsonObject();
         root.addProperty("format_version", "1.8.0");
         root.add("animations", ANIMS);
-        Files.writeString(Path.of(a[0], "lercker.animation.json"), new GsonBuilder().setPrettyPrinting().create().toJson(root) + "\n");
+        Files.writeString(Path.of(dir, name + ".animation.json"), new GsonBuilder().setPrettyPrinting().create().toJson(root) + "\n");
     }
 }

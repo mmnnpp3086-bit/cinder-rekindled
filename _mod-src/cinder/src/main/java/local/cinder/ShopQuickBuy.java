@@ -25,7 +25,8 @@ import javax.annotation.Nullable;
 /**
  * Spudacious Shops: a customer right-clicking a shop block while holding the shop's payment item
  * in the main hand buys exactly one trade (if they carry enough of it), without opening the GUI.
- * A {@link WalletItem} in the main hand works the same way at shops that take emeralds, paid from the wallet.
+ * A {@link WalletItem} in the main hand works the same way at shops that take emeralds, paid from the wallet, and a
+ * {@link KeytoolItem} at shops that take one of its two kinds of keys.
  * Shop staff (owner/manager/clerk...) keep the normal behaviour so they can still edit the shop.
  * Only loaded when spudaciousshops is present (see {@link Cinder}).
  */
@@ -56,14 +57,15 @@ public final class ShopQuickBuy {
         ItemStack payment = shopInv.getItem(76);
         ItemStack vending = shopInv.getItem(77);
         if (payment.isEmpty() || vending.isEmpty()) return;
-        boolean wallet = held.getItem() instanceof WalletItem && WalletItem.accepts(payment);
+        boolean wallet = held.getItem() instanceof WalletItem && WalletItem.accepts(payment)
+                || held.getItem() instanceof KeytoolItem && KeytoolItem.accepts(payment);
         if (!wallet && !ShopScreenHandlerOwner.canUseInTrade(held, payment)) return;
 
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.SUCCESS);
 
         if (wallet) {
-            boolean paid = payFromWallet(player, held, shop, shopInv, payment.copy());
+            boolean paid = payFromHeld(player, held, shop, shopInv, payment.copy());
             if (paid && !level.isClientSide()) playSound(event, level);
             return;
         }
@@ -98,11 +100,11 @@ public final class ShopQuickBuy {
     }
 
     /**
-     * One trade paid from the wallet. The shop mod only looks for the payment in an Inventory, so it is handed the exact
+     * One trade paid from the held Wallet or Keytool. The shop mod only looks for the payment in an Inventory, so it is handed the exact
      * price there. On the client this only shows the error message, if there is one.
      */
-    private static boolean payFromWallet(Player player, ItemStack wallet, AbstractShopEntity shop,
-                                         AbstractShopEntity.InventoryDelegate shopInv, ItemStack price) {
+    private static boolean payFromHeld(Player player, ItemStack wallet, AbstractShopEntity shop,
+                                       AbstractShopEntity.InventoryDelegate shopInv, ItemStack price) {
         if (!shop.isShopFunctional()) return false;
 
         // canTrade checks the player's own inventory: hold the price for the moment, so that only the shop's stock and
@@ -118,15 +120,18 @@ public final class ShopQuickBuy {
         }
         if (!canTrade) return false;
 
-        if (WalletItem.count(wallet) < price.getCount()) {
+        boolean keytool = wallet.getItem() instanceof KeytoolItem;
+        if ((keytool ? KeytoolItem.count(wallet, price) : WalletItem.count(wallet)) < price.getCount()) {
             if (player.level().isClientSide()) {
-                player.displayClientMessage(Component.literal("Not enough Emeralds in your Wallet"), true);
+                player.displayClientMessage(Component.literal(!keytool ? "Not enough Emeralds in your Wallet"
+                        : "Not enough " + price.getHoverName().getString() + "s on your Keyring"), true);
             }
             return false;
         }
         if (player.level().isClientSide()) return true;
 
-        WalletItem.spend(wallet, price.getCount());
+        if (keytool) KeytoolItem.spend(wallet, price);
+        else WalletItem.spend(wallet, price.getCount());
         Inventory till = new Inventory(player); // goes in with the price, comes back with the goods
         till.setItem(0, price.copy());
         shopInv.trade(till);

@@ -1,0 +1,32 @@
+{
+  "ship": "d5cdeda4-77c4-466a-9473-d93d426f79f0",
+  "dimension": "minecraft:overworld",
+  "shake": 1.0,
+  "shake_speed": 22.4,
+  "guards": [
+    {"between": [[20481032, 124, 20481054], [20481033, 124, 20481053]], "look": [-1, 0]},
+    {"between": [[20481036, 124, 20481053], [20481035, 124, 20481054]], "look": [1, 0]},
+    {"between": [[20481036, 124, 20481036], [20481037, 124, 20481036]], "look": [1, 0]},
+    {"between": [[20481031, 124, 20481036], [20481032, 124, 20481036]], "look": [-1, 0]}
+  ],
+  "squad": 4,
+  "squad_interval": 75,
+  "points": [
+    {"name": "spawn", "pos": [285.00, 235.00, -3420.00], "yaw": -178.8, "pitch": 0.0, "roll": 0.0, "speed": 80},
+    {"name": "inbound", "pos": [222.00, 228.00, -1870.00], "yaw": -178.8, "pitch": 0.0, "roll": 0.0, "speed": 80},
+    {"name": "map edge in", "pos": [200.00, 224.00, -1300.00], "yaw": -178.8, "pitch": 0.0, "roll": 0.0, "speed": 24},
+    {"name": "approach", "pos": [174.63, 223.07, -646.97], "yaw": -178.8, "pitch": 0.0, "roll": 0.0, "speed": 24, "do": ["guards"]},
+    {"name": "bassproshop 1", "pos": [166.76, 145.60, -445.95], "yaw": 179.2, "pitch": 6.3, "roll": 2.6, "speed": 28},
+    {"name": "bassproshop 2", "pos": [165.47, 103.72, -346.41], "yaw": -134.1, "pitch": -2.8, "roll": 1.8, "speed": 9, "do": ["alarm", "drop"]},
+    {"name": "drop end", "pos": [34.77, 102.20, -303.28], "yaw": -106.7, "pitch": -0.5, "roll": 2.9, "speed": 7, "seconds": 20, "shake": 0.15, "do": ["wait_for_squad"]},
+    {"name": "climb", "pos": [23.69, 127.64, -270.65], "yaw": -144.2, "pitch": -1.1, "roll": 3.3, "speed": 22},
+    {"name": "leave 2", "pos": [7.36, 122.48, -192.90], "yaw": -177.9, "pitch": 4.6, "roll": 2.4, "speed": 24},
+    {"name": "leave 3", "pos": [25.54, 154.19, -43.64], "yaw": 157.7, "pitch": 8.6, "roll": 9.7, "speed": 24},
+    {"name": "leave 3b", "pos": [101.01, 182.30, 16.96], "yaw": 122.1, "pitch": 11.0, "roll": 8.1, "speed": 24},
+    {"name": "leave 4", "pos": [246.83, 215.15, 109.33], "yaw": 114.3, "pitch": 5.1, "roll": 10.6, "speed": 26},
+    {"name": "sybau leave 5", "pos": [626.99, 221.30, 285.14], "yaw": 90.6, "pitch": 0.0, "roll": 0.0, "speed": 28, "do": ["remove_guards"]},
+    {"name": "map edge out", "pos": [1518.00, 206.24, 279.26], "yaw": 90.7, "pitch": 0.0, "roll": 0.0, "speed": 32},
+    {"name": "outbound", "pos": [2050.00, 215.00, 275.70], "yaw": 90.7, "pitch": 0.0, "roll": 0.0, "speed": 80},
+    {"name": "despawn", "pos": [3420.00, 230.00, 266.00], "yaw": 90.7, "pitch": 0.0, "roll": 0.0, "speed": 80}
+  ]
+}

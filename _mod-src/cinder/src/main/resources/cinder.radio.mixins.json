@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "minVersion": "0.8.5",
+  "compatibilityLevel": "JAVA_21",
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "package": "local.cinderradio",
+  "mixins": [
+    "AccessoryMixin",
+    "PlatformMixin"
+  ]
+}

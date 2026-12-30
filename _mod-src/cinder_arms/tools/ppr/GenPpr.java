@@ -93,11 +93,17 @@ public class GenPpr {
     static double[] v(double a, double b, double c) { return new double[]{a,b,c}; }
     static Cube[] all(Object... parts) {
         List<Cube> l = new ArrayList<>();
-        for (Object o : parts) if (o instanceof Cube c) l.add(c); else for (Cube c : (Cube[]) o) l.add(c);
+        for (Object o : parts) if (o == null) continue; else if (o instanceof Cube c) l.add(c); else for (Cube c : (Cube[]) o) l.add(c);
         return l.toArray(new Cube[0]);
     }
 
     static final double BORE = 1.75, D = 3, LIP = 0.85, TRAY = -2.05, END = 8.3, GRIP_TILT = -4.5;
+
+    /** PPR Cutter: longer barrel on a rail, folding wooden grip below it, walnut butt instead of the sliding stock, strongly curved magazine. */
+    static boolean CUTTER;
+    /** Cutter: how much longer the barrel is in front of the sight. */
+    static final double LONGER = 3.6;
+    static double front() { return CUTTER ? -LONGER : 0; }
 
     static Cube grip(Cube c) { return c.rot(0, -0.6, -0.4, GRIP_TILT, 0, 0); }
 
@@ -138,7 +144,8 @@ public class GenPpr {
             grip(mid(2.2, -6.3, -0.7, -2.05, 1.15)).p("E", "bcc", "ced", "dee", "cde", "ded", "dec").p("W", "ccb", "dec", "eed", "ded", "ded", "ced")
                 .p("N", "bcb", "cdc", "cdc", "bcb", "cdc", "bcb").p("S", "bbb", "bcb", "ccb").p("U", "b").p("D", "aaaa", "a00a", "aaaa"),
             grip(mid(2, -6.1, -2.5, 1.1, 1.6)).p("EW", "d", "e", "d", "c").p("S", "cc", "dd", "cd", "bc").p("U", "d").p("D", "a"),
-            grip(mid(2.3, -6.32, -5.5, -0.95, 0.1)).p("EW", "4").p("U", "5").p("NS", "3").p("D", "3")));
+            grip(mid(2.3, -6.32, -5.5, -0.95, 0.1)).p("EW", "4").p("U", "5").p("NS", "3").p("D", "3"),
+            CUTTER ? rail() : new Cube[0], CUTTER ? butt() : new Cube[0]));
 
         // ---- everything that moves with the barrel ----
         bone("slide", "gun", v(0, BORE, -4), null, all(
@@ -153,20 +160,26 @@ public class GenPpr {
             // barrel, slimmer towards the muzzle
             tube(BORE, 1.0, -13.2, -10.7, "545", "323").p("NS", "3"),
             tube(BORE, 0.89, -15.4, -13.1, "44", "33").p("NS", "3"),
-            tube(BORE, 0.78, -19.1, -15.3, "5544", "3323").p("N", "0").p("S", "3"),
+            tube(BORE, 0.78, -19.1 + front(), -15.3, CUTTER ? "55445544" : "5544", CUTTER ? "33233323" : "3323").p("N", "0").p("S", "3"),
+            CUTTER ? runner() : new Cube[0],
             // front sight block around the barrel, small sight
             mid(1.3, 0.95, 2.45, -17.5, -16.3).p("EW", "5", "4").p("U", "6").p("D", "2").p("NS", "4", "3"),
             mid(0.3, 2.4, 3.35, -17.2, -16.7).p("EW", "6", "5").p("NS", "5").p("U", "7")));
-        bone("attachment_bayonet", "slide", v(0, 0.5, -16.4), null);
-        bone("attachment_muzzle", "slide", v(0, BORE, -18.4), null);
+        // Cutter: the rail is in the way below the barrel, its front end carries the bayonet
+        if (CUTTER) bone("attachment_bayonet", "gun", v(0, 0.2, RAIL_END + 0.2), null);
+        else bone("attachment_bayonet", "slide", v(0, 0.5, -16.4), null);
+        bone("attachment_muzzle", "slide", v(0, BORE, -18.4 + front()), null);
 
         // ---- magazine inside the grip, only its floor plate shows; the bone has the tilt of the grip ----
-        bone("magazine", "gun", v(0, -0.6, -0.4), v(GRIP_TILT, 0, 0),
+        bone("magazine", "gun", v(0, -0.6, -0.4), v(GRIP_TILT, 0, 0), all(
             mid(1.3, -6.3, -0.4, -1.75, 0.75).p("EW", "454", "343", "343", "353", "343", "333").p("N", "4").p("S", "3").p("U", "zzy").p("D", "2"),
-            mid(1.9, -6.75, -6.3, -2.3, 0.95).p("EW", "5465").p("U", "4").p("D", "3").p("N", "5").p("S", "4"));
+            CUTTER ? curve() : new Cube[0],
+            CUTTER ? null : mid(1.9, -6.75, -6.3, -2.3, 0.95).p("EW", "5465").p("U", "4").p("D", "3").p("N", "5").p("S", "4")));
+
+        if (CUTTER) foregrip();
 
         // ---- stock: flat rail, slides into the frame; steel holder with a second wooden grip ----
-        bone("stock", "gun", v(0, -0.3, 17), null,
+        if (!CUTTER) bone("stock", "gun", v(0, -0.3, 17), null,
             mid(0.8, -0.72, 0.12, 6.7, 17).p("EW", "CCDDCCDCDC").p("U", "DDEDDEDDDE").p("D", "A").p("N", "B"),
             mid(1.7, -1.4, 0.95, 16.9, 19.2).p("EW", "43", "34", "33").p("U", "44").p("D", "2").p("N", "5", "4", "3").p("S", "4", "3", "3"),
             mid(1.6, 0.9, 1.55, 17.05, 19.1).p("EW", "de").p("U", "ed").p("NS", "c"),
@@ -176,7 +189,71 @@ public class GenPpr {
         bone("attachment_optic", "gun", v(0.93, 2.9, 3.7), v(0, 0, 40));
     }
 
-    public static void main(String[] a) throws Exception { model(); write(a[0], "ppr"); }
+    static final double RAIL_END = -18.2, RAIL_TOP = 0.6, HINGE_Z = -12.8, HINGE_Y = -0.25;
+
+    /** Cutter: the frame runs on to the front sight as a rail, two low edges guide the runner of the barrel. */
+    static Cube[] rail() {
+        return all(
+            mid(1.2, 0, RAIL_TOP, RAIL_END, -6.2).p("EW", "DCCDCCCDCCDC", "BCBBCBBBCBBB").p("U", "BCCBCCCBCCBC").p("D", "AABAAABAABAA").p("N", "D").p("S", "B"),
+            // slanted nose like the frame, stop in front
+            under(1.18, 0.4, RAIL_END - 0.02, 0, RAIL_END + 1.6, -0.42).p("EW", "DC").p("D", "BA").p("N", "C"),
+            mid(1.3, 0.1, 0.72, RAIL_END - 0.02, RAIL_END + 0.35).p("EW", "E").p("U", "E").p("N", "D").p("S", "C").p("D", "A"),
+            // lug of the folding grip
+            mid(1.3, -0.5, 0.1, HINGE_Z - 0.75, HINGE_Z + 0.75).p("EW", "45", "34").p("NS", "4").p("D", "2"));
+    }
+    /** Cutter: small brass runner below the front sight block, bent up at both ends, glides on the rail when the barrel runs back. */
+    static Cube[] runner() {
+        return all(
+            mid(1.5, 0.3, 0.86, -17.4, -15.4).p("EW", "zyyz", "yxyx").p("U", "zyzz").p("D", "x").p("NS", "y"),
+            mid(0.7, 0.8, 1.2, -17.2, -15.6).p("EW", "yx").p("NS", "x"),
+            under(1.46, 0.45, -17.4, 0.36, -18, 0.95).p("EW", "zy").p("U", "z").p("D", "x").p("NS", "z"),
+            under(1.46, 0.45, -15.4, 0.36, -14.8, 0.95).p("EW", "zy").p("U", "z").p("D", "x").p("NS", "z"));
+    }
+    /** Cutter: walnut grip below the rail, modelled folded out; rotation x FOLDED (GenPprAnimations) lays it back below the rail. */
+    static void foregrip() {
+        double y = HINGE_Y, z = HINGE_Z;
+        bone("foregrip", "gun", v(0, y, z), null,
+            mid(0.9, y - 0.8, y + 0.2, z - 0.45, z + 0.45).p("EW", "6", "4").p("NS", "5").p("D", "3"),
+            mid(1.5, y - 5.4, y - 0.7, z - 0.8, z + 0.8).p("E", "cd", "de", "ed", "de", "dc").p("W", "dc", "ed", "de", "ed", "cd").p("N", "d", "e", "d", "e", "c").p("S", "c", "d", "d", "c", "b").p("U", "d").p("D", "a"),
+            // two grooves and a steel cap
+            mid(1.56, y - 2.35, y - 2, z - 0.86, z + 0.86).p("EWNS", "b").p("U", "b").p("D", "a"),
+            mid(1.56, y - 3.75, y - 3.4, z - 0.86, z + 0.86).p("EWNS", "b").p("U", "b").p("D", "a"),
+            mid(1.6, y - 5.65, y - 5.3, z - 0.9, z + 0.9).p("EW", "54").p("NS", "4").p("U", "5").p("D", "3"));
+    }
+    /** Cutter: walnut butt, begins behind the receiver as a wrist below its round end. */
+    static Cube[] butt() {
+        return all(
+            // steel collar around the end of the frame, screw in the wrist
+            mid(1.9, -1.05, 0.5, 7.7, 8.5).p("EW", "5", "3").p("U", "5").p("D", "2").p("NS", "4"),
+            beam(2, 2.9, 8.28, 1.9, 13, 0.7).p("EW", "edeed", "dd5ed", "ccddc").p("U", "eddee").p("D", "bbcbb").p("N", "d", "c", "b").p("S", "c"),
+            beam(2.1, 2.8, 12.3, 1.25, 20, 0.45).p("EW", "deeffeee", "ddeeefed", "cddeeddd").p("U", "eddeeede").p("D", "b").p("N", "e", "d", "c").p("S", "c"),
+            under(2.06, 2.4, 9, -1.2, 19, -4.95).p("EW", "cdddeeeeede", "bccdddeeddd", "bbcccddcccc").p("D", "bbcccbbbccb").p("NS", "c", "b"),
+            mid(2.08, -4.95, -3, 18.2, 19.85).p("EW", "ed", "dc").p("D", "b").p("NS", "b"),
+            mid(2.02, -3.3, -0.4, 14.4, 19.8).p("EW", "deefe", "ddeed", "dedde").p("NS", "c").p("UD", "c"),
+            // steel butt plate
+            mid(2.2, -5.35, 0.65, 19.75, 20.35).rot(0, 0.65, 19.75, -5, 0, 0).p("EW", "5", "4", "4", "3", "3").p("U", "6").p("D", "2").p("N", "4").p("S", "56", "45", "45", "54", "44"));
+    }
+    /** Cutter: the magazine leaves the grip straight down and bends forward by almost a right angle, one box every STEP degrees. */
+    static final double RADIUS = 5.2, STEP = 12, DEPTH = 2.7;
+    static final int PARTS = 7;
+    static Cube[] curve() {
+        List<Cube> l = new ArrayList<>();
+        double y = -6.35, z = -0.5; // middle of the magazine where it leaves the grip; the centre of the bend lies in front of it
+        double len = 2 * (RADIUS + DEPTH / 2) * Math.tan(Math.toRadians(STEP / 2));
+        for (int i = 0; i <= PARTS; i++) {
+            boolean end = i == PARTS;
+            Cube c = end ? mid(1.9, y - len / 2 - 0.35, y - len / 2 + 0.1, z - DEPTH / 2 - 0.2, z + DEPTH / 2 + 0.2).p("EW", "5465").p("U", "4").p("D", "3").p("N", "5").p("S", "4")
+                : mid(i % 2 == 0 ? 1.7 : 1.66, y - len / 2, y + len / 2, z - DEPTH / 2, z + DEPTH / 2)
+                    .p("EW", i % 2 == 0 ? "4354" : "3343", i % 2 == 0 ? "3453" : "4354").p("N", "3").p("S", "4", "5").p("U", "4").p("D", "2");
+            l.add(c.rot(0, y, z - RADIUS, -STEP * (end ? PARTS - 1 : i), 0, 0));
+        }
+        return l.toArray(new Cube[0]);
+    }
+
+    public static void main(String[] a) throws Exception {
+        model(); write(a[0], "ppr");
+        CUTTER = true; model(); write(a[0], "ppr_cutter");
+    }
     static void write(String dir, String name) throws Exception {
         // every painted face gets a rectangle, equal ones share it; tallest first
         Map<String, BufferedImage> img = new LinkedHashMap<>();

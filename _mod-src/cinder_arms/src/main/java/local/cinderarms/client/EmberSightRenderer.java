@@ -57,8 +57,9 @@ public final class EmberSightRenderer extends AttachmentGeoRenderer {
         if (gun.is(CinderArms.BERTHIER.get()) || gun.is(CinderArms.BERTHIER_CHAUCHAT.get())) return upright(0.8F, 0.06F, -0.5F);
         if (gun.is(CinderArms.CHAUCHAT.get())) return upright(1.15F, 0.3F, 1.0F);
         if (gun.is(CinderArms.GERAET_06.get())) return upright(1.0F, 0.35F, 0.0F);
-        if (gun.is(CinderArms.PPR.get())) return upright(0.93F, 0.39F, 0.0F);
-        if (gun.is(CinderArms.LERCKER.get())) return upright(0.64F, 0.27F, 0.0F);
+        if (gun.is(CinderArms.PPR.get()) || gun.is(CinderArms.PPR_CUTTER.get())) return upright(0.93F, 0.39F, 0.0F);
+        if (gun.is(CinderArms.LERCKER.get()) || gun.is(CinderArms.LERCKER_ELITE.get())) return upright(0.64F, 0.27F, 0.0F);
+        if (gun.is(CinderArms.DOLCH_96.get())) return upright(0.84F, 0.0F, 1.0F);
         return new Matrix4f();
     }
 

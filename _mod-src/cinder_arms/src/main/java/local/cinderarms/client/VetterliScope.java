@@ -23,7 +23,8 @@ public final class VetterliScope {
                 || gun.is(CinderArms.RANGER_73.get()) || gun.is(CinderArms.FRONTIER_73C.get())
                 || gun.is(CinderArms.GERAET_06.get()) || gun.is(CinderArms.CHAUCHAT.get())
                 || gun.is(CinderArms.BERTHIER.get()) || gun.is(CinderArms.BERTHIER_CHAUCHAT.get())
-                || gun.is(CinderArms.PPR.get()) || gun.is(CinderArms.LERCKER.get()))) return Optional.empty();
+                || gun.is(CinderArms.PPR.get()) || gun.is(CinderArms.LERCKER.get())
+                || gun.is(CinderArms.PPR_CUTTER.get()) || gun.is(CinderArms.LERCKER_ELITE.get()))) return Optional.empty();
         if (renderer == null) {
             renderer = new AttachmentGeoRenderer(new SimpleItemGeoModel<GeoAnimatable>("irons_artifice", "spyglass_scope", "model/spyglass_scope", "empty") {
                 @Override

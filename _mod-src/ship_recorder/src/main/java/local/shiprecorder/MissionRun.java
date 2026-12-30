@@ -12,8 +12,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** One flight of a {@link Mission}: does what is due at its points. */
 final class MissionRun {
-    /** Ticks between two of the squad on one rope, so that four of them are down within ten seconds from 50 blocks up. */
-    private static final int TICKS_BETWEEN = 18;
     /** The ship does not wait longer than this for somebody who still hangs on a rope (ticks). */
     private static final int WAIT = 1200;
 
@@ -72,6 +70,11 @@ final class MissionRun {
         return time < loadFrom || time > loadUntil;
     }
 
+    /** Part of the usual vibration on the stretch that is flown now. */
+    double shake() {
+        return mission.points().get(Math.min(next, arrivals.length - 1)).shake();
+    }
+
     /** The ship may not leave yet. */
     boolean isWaiting() {
         return waiting;
@@ -94,7 +97,7 @@ final class MissionRun {
                 if (winches.isEmpty()) {
                     ShipRecorder.LOGGER.warn("The ship of mission {} has no Rappel Winch, nobody ropes down", mission.name());
                 }
-                winches.forEach(winch -> winch.startDrop(mission.squad(), TICKS_BETWEEN));
+                winches.forEach(winch -> winch.startDrop(mission.squad(), mission.squadInterval()));
             }
             case "wait_for_squad" -> waiting = !squadDone();
             case "remove_guards" -> guards.removeAll();

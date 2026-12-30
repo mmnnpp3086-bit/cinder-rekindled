@@ -93,6 +93,14 @@ public final class CinderArms {
     public static final DeferredItem<GunItem> CONVERSION_CHAIN =
             ITEMS.registerItem("conversion_chain", props -> new GunItem(props.durability(CONVERSION_DURABILITY), CinderGuns.CONVERSION_CHAIN));
 
+    /** Uppercut: wuchtige Conversion für lange Patronen, 6 Schuss. */
+    public static final DeferredItem<GunItem> UPPERCUT =
+            ITEMS.registerItem("uppercut", props -> new GunItem(props.durability(CONVERSION_DURABILITY), CinderGuns.UPPERCUT));
+
+    /** Chaincut: Uppercut mit Kette aus 17 Kammern. */
+    public static final DeferredItem<GunItem> CHAINCUT =
+            ITEMS.registerItem("chaincut", props -> new GunItem(props.durability(CONVERSION_DURABILITY), CinderGuns.CHAINCUT));
+
     /** Haltbarkeit wie die Blunderbuss (qs_arms_tweaks GunDurability: 200), Reparatur mit Brass Sheets (qs_arms_tweaks GunRepair). */
     public static final int GALLUP_DURABILITY = 200;
 
@@ -142,6 +150,28 @@ public static final DeferredItem<GunItem> PPR =
     /** Lercker: kleine halbautomatische Maschinenpistole mit Schubstock, 10 Schuss, Schusswerte und Sounds des Black Powder Revolver. */
     public static final DeferredItem<GunItem> LERCKER =
             ITEMS.registerItem("lercker", props -> new GunItem(props.durability(LERCKER_DURABILITY), CinderGuns.LERCKER));
+
+    /** PPR Cutter: PPR mit Holzschaft, Lauf auf einer Schiene, Klappgriff und gebogenem Magazin, Haltbarkeit wie die PPR. */
+    public static final DeferredItem<GunItem> PPR_CUTTER =
+            ITEMS.registerItem("ppr_cutter", props -> new GunItem(props.durability(PPR_DURABILITY), CinderGuns.PPR_CUTTER));
+
+    /** Lercker Elite: Lercker mit Holzschaft, längerem Lauf und 20 Schuss, Haltbarkeit wie die Lercker. */
+    public static final DeferredItem<GunItem> LERCKER_ELITE =
+            ITEMS.registerItem("lercker_elite", props -> new GunItem(props.durability(LERCKER_DURABILITY), CinderGuns.LERCKER_ELITE));
+
+    /** Wie Falli und Mosin-Nagant, Reparatur mit Iron Sheets. */
+    public static final int VSS_DURABILITY = 600;
+
+    /** VSS: halbautomatisch mit fest eingebautem Schalldämpfer, 15 Schuss im Wechselmagazin. */
+    public static final DeferredItem<GunItem> VSS =
+            ITEMS.registerItem("vss", props -> new GunItem(props.durability(VSS_DURABILITY), CinderGuns.VSS));
+
+    /** Wie der Six-Shooter (qs_arms_tweaks GunDurability: 500), Reparatur mit Iron Sheets. */
+    public static final int DOLCH_96_DURABILITY = 500;
+
+    /** Dolch 96: halbautomatische Pistole mit festem Magazin, 10 Schuss, leer mit Ladestreifen nachgeladen. */
+    public static final DeferredItem<GunItem> DOLCH_96 =
+            ITEMS.registerItem("dolch_96", props -> new GunItem(props.durability(DOLCH_96_DURABILITY), CinderGuns.DOLCH_96));
 
     /** Ember Sight: offenes Reflexvisier als Aufsatz für jede Waffe mit attachment_optic. */
     public static final DeferredItem<ModifierItem> EMBER_SIGHT =
@@ -203,6 +233,8 @@ public static final DeferredItem<GunItem> PPR =
             event.accept(ROMERO);
             event.accept(CONVERSION);
             event.accept(CONVERSION_CHAIN);
+            event.accept(UPPERCUT);
+            event.accept(CHAINCUT);
             event.accept(GALLUP);
             event.accept(FALLI);
             event.accept(GERAET_06);
@@ -210,7 +242,11 @@ public static final DeferredItem<GunItem> PPR =
             event.accept(BERTHIER_CHAUCHAT);
             event.accept(CHAUCHAT);
             event.accept(PPR);
+            event.accept(PPR_CUTTER);
             event.accept(LERCKER);
+            event.accept(LERCKER_ELITE);
+            event.accept(VSS);
+            event.accept(DOLCH_96);
             event.accept(EMBER_SIGHT);
             event.accept(CAN_SUPPRESSOR);
         }

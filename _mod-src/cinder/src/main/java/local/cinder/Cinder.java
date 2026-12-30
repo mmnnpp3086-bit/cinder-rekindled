@@ -25,6 +25,7 @@ public class Cinder {
     public Cinder(IEventBus modBus, ModContainer container) {
         container.registerConfig(ModConfig.Type.COMMON, BannerIncome.SPEC);
         CinderRegistry.register(modBus);
+        ArmorItems.register(modBus);
         modBus.addListener(Cinder::registerPayloads);
         modBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent e) ->
                 e.put(CinderRegistry.GUN_TRADER.get(), GunTraderEntity.createAttributes().build()));
@@ -38,6 +39,7 @@ public class Cinder {
             e.put(CinderRegistry.TALLBOY_CARRIER.get(), TallboyEntity.createAttributes().build());
             e.put(CinderRegistry.SPECILLAGER.get(), SpecillagerEntity.createAttributes().build());
             e.put(CinderRegistry.COMMANDANT.get(), CommandantEntity.createAttributes().build());
+            e.put(CinderRegistry.MUSKETEER.get(), MusketeerEntity.createAttributes().build());
             e.put(CinderRegistry.SLITHERING_TRADER.get(), SlitheringTraderEntity.createAttributes().build());
         });
 
@@ -57,6 +59,8 @@ public class Cinder {
         NoStorageBlockPlacing.register();
         LootTableOnlyDrops.register();
         Insurance.register();
+        Ai2Effect.register();
+        KeytoolItem.register();
         if (net.neoforged.fml.ModList.get().isLoaded(ShopQuickBuy.SHOPS_MOD_ID)) {
             ShopQuickBuy.register();
         }
@@ -76,6 +80,7 @@ public class Cinder {
         TallboyEntity.register();
         SpecillagerEntity.register();
         CommandantEntity.register();
+        MusketeerEntity.register();
         TrialReset.register();
         TrialSpawnerWaypoints.register();
         SlitheringTraderWaypoints.register();
@@ -92,7 +97,10 @@ public class Cinder {
             StealClient.init();
             OrnithopterSoundClient.init();
             CommandantClient.init(modBus);
+            MusketeerClient.init(modBus);
             OwlPrincessClient.init(modBus);
+            Ai2Client.init(modBus);
+            KeytoolClient.init(modBus);
             local.cinder.client.SuccessionOverlay.init(modBus);
             local.cinder.client.GasMaskClient.init(modBus);
             if (CinderRegistry.MEDKIT != null) local.cinder.client.MedkitClient.init(modBus);

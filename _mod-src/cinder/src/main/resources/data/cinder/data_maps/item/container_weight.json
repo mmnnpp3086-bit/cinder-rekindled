@@ -21,6 +21,9 @@
     "cinder:wallet": {
       "reduction": 1.0
     },
+    "cinder:keytool": {
+      "reduction": 1.0
+    },
     "cinder:weapon_crate": {
       "reduction": 0.25
     },

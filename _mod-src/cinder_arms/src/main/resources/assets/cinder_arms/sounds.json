@@ -1796,6 +1796,76 @@
    }
   ]
  },
+ "gun.uppercut_0": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/uppercut_0"
+   }
+  ]
+ },
+ "gun.uppercut_100": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/uppercut_100"
+   }
+  ]
+ },
+ "gun.uppercut_1000": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/uppercut_1000"
+   }
+  ]
+ },
+ "gun.uppercut_20": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/uppercut_20"
+   }
+  ]
+ },
+ "gun.uppercut_200": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/uppercut_200"
+   }
+  ]
+ },
+ "gun.uppercut_350": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/uppercut_350"
+   }
+  ]
+ },
+ "gun.uppercut_5": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/uppercut_5"
+   }
+  ]
+ },
+ "gun.uppercut_50": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/uppercut_50"
+   }
+  ]
+ },
+ "gun.uppercut_500": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/uppercut_500"
+   }
+  ]
+ },
+ "gun.uppercut_self": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/uppercut_self"
+   }
+  ]
+ },
  "gun.nagant_m1895_silencer_0": {
   "sounds": [
    {
@@ -2199,6 +2269,76 @@
   "sounds": [
    {
     "name": "cinder_arms:gun/geraet_06_silencer_self"
+   }
+  ]
+ },
+ "gun.dolch_96_0": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/dolch_96_0"
+   }
+  ]
+ },
+ "gun.dolch_96_5": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/dolch_96_5"
+   }
+  ]
+ },
+ "gun.dolch_96_20": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/dolch_96_20"
+   }
+  ]
+ },
+ "gun.dolch_96_50": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/dolch_96_50"
+   }
+  ]
+ },
+ "gun.dolch_96_100": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/dolch_96_100"
+   }
+  ]
+ },
+ "gun.dolch_96_200": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/dolch_96_200"
+   }
+  ]
+ },
+ "gun.dolch_96_350": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/dolch_96_350"
+   }
+  ]
+ },
+ "gun.dolch_96_500": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/dolch_96_500"
+   }
+  ]
+ },
+ "gun.dolch_96_1000": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/dolch_96_1000"
+   }
+  ]
+ },
+ "gun.dolch_96_self": {
+  "sounds": [
+   {
+    "name": "cinder_arms:gun/dolch_96_self"
    }
   ]
  }

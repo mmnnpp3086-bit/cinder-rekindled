@@ -23,6 +23,18 @@ config = "${mod_id}.punchy.mixins.json"
 [[mixins]]
 config = "${mod_id}.weight.mixins.json"
 
+# AI-2 use animation
+[[mixins]]
+config = "${mod_id}.ai2.mixins.json"
+
+# Modular armor: putting in a plate
+[[mixins]]
+config = "${mod_id}.armor.mixins.json"
+
+# Headset on a helmet (only applied when Simple Radio is installed)
+[[mixins]]
+config = "${mod_id}.radio.mixins.json"
+
 [[dependencies.${mod_id}]]
 modId = "neoforge"
 type = "required"
@@ -57,3 +69,7 @@ type = "optional"
 versionRange = "*"
 ordering = "AFTER"
 side = "BOTH"
+
+# Inventory out of the backpack (its screen only when Spatial GUI is installed)
+[[mixins]]
+config = "${mod_id}.backpack.mixins.json"

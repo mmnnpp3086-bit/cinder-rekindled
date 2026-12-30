@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "local.cinderhands",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "ArmPoseMixin",
+    "HandsMixin",
+    "HeldItemMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

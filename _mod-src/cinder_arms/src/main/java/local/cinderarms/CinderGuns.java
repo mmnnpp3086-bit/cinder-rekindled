@@ -7,7 +7,9 @@ import io.redspace.irons_artifice.data.FireCycleCue;
 import io.redspace.irons_artifice.data.FireCycleCueStack;
 import io.redspace.irons_artifice.data.FireMode;
 import io.redspace.irons_artifice.data.HandOccupancy;
+import io.redspace.irons_artifice.data.MuzzleFlashSettings;
 import io.redspace.irons_artifice.data.MuzzleFlashType;
+import io.redspace.irons_artifice.data.ParticleBurst;
 import io.redspace.irons_artifice.item.TopLoadConfig;
 import io.redspace.irons_artifice.item.animation_adjuster.AnimationAdjuster;
 import io.redspace.irons_artifice.data.PlayableSound;
@@ -522,17 +524,44 @@ public final class CinderGuns {
     /** Conversion Chain: wie die Conversion, auch 1,2 s + 1,1 s pro fehlender Patrone, etwas weniger Rückstoß. */
     public static final GunProfile CONVERSION_CHAIN = conversion(CONVERSION_CHAIN_MAGAZINE, CONVERSION_CHAIN_SPREAD, RecoilProfile.of(20.0f, 0.38f, 1.7f, 1852));
 
-    /** Zeiten wie in GenConversionAnimations.java: 0,7 s bis zur ersten Patrone, 1,1 s pro Patrone (Hülse ausstoßen, neue einlegen), 0,5 s danach. */
+    /** Uppercut/Chaincut: Schaden und Kugeltempo der Mosin-Nagant (Wunsch des Nutzers), etwas mehr Streuung als Conversion (1.2) und Chain (1.8). */
+    public static final double UPPERCUT_SPREAD = 1.5;
+    public static final double CHAINCUT_SPREAD = 2.2;
+
+    /** Pro Patrone; Conversion: 1,1 s. Zeiten wie in tools/uppercut/GenUppercutAnimations.java. */
+    public static final double UPPERCUT_ROUND = 1.3;
+
+    /** Uppercut: Conversion mit längeren Kammern, eigenes Modell und Animationen (tools/uppercut/). 1,2 s + 1,3 s pro fehlender Patrone, 50 % mehr Rückstoß. */
+    public static final GunProfile UPPERCUT = conversion(CONVERSION_MAGAZINE, MOSIN_NAGANT_DAMAGE, UPPERCUT_SPREAD, MOSIN_NAGANT_BULLET_SPEED_MULTIPLIER,
+            RecoilProfile.of(38.0f, 0.45f, 1.7f, 1853), UPPERCUT_ROUND, 0.18, 0.9, 1.04, new LongCartridgeAdjuster());
+
+    /** Chaincut: dasselbe für die Conversion Chain. */
+    public static final GunProfile CHAINCUT = conversion(CONVERSION_CHAIN_MAGAZINE, MOSIN_NAGANT_DAMAGE, CHAINCUT_SPREAD, MOSIN_NAGANT_BULLET_SPEED_MULTIPLIER,
+            RecoilProfile.of(30.0f, 0.45f, 1.7f, 1854), UPPERCUT_ROUND, 0.18, 0.9, 1.04, new LongCartridgeAdjuster());
+
+    /** Bis zur ersten Patrone, bei allen vier gleich. */
+    public static final double CONVERSION_LOOP_START = 0.7;
+
     private static GunProfile conversion(int magazine, double spread, RecoilProfile recoil) {
-        double loopStart = 0.7, round = 1.1;
+        return conversion(magazine, CONVERSION_DAMAGE, spread, CONVERSION_BULLET_SPEED_MULTIPLIER, recoil, 1.1, 0.18, 0.82, -1);
+    }
+
+    /**
+     * Zeiten wie in GenConversionAnimations.java: 0,7 s bis zur ersten Patrone, dann pro Patrone round (Hülse ausstoßen, neue einlegen), 0,5 s danach.
+     * eject/load/turn: Zeitpunkt der Sounds innerhalb einer Patrone (turn: Trommel rastet auf der nächsten Kammer ein, -1 = ohne).
+     */
+    private static GunProfile conversion(int magazine, double damage, double spread, double bulletSpeed, RecoilProfile recoil,
+                                         double round, double eject, double load, double turn, AnimationAdjuster... adjusters) {
+        double loopStart = CONVERSION_LOOP_START;
         double end = loopStart + round * magazine;
         List<ReloadCue> cues = new ArrayList<>();
         cues.add(new ReloadCue(0.1f, PlayableSound.of(IronsArtificeSounds.COCK_HAMMER, 1.0f, 1.15f, 1.25f)));
         cues.add(new ReloadCue(0.36f, PlayableSound.of(IronsArtificeSounds.SIX_SHOOTER_HOLSTER, 1.25f, 0.95f, 1.05f)));
         for (int i = 0; i < magazine; i++) {
             double start = loopStart + round * i;
-            cues.add(new ReloadCue((float) (start + 0.18), PlayableSound.of(IronsArtificeSounds.ARQUEBUS_OPEN_BREECH, 1.0f, 1.3f, 1.45f)));
-            cues.add(new ReloadCue((float) (start + 0.82), PlayableSound.of(IronsArtificeSounds.ARQUEBUS_LOAD, 1.0f, 1.2f, 1.35f)));
+            cues.add(new ReloadCue((float) (start + eject), PlayableSound.of(IronsArtificeSounds.ARQUEBUS_OPEN_BREECH, 1.0f, 1.3f, 1.45f)));
+            cues.add(new ReloadCue((float) (start + load), PlayableSound.of(IronsArtificeSounds.ARQUEBUS_LOAD, 1.0f, 1.2f, 1.35f)));
+            if (turn >= 0) cues.add(new ReloadCue((float) (start + turn), PlayableSound.of(IronsArtificeSounds.COCK_HAMMER, 0.6f, 1.5f, 1.65f)));
         }
         cues.add(new ReloadCue((float) (end + 0.28), PlayableSound.of(IronsArtificeSounds.COCK_HAMMER, 1.25f, 0.95f, 1.05f)));
         return GunProfile.builder(
@@ -541,8 +570,8 @@ public final class CinderGuns {
                         (int) Math.round((end + 0.5) * 20),
                         FireMode.SEMI,
                         ArmPoseKind.PISTOL,
-                        ShotComponentTemplate.builder(CONVERSION_DAMAGE, spread, 0.0, CONVERSION_FIRE_DELAY, recoil)
-                                .bulletSpeedMultiplier(CONVERSION_BULLET_SPEED_MULTIPLIER)
+                        ShotComponentTemplate.builder(damage, spread, 0.0, CONVERSION_FIRE_DELAY, recoil)
+                                .bulletSpeedMultiplier(bulletSpeed)
                                 // Platzhalter: der echte Schuss-Sound kommt aus GunSounds (Distanz-System)
                                 .gunshotSound(
                                         GunShotSoundSettings.standardShot(IronsArtificeSounds.BLACKPOWDER_REVOLVER_SHOOT, 1.0f),
@@ -556,6 +585,7 @@ public final class CinderGuns {
                 // Anteil an der Feuerpause: Hahn gespannt bei 0,44 s
                 .fireCycleCues(FireCycleCueStack.of(new FireCycleCue(0.7f, PlayableSound.of(IronsArtificeSounds.COCK_HAMMER, 1.0f, 0.9f, 1.1f))))
                 .occupancy(GunState.RELOAD, HandOccupancy.BOTH)
+                .animationAdjusters(adjusters)
                 .build();
     }
 
@@ -724,8 +754,9 @@ public final class CinderGuns {
     public static final double PPR_DROP = 0.66, PPR_MAGAZINE_IN = 1.64, PPR_RELEASE = 2.06;
 
     /** PPR: halbautomatische Maschinenpistole mit Schubstock, der Lauf ist der Ladehebel und fährt bei jedem Schuss zurück (tools/ppr/). */
-    public static final GunProfile PPR = GunProfile.builder(
-                    PPR_MAGAZINE,
+    private static GunProfile ppr(int magazine, double recoil, double bulletSpeed) {
+        return GunProfile.builder(
+                    magazine,
                     5,
                     52,         // 2,6 s
                     FireMode.SEMI,
@@ -735,7 +766,8 @@ public final class CinderGuns {
                                     PPR_SPREAD,
                                     0.0,
                                     PPR_FIRE_DELAY,
-                                    RecoilProfile.of(15.0f, 0.5f, 2.7f, 465))
+                                    RecoilProfile.of((float) (15.0 * recoil), 0.5f, 2.7f, 465))
+                            .bulletSpeedMultiplier(bulletSpeed)
                             // Platzhalter: der echte Schuss-Sound kommt aus GunSounds (Distanz-System)
                             .gunshotSound(
                                     GunShotSoundSettings.standardShot(IronsArtificeSounds.SIX_SHOOTER_SHOOT, 1.0f),
@@ -753,6 +785,16 @@ public final class CinderGuns {
             // Schubstock rastet nach derselben Zeit ein wie bei der Gerät 06
             .equipSound(PlayableSound.of(GunSounds.GERAET_EQUIP, 0.75f, 0.98f, 1.02f))
             .build();
+    }
+
+    public static final GunProfile PPR = ppr(PPR_MAGAZINE, 1.0, 1.0);
+
+    /** Wunsch des Nutzers: 30 Schuss, 30 % weniger Rückstoß und 25 % schnellere Kugeln als die PPR. */
+    public static final int PPR_CUTTER_MAGAZINE = 30;
+    public static final double PPR_CUTTER_RECOIL = 0.7, PPR_CUTTER_BULLET_SPEED = 1.25;
+
+    /** PPR Cutter: PPR mit längerem Lauf auf einer Schiene, Klappgriff und Holzschaft; übrige Werte, Zeiten und Sounds der PPR, der Griff rastet mit dem Klick des Schubstocks ein. */
+    public static final GunProfile PPR_CUTTER = ppr(PPR_CUTTER_MAGAZINE, PPR_CUTTER_RECOIL, PPR_CUTTER_BULLET_SPEED);
 
     /** Lercker: Wechselmagazin im Griff, wie die PPR. */
     public static final int LERCKER_MAGAZINE = 10;
@@ -768,8 +810,9 @@ public final class CinderGuns {
     public static final double LERCKER_DROP = 0.4, LERCKER_MAGAZINE_IN = 1.4, LERCKER_PULL = 1.96, LERCKER_RELEASE = 2.36;
 
     /** Lercker: kleine halbautomatische Maschinenpistole mit dem Schubstock der PPR, die glatte Kappe hinten ist der Ladehebel (tools/lercker/). */
-    public static final GunProfile LERCKER = GunProfile.builder(
-                    LERCKER_MAGAZINE,
+    private static GunProfile lercker(int magazine, double recoil, double bulletSpeed, PlayableSound equipSound) {
+        return GunProfile.builder(
+                    magazine,
                     5,
                     60,         // 3 s
                     FireMode.SEMI,
@@ -779,7 +822,8 @@ public final class CinderGuns {
                                     LERCKER_SPREAD,
                                     LERCKER_BLOWBACK,
                                     LERCKER_FIRE_DELAY,
-                                    RecoilProfile.of(25.0f, 0.33f, 1.7f, 0))
+                                    RecoilProfile.of((float) (25.0 * recoil), 0.33f, 1.7f, 0))
+                            .bulletSpeedMultiplier(bulletSpeed)
                             // Platzhalter: der echte Schuss-Sound kommt aus GunSounds (Distanz-System)
                             .gunshotSound(
                                     GunShotSoundSettings.standardShot(IronsArtificeSounds.BLACKPOWDER_REVOLVER_SHOOT, 1.0f),
@@ -795,9 +839,20 @@ public final class CinderGuns {
                     // die Kappe springt von selbst vor: Klick und Anschlag wie beim Lauf der PPR
                     new ReloadCue((float) LERCKER_RELEASE - 0.04f, PlayableSound.of(IronsArtificeSounds.COCK_HAMMER, 1.25f, 1.15f, 1.25f)),
                     new ReloadCue((float) LERCKER_RELEASE + 0.04f, PlayableSound.of(GunSounds.BOLT_CLOSE, 1.25f, 1.1f, 1.2f))))
-            // Schubstock rastet nach derselben Zeit ein wie bei der PPR
-            .equipSound(PlayableSound.of(GunSounds.GERAET_EQUIP, 0.75f, 0.98f, 1.02f))
+            .equipSound(equipSound)
             .build();
+    }
+
+    /** Schubstock rastet nach derselben Zeit ein wie bei der PPR. */
+    public static final GunProfile LERCKER = lercker(LERCKER_MAGAZINE, 1.0, 1.0, PlayableSound.of(GunSounds.GERAET_EQUIP, 0.75f, 0.98f, 1.02f));
+
+    /** Wunsch des Nutzers: Magazin doppelt so lang wie bei der Lercker. */
+    public static final int LERCKER_ELITE_MAGAZINE = 20;
+    /** Wunsch des Nutzers: halber Rückstoß und 30 % schnellere Kugeln als die Lercker. */
+    public static final double LERCKER_ELITE_RECOIL = 0.5, LERCKER_ELITE_BULLET_SPEED = 1.3;
+
+    /** Lercker Elite: Lercker mit längerem Lauf und Holzschaft; übrige Werte und Zeiten der Lercker, beim Ziehen klickt kein Schubstock. */
+    public static final GunProfile LERCKER_ELITE = lercker(LERCKER_ELITE_MAGAZINE, LERCKER_ELITE_RECOIL, LERCKER_ELITE_BULLET_SPEED, PlayableSound.of(GunSounds.BOLT_EQUIP, 0.5f, 0.95f, 1.15f));
 
     private CinderGuns() {}
 
@@ -905,4 +960,110 @@ public final class CinderGuns {
             .equipSound(PlayableSound.of(GunSounds.BOLT_EQUIP, 0.5f, 0.85f, 1.0f))
             .animationAdjusters(new ChauchatSightAdjuster())
             .build();
+
+    /** VSS: Wechselmagazin. */
+    public static final int VSS_MAGAZINE = 15;
+
+    /** Streuung wie der Black Powder Revolver, Feuerpause und Rückstoß (auch kein Zurückschieben) wie der Six-Shooter (Wünsche des Nutzers); Schaden wie LERCKER. */
+    public static final double VSS_DAMAGE = 10.0, VSS_SPREAD = 1.3, VSS_BLOWBACK = 0.0;
+    public static final int VSS_FIRE_DELAY = 3;
+
+    /** Sekunden auf der Nachlade-Animation, wie in tools/vss/GenVssAnimations.java: altes Magazin raus, neues rastet ein, Ladehebel hinten, Ladehebel springt vor. */
+    public static final double VSS_MAGAZINE_OUT = 0.5, VSS_MAGAZINE_IN = 1.5, VSS_PULL = 2.1, VSS_RELEASE = 2.36;
+
+    /** VSS: Scharfschützengewehr mit fest eingebautem Schalldämpfer und Skelettschaft, eigenes Modell und Animationen (tools/vss/). */
+    public static final GunProfile VSS = GunProfile.builder(
+                    VSS_MAGAZINE,
+                    5,
+                    60,         // 3 s
+                    FireMode.SEMI,
+                    ArmPoseKind.RIFLE,
+                    ShotComponentTemplate.builder(
+                                    VSS_DAMAGE,
+                                    VSS_SPREAD,
+                                    VSS_BLOWBACK,
+                                    VSS_FIRE_DELAY,
+                                    RecoilProfile.of(15.0f, 0.5f, 2.7f, 465))
+                            .bulletSpeedMultiplier(FLINTLOCK_BULLET_SPEED_MULTIPLIER)
+                            // Platzhalter: der echte Schuss-Sound kommt aus GunSounds (Distanz-System)
+                            .gunshotSound(
+                                    GunShotSoundSettings.standardShot(IronsArtificeSounds.CLOCKWORK_RIFLE_SHOOT, 1.0f),
+                                    GunShotSoundSettings.standardEcho(IronsArtificeSounds.BULLET_ECHO_GENERIC, 1.0f),
+                                    PlayableSound.holder(SoundEvents.DISPENSER_FAIL))
+                            // kein Mündungsfeuer, nur Rauch: wie Iron's Schalldämpfer
+                            .set(ShotComponents.MUZZLE_FLASH, () -> {
+                                MuzzleFlashSettings flash = MuzzleFlashSettings.of(MuzzleFlashType.SMALL_STAR);
+                                flash.addAirBurst(ParticleBurst.SMOKE);
+                                flash.types().clear();
+                                return flash;
+                            })
+                            .build())
+            .reloadCues(ReloadCueStack.of(
+                    new ReloadCue(0.0f, PlayableSound.of(IronsArtificeSounds.SIX_SHOOTER_HOLSTER, 1.25f, 0.75f, 0.85f)),
+                    new ReloadCue((float) VSS_MAGAZINE_OUT, PlayableSound.of(IronsArtificeSounds.CLOCKWORK_RIFLE_EJECT_MAG, 1.25f, 0.95f, 1.05f)),
+                    new ReloadCue((float) VSS_MAGAZINE_IN, PlayableSound.of(IronsArtificeSounds.CLOCKWORK_RIFLE_INSERT_MAG, 1.25f, 0.95f, 1.05f)),
+                    new ReloadCue((float) VSS_PULL - 0.08f, PlayableSound.of(GunSounds.BOLT_OPEN, 1.25f, 1.0f, 1.1f)),
+                    new ReloadCue((float) VSS_RELEASE, PlayableSound.of(GunSounds.BOLT_CLOSE, 1.25f, 1.1f, 1.2f))))
+            .equipSound(PlayableSound.of(GunSounds.BOLT_EQUIP, 0.5f, 0.95f, 1.15f))
+            .build();
+
+    /** Dolch 96: ein Ladestreifen. Werte aus der Vorlage (hunt.kamille.ovh) auf die Waffen hier umgerechnet. */
+    public static final int DOLCH_96_MAGAZINE = 10;
+
+    /** Zwischen Six-Shooter/Conversion (8; Vorlage 74 und 104) und Black Powder Revolver (10; Vorlage 107); Vorlage: 97. */
+    public static final double DOLCH_96_DAMAGE = 9.0;
+
+    /** Vorlage: 35, mehr als Conversion (30; hier 1.2). */
+    public static final double DOLCH_96_SPREAD = 1.5;
+
+    /** 0,4 s zwischen zwei Schüssen wie in der Vorlage. */
+    public static final int DOLCH_96_FIRE_DELAY = 8;
+
+    /** Vorlage: 440 m/s, etwas schneller als die Vetterli (410; hier 1.0). */
+    public static final double DOLCH_96_BULLET_SPEED_MULTIPLIER = 1.05;
+
+    /**
+     * Dolch 96: halbautomatische Pistole mit eigenem Modell und Animationen (tools/dolch_96/), im Spiel nur „Dolch“. Rückstoß wie der Six-Shooter (Wunsch des Nutzers).
+     * Leer: Ladestreifen mit allen zehn, 2,6 s. Sonst einzeln, 1,3 s + 0,4 s pro Patrone (DolchReload).
+     */
+    public static final GunProfile DOLCH_96 = GunProfile.builder(
+                    DOLCH_96_MAGAZINE,
+                    5,
+                    DolchReload.TIMELINE_TICKS,
+                    FireMode.SEMI,
+                    ArmPoseKind.PISTOL,
+                    ShotComponentTemplate.builder(
+                                    DOLCH_96_DAMAGE,
+                                    DOLCH_96_SPREAD,
+                                    0.0,
+                                    DOLCH_96_FIRE_DELAY,
+                                    RecoilProfile.of(15.0f, 0.5f, 2.7f, 465))
+                            .bulletSpeedMultiplier(DOLCH_96_BULLET_SPEED_MULTIPLIER)
+                            // Platzhalter: der echte Schuss-Sound kommt aus GunSounds (Distanz-System)
+                            .gunshotSound(
+                                    GunShotSoundSettings.standardShot(IronsArtificeSounds.BLACKPOWDER_REVOLVER_SHOOT, 1.0f),
+                                    GunShotSoundSettings.standardEcho(IronsArtificeSounds.BULLET_ECHO_GENERIC_PISTOL, 0.9f),
+                                    PlayableSound.holder(SoundEvents.DISPENSER_FAIL))
+                            .muzzleFlash(MuzzleFlashType.LARGE)
+                            .build())
+            .topLoadConfig(DolchReload.SINGLES)
+            .reloadCues(dolchCues())
+            .equipSound(Guns.BLACKPOWDER_REVOLVER.equipSound())
+            .occupancy(GunState.RELOAD, HandOccupancy.BOTH)
+            .animationAdjusters(new DolchClipAdjuster())
+            .build();
+
+    private static ReloadCueStack dolchCues() {
+        List<ReloadCue> cues = new ArrayList<>();
+        cues.add(new ReloadCue(0.0f, PlayableSound.of(IronsArtificeSounds.SIX_SHOOTER_HOLSTER, 1.25f, 0.95f, 1.05f)));
+        cues.add(new ReloadCue(0.42f, PlayableSound.of(GunSounds.BOLT_OPEN, 1.25f, 1.1f, 1.2f)));
+        // Ladestreifen ansetzen, alle zehn hineindrücken
+        cues.add(new ReloadCue(1.1f, PlayableSound.of(GunSounds.CLIP_SEAT, 1.25f, 1.05f, 1.15f)));
+        cues.add(new ReloadCue(1.28f, PlayableSound.of(IronsArtificeSounds.CLOCKWORK_RIFLE_INSERT_MAG, 1.25f, 1.1f, 1.2f)));
+        for (double start = DolchReload.CLIP_END; start < DolchReload.CLOSE - 0.001; start += DolchReload.ROUND) {
+            cues.add(new ReloadCue((float) (start + 0.18), PlayableSound.of(IronsArtificeSounds.ARQUEBUS_LOAD, 1.25f, 1.15f, 1.3f)));
+        }
+        cues.add(new ReloadCue((float) DolchReload.CLOSE + 0.1f, PlayableSound.of(GunSounds.BOLT_CLOSE, 1.25f, 1.1f, 1.2f)));
+        return ReloadCueStack.of(cues.toArray(new ReloadCue[0]));
+    }
 }

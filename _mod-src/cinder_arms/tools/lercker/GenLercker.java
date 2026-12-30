@@ -13,6 +13,9 @@ import javax.imageio.ImageIO;
  * up/down: the same string direction, rows from the right to the left side of the gun;
  * front/back: strings run from the right to the left side, rows from top to bottom. Faces without paint do not exist.
  *
+ * Second gun, Lercker Elite (ELITE): barrel LONGER units longer with the same muzzle, foregrip further in front, fixed walnut butt instead of
+ * the sliding stock, magazine twice as long.
+ *
  * Moving bones: cap (smooth rear cap = charging handle, z +STROKE = pulled back, STROKE is in GenLerckerAnimations), bolt (small slide in
  * the slot on the right, runs back with every shot), magazine (inside the grip), stock (z STOCK_IN = pushed in).
  */
@@ -91,15 +94,30 @@ public class GenLercker {
 
     record Bone(String name, String parent, double[] pivot, double[] rot, List<Cube> cubes) {}
     static final List<Bone> BONES = new ArrayList<>();
-    static void bone(String n, String parent, double[] piv, double[] rot, Cube... c) { BONES.add(new Bone(n, parent, piv, rot, List.of(c))); }
+    static void bone(String n, String parent, double[] piv, double[] rot, Cube... c) { BONES.add(new Bone(n, parent, piv, rot, List.of(all((Object[]) c)))); }
     static double[] v(double a, double b, double c) { return new double[]{a,b,c}; }
     static Cube[] all(Object... parts) {
         List<Cube> l = new ArrayList<>();
-        for (Object o : parts) if (o instanceof Cube c) l.add(c); else for (Cube c : (Cube[]) o) l.add(c);
+        for (Object o : parts) if (o == null) continue; else if (o instanceof Cube c) l.add(c); else for (Cube c : (Cube[]) o) l.add(c);
         return l.toArray(new Cube[0]);
     }
 
     static final double BORE = 1.75, D = 2, GRIP_TILT = 8, FORE_TILT = 33;
+    static boolean ELITE;
+    /** Elite: everything at the muzzle / the foregrip moves forward by this much. */
+    static double front() { return ELITE ? -4 : 0; }
+    static double foregrip() { return ELITE ? -3.4 : 0; }
+    /** Elite: four more pixels for the longer tube. */
+    static String ext(String s) {
+        if (!ELITE) return s;
+        StringJoiner j = new StringJoiner("/");
+        for (String r : s.split("/")) j.add(r.substring(0, 6) + r.substring(2, 6) + r.substring(6));
+        return j.toString();
+    }
+    static Cube[] move(double dz, Cube... c) {
+        for (Cube q : c) { q.o[2] += dz; if (q.pivot != null) q.pivot[2] += dz; }
+        return c;
+    }
     /** The stock is the one of the PPR, only further in front. */
     static final double STOCK = -2.8;
 
@@ -120,21 +138,22 @@ public class GenLercker {
 
         // strings of the tube: 18 pixels from z -13.3 to 4.55; milled flats on both sides, ejection port at the upper left
         String flat = "332555555533325533/222444444422224422", flatLeft = "332555555533325533/222444444422224422";
+        double f = front(), h = foregrip();
         bone("gun", "root", v(0, 1.5, 1), null, all(
             // ---- long round tube with two milled flats on each side ----
-            oct(D, -13.3, 4.55, "3", "1", "334333333343333333", "4454444444440x4444", flatLeft, "112111111211111211", "111111111111111111", "112111111211111211", flat, "445444444544444544"),
+            oct(D, -13.3 + f, 4.55, "3", "1", ext("334333333343333333"), ext("4454444444440x4444"), ext(flatLeft), ext("112111111211111211"), ext("111111111111111111"), ext("112111111211111211"), ext(flat), ext("445444444544444544")),
             // knurled ring in front of the cap
             oct(D + 0.08, 4.55, 5.45, "3", "1", knurl('5', '3'), knurl('6', '3'), knurl('5', '2'), knurl('4', '1'), knurl('3', '1'), knurl('4', '1'), knurl('5', '2'), knurl('6', '3')),
             // smooth ring in front, then the ribbed barrel nut; the muzzle hardly sticks out
-            oct(D + 0.08, -14.15, -13.3, "4", "3", "4", "5", "4", "3", "2", "3", "4", "5"),
-            oct(D - 0.08, -14.9, -14.15, "3", null, "5/2/5/2", "6/2/6/2", "5/1/5/1", "4/1/4/1", "3/1/3/1", "4/1/4/1", "5/1/5/1", "6/2/6/2"),
-            tube(BORE, 0.85, -15.15, -14.85, "4", "2").p("N", "0"),
+            oct(D + 0.08, -14.15 + f, -13.3 + f, "4", "3", "4", "5", "4", "3", "2", "3", "4", "5"),
+            oct(D - 0.08, -14.9 + f, -14.15 + f, "3", null, "5/2/5/2", "6/2/6/2", "5/1/5/1", "4/1/4/1", "3/1/3/1", "4/1/4/1", "5/1/5/1", "6/2/6/2"),
+            tube(BORE, 0.85, -15.15 + f, -14.85 + f, "4", "2").p("N", "0"),
             // small sights, flat
             flat2(0, 2.7, 3.35, 3.65, 4.1, "5", "4"),
-            flat2(0, 2.75, 3.15, -13.95, -13.55, "6"),
+            flat2(0, 2.75, 3.15, -13.95 + f, -13.55 + f, "6"),
 
             // ---- frame below the tube: flat and angular, houses the rail of the stock behind the grip ----
-            mid(1.5, -0.95, 1.05, -11, -1.9).p("EW", "44544444", "33433343").p("U", "4").p("D", "21221221"),
+            mid(1.5, -0.95, 1.05, -11 + h, -1.9).p("EW", ELITE ? "44544454444" : "44544444", ELITE ? "33433343343" : "33433343").p("U", "4").p("D", "21221221"),
             mid(1.5, -0.88, 0.95, 0.4, 4.65).p("EW", "4344", "3323").p("U", "4").p("D", "2122").p("S", "3"),
             // long slot right below the tube
             box(-0.77, -0.7, 0.72, 1.04, -10.2, -3.5).p("E", "000000").p("D", "2"),
@@ -145,8 +164,8 @@ public class GenLercker {
 
             // ---- trigger (ivory, open to the front) and the band that runs from the grip to the foregrip, flat ----
             new Cube(-0.001, -2.6, -3.55, 0.001, -0.9, -2.5).p("EW", "ww.", ".ww", ".ww", ".wv", "wv."),
-            strap(-2.2, -2.8, -5.3, -2.85, 0.5), strap(-5.15, -2.8, -7.7, -4.15, 0.6),
-            mid(0.9, -3.4, -0.8, -9.4, -7.35).p("EW", "34", "34", "33", "43").p("S", "4", "5", "4", "4").p("D", "2"),
+            strap(-2.2, -2.8, -5.3 + h, -2.85, 0.5), strap(-5.15 + h, -2.8, -7.7 + h, -4.15, 0.6),
+            mid(0.9, -3.4, -0.8, -9.4 + h, -7.35 + h).p("EW", "34", "34", "33", "43").p("S", "4", "5", "4", "4").p("D", "2"),
 
             // ---- pistol grip: smooth wooden head with a round nose, checkered below, steel strap behind and in front ----
             mid(2.3, -0.2, 1.1, -2.75, 1.3).p("EW", "cdec", "bcdb").p("N", "c").p("S", "c", "b").p("U", "d").p("D", "a"),
@@ -157,15 +176,18 @@ public class GenLercker {
             grip(mid(1, -6.4, -2.6, -2.85, -2.4)).p("EW", "3", "4", "3", "4").p("N", "4", "4", "5", "4").p("U", "4").p("D", "2"),
 
             // ---- foregrip: slanted walnut with four finger grooves in front, two screws, steel edge behind ----
-            mid(1.9, -0.6, 0.95, -13.15, -10.8).p("EW", "dcb", "edc").p("N", "e", "d").p("S", "b").p("U", "c").p("D", "b"),
-            fore(mid(1.9, -6.3, 0, -12.6, -10.75)).p("EW", "dcb", "ded", "edc", "ded", "dcd", "ded", "dec", "cdb").p("N", "d").p("S", "b").p("D", "a", "a", "a"),
-            fore(mid(1.96, -2.3, -1.8, -11.9, -11.4)).p("EW", "6"), fore(mid(1.96, -5.1, -4.6, -11.9, -11.4)).p("EW", "6"),
-            finger(-1.5), finger(-3.05), finger(-4.6), finger(-6.15),
-            fore(mid(1.3, -6.2, -1.2, -10.8, -10.3)).p("EW", "4", "3", "4", "4", "3").p("S", "4", "3", "4").p("D", "2"),
+            move(h, all(
+                mid(1.9, -0.6, 0.95, -13.15, -10.8).p("EW", "dcb", "edc").p("N", "e", "d").p("S", "b").p("U", "c").p("D", "b"),
+                fore(mid(1.9, -6.3, 0, -12.6, -10.75)).p("EW", "dcb", "ded", "edc", "ded", "dcd", "ded", "dec", "cdb").p("N", "d").p("S", "b").p("D", "a", "a", "a"),
+                fore(mid(1.96, -2.3, -1.8, -11.9, -11.4)).p("EW", "6"), fore(mid(1.96, -5.1, -4.6, -11.9, -11.4)).p("EW", "6"),
+                finger(-1.5), finger(-3.05), finger(-4.6), finger(-6.15),
+                fore(mid(1.3, -6.2, -1.2, -10.8, -10.3)).p("EW", "4", "3", "4", "4", "3").p("S", "4", "3", "4").p("D", "2"))),
 
             // ---- folding lever in front, flat, on a small bracket below the ring ----
-            mid(0.8, 0.25, 0.8, -14.1, -13.1).p("EW", "43").p("N", "4").p("D", "2").p("S", "2"),
-            new Cube(-0.001, -3.5, -13.9, 0.001, 0.45, -13).rot(0, 0.3, -13.4, -8, 0, 0).p("EW", ".44", ".44", ".44", "344", "34.", "33.")));
+            move(f, all(
+                mid(0.8, 0.25, 0.8, -14.1, -13.1).p("EW", "43").p("N", "4").p("D", "2").p("S", "2"),
+                new Cube(-0.001, -3.5, -13.9, 0.001, 0.45, -13).rot(0, 0.3, -13.4, -8, 0, 0).p("EW", ".44", ".44", ".44", "344", "34.", "33."))),
+            ELITE ? butt() : new Cube[0]));
 
         // ---- charging handle: the smooth cap, its thinner inner tube stays inside the gun when it is pulled back ----
         bone("cap", "gun", v(0, BORE, 6.6), null, all(
@@ -178,17 +200,20 @@ public class GenLercker {
             box(-1.2, -0.72, 0.5, 1.3, -10.25, -9.85).p("E", "7", "6").p("U", "7").p("D", "3").p("N", "5").p("S", "4"));
 
         // its lug sits below the barrel nut, in front of the folding lever
-        bone("attachment_bayonet", "gun", v(0, 0.45, -15.2), null);
-        bone("attachment_muzzle", "gun", v(0, BORE, -14.6), null);
+        bone("attachment_bayonet", "gun", v(0, 0.45, -15.2 + front()), null);
+        bone("attachment_muzzle", "gun", v(0, BORE, -14.6 + front()), null);
 
         // ---- magazine inside the grip, only its floor plate shows; the bone has the tilt of the grip ----
         bone("magazine", "gun", v(0, -0.4, -1), v(GRIP_TILT, 0, 0),
             mid(1.3, -6.5, -0.4, -2.1, 0.3).p("EW", "454", "343", "343", "353", "343", "333").p("N", "4").p("S", "3").p("U", "zzy").p("D", "2"),
-            mid(1.9, -6.95, -6.5, -2.9, 1).p("EW", "5465").p("U", "4").p("D", "3").p("N", "5").p("S", "4"));
+            // Elite: as much again below the grip, with a pressed rib on both sides
+            ELITE ? mid(1.7, -6.5 - EXTRA, -6.1, -2.6, 0.75).p("EW", "3443", "4554", "3443", "4543", "3443", "3543", "3443").p("N", "5", "4", "4", "5", "4", "4", "4").p("S", "4", "3", "3", "4", "3", "3", "3") : null,
+            ELITE ? mid(1.84, -5.8 - EXTRA, -7.2, -1.35, -0.5).p("EW", "5", "4", "5", "4", "5").p("NS", "4").p("U", "6").p("D", "2") : null,
+            mid(1.9, -6.95 - (ELITE ? EXTRA : 0), -6.5 - (ELITE ? EXTRA : 0), -2.9, 1).p("EW", "5465").p("U", "4").p("D", "3").p("N", "5").p("S", "4"));
 
         // ---- stock of the PPR: flat rail, slides into the frame; steel holder with a second wooden grip ----
         double s = STOCK;
-        bone("stock", "gun", v(0, -0.3, 17 + s), null,
+        if (!ELITE) bone("stock", "gun", v(0, -0.3, 17 + s), null,
             mid(0.8, -0.72, 0.12, 6.7 + s, 17 + s).p("EW", "CCDDCCDCDC").p("U", "DDEDDEDDDE").p("D", "A").p("N", "B"),
             mid(1.7, -1.4, 0.95, 16.9 + s, 19.2 + s).p("EW", "43", "34", "33").p("U", "44").p("D", "2").p("N", "5", "4", "3").p("S", "4", "3", "3"),
             mid(1.6, 0.9, 1.55, 17.05 + s, 19.1 + s).p("EW", "de").p("U", "ed").p("NS", "c"),
@@ -196,6 +221,23 @@ public class GenLercker {
 
         // on the tube, 40 degrees to the left around the bore axis like on the other guns
         bone("attachment_optic", "gun", v(0.64, 2.52, 0.6), v(0, 0, 40));
+    }
+    /** Elite: how much longer the magazine is, exactly the length of the normal one. */
+    static final double EXTRA = 6.1;
+    /** Elite: walnut butt. It starts at the end of the frame and stays below the cap, which still has to run back 3 units above it. */
+    static Cube[] butt() {
+        double tilt = -5;
+        return all(
+            // steel collar at the frame, slim wrist with a screw
+            mid(1.7, -1.15, 0.6, 4.3, 5.1).p("EW", "5", "3").p("U", "5").p("D", "2").p("S", "4").p("N", "3"),
+            beam(1.75, 1.75, 4.9, 0.5, 11.2, 0.1).p("EW", "dedeed", "c5ddcd").p("U", "eddeed").p("D", "bbcbbb").p("S", "c"),
+            // the comb steps up behind the reach of the cap, belly line down to the toe
+            beam(1.9, 2.6, 10.9, 0.85, 17.6, 0.2).p("EW", "deeffee", "ddeeefe", "cddeedd").p("U", "eddeeed").p("D", "b").p("N", "e", "d", "c").p("S", "c"),
+            under(1.86, 1.7, 7.4, -1.45, 16.8, -4.8).p("EW", "cdddeeeeede", "bccdddeeddd", "bbcccddcccc").p("D", "bbcccbbbccb").p("NS", "c", "b"),
+            mid(1.88, -4.75, -3, 16.1, 17.45).p("EW", "ed", "dc").p("D", "b").p("NS", "b"),
+            mid(1.82, -3.2, -0.6, 12.6, 17.4).p("EW", "deefe", "ddeed", "dedde").p("NS", "c").p("UD", "c"),
+            // steel butt plate
+            mid(2, -5.15, 0.35, 17.35, 17.95).rot(0, 0.35, 17.35, tilt, 0, 0).p("EW", "5", "4", "4", "3", "3").p("U", "6").p("D", "2").p("N", "4").p("S", "56", "45", "45", "54", "44"));
     }
     /** Flat side view at x, corners instead of rows. */
     static Cube flat2(double x, double y0, double y1, double z0, double z1, String... rows) { return new Cube(x - 0.25, y0, z0, x + 0.25, y1, z1).p("EW", rows).p("NS", "5").p("U", "6"); }
@@ -206,7 +248,10 @@ public class GenLercker {
     static Cube nose(double a) { return mid(2.3, 0.04, 0.74, -3.6, -1.9).rot(0, 0.39, -2.75, a, 0, 0).p("EW", "d").p("UDNS", "c"); }
     static Cube finger(double y) { return fore(mid(1.7, y, y + 1.05, -12.95, -12.5)).p("EW", "e").p("N", "e").p("U", "d").p("D", "b"); }
 
-    public static void main(String[] a) throws Exception { model(); write(a[0], "lercker"); }
+    public static void main(String[] a) throws Exception {
+        model(); write(a[0], "lercker");
+        ELITE = true; model(); write(a[0], "lercker_elite");
+    }
     static void write(String dir, String name) throws Exception {
         // every painted face gets a rectangle, equal ones share it; tallest first
         Map<String, BufferedImage> img = new LinkedHashMap<>();

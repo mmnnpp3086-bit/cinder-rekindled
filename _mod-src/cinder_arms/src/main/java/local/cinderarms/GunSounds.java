@@ -68,7 +68,7 @@ public final class GunSounds {
     /** Avtomat: eine Aufnahme enthält die ganze Dreier-Salve; _x2 und _x1 sind die letzten zwei Schüsse bzw. der letzte. */
     private static final String AVTOMAT = "avtomat";
 
-    /** Waffe -> {normaler Satz, Schalldämpfer-Satz oder null} (Dateien unter assets/cinder_arms/sounds/gun/). */
+    /** Waffe -> {normaler Satz oder null = immer schallgedämpft, Schalldämpfer-Satz oder null} (Dateien unter assets/cinder_arms/sounds/gun/). */
     static final Map<String, String[]> SETS = new HashMap<>();
     static {
         SETS.put("irons_artifice:flintlock", new String[]{"sparks_pistol", "sparks_pistol_silencer"});
@@ -92,6 +92,8 @@ public final class GunSounds {
         SETS.put("cinder_arms:romero", new String[]{"alamo", "krag_silencer"});
         SETS.put("cinder_arms:conversion", new String[]{"conversion", "nagant_m1895_silencer"});
         SETS.put("cinder_arms:conversion_chain", new String[]{"conversion", "nagant_m1895_silencer"});
+        SETS.put("cinder_arms:uppercut", new String[]{"uppercut", "sparks_pistol_silencer"}); // Schalldämpfer wie die Dolch
+        SETS.put("cinder_arms:chaincut", new String[]{"uppercut", "sparks_pistol_silencer"});
         SETS.put("cinder_arms:gallup", new String[]{"homestead_78", "krag_silencer"});
         SETS.put("cinder_arms:falli", new String[]{"lemat", "frontier_73c_silencer"});
         SETS.put("cinder_arms:geraet_06", new String[]{GERAET, GERAET_SILENCER});
@@ -99,7 +101,11 @@ public final class GunSounds {
         SETS.put("cinder_arms:berthier_chauchat", new String[]{"berthier_1892", "sparks_silencer"});
         SETS.put("cinder_arms:chauchat", new String[]{"berthier_1892", "sparks_silencer"});
         SETS.put("cinder_arms:ppr", new String[]{"bornheim_no_3", "bornheim_no_3_silencer"}); // wie der Six-Shooter
+        SETS.put("cinder_arms:ppr_cutter", SETS.get("cinder_arms:ppr"));
         SETS.put("cinder_arms:lercker", new String[]{"scottfield", "maynard_sniper_silencer"}); // wie der Black Powder Revolver
+        SETS.put("cinder_arms:lercker_elite", SETS.get("cinder_arms:lercker"));
+        SETS.put("cinder_arms:vss", new String[]{null, "carbine_1865_silencer"}); // immer wie die Arquebus mit Schalldämpfer
+        SETS.put("cinder_arms:dolch_96", new String[]{"dolch_96", "sparks_pistol_silencer"});
         SETS.put("epiaa:bolt_action_rifle", new String[]{"krag", "krag_silencer"});
         SETS.put("epiaa:sawn_off", new String[]{"homestead_78", "krag_silencer"});
     }
@@ -126,7 +132,7 @@ public final class GunSounds {
     public static final Holder<SoundEvent> CHARGE_RELEASE_REVERB = reg("geraet_06.release_reverb");
     static {
         for (String[] set : SETS.values()) {
-            registerSet(set[0], tiers(set[0]));
+            if (set[0] != null) registerSet(set[0], tiers(set[0]));
             if (set[1] != null) registerSet(set[1], SILENCER_TIERS);
         }
         registerSet(AVTOMAT + "_x2", NORMAL_TIERS);
@@ -213,7 +219,7 @@ public final class GunSounds {
         // Der Sound des ersten Schusses enthält schon die ganze Salve.
         if (AvtomatBurst.isFollowUp(shooter)) return;
 
-        boolean silenced = set[1] != null && hasSuppressor(stack);
+        boolean silenced = set[0] == null || set[1] != null && hasSuppressor(stack);
         String base = silenced ? set[1] : set[0];
         if (AVTOMAT.equals(base)) {
             int shots = event.getShotProfile().magazineContents().count();
@@ -353,7 +359,7 @@ public final class GunSounds {
             src.sendFailure(net.minecraft.network.chat.Component.literal("Keine Waffe mit Distanzsounds in der Hand (" + id + ")"));
             return 0;
         }
-        silenced &= set[1] != null;
+        silenced = set[0] == null || silenced && set[1] != null;
         String base = silenced ? set[1] : set[0];
         int[] tiers = silenced ? SILENCER_TIERS : tiers(set[0]);
         Vec3 origin = player.getEyePosition().add(player.getLookAngle().scale(Math.max(dist, 0.01)));

@@ -5,6 +5,7 @@ import io.redspace.irons_artifice.menu.GunContainer;
 import io.redspace.irons_artifice.modifier.ModifierItem;
 import io.redspace.irons_artifice.modifier.modifiers.SuppressorAttachmentModifier;
 import local.cinderarms.AvtomatReload;
+import local.cinderarms.CinderArms;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -22,11 +23,11 @@ public abstract class GunContainerMixin {
     private static final TagKey<Item> cinder_arms$EXCLUSIVE_AIM_MODIFIERS =
             TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("cinder_arms", "exclusive_aim_modifiers"));
 
-    /** Auf den Avtomat passt kein Schalldämpfer. */
+    /** Auf den Avtomat passt kein Schalldämpfer, die VSS hat ihn schon eingebaut. */
     @ModifyReturnValue(method = "canPlaceItem", at = @At("RETURN"))
     private boolean cinder_arms$noSuppressorOnAvtomat(boolean allowed, int slot, ItemStack modifier) {
         return allowed && !(modifier.getItem() instanceof ModifierItem item && item.getModifier() instanceof SuppressorAttachmentModifier
-                && AvtomatReload.isAvtomat(((GunContainer) (Object) this).getGunStack()));
+                && (AvtomatReload.isAvtomat(((GunContainer) (Object) this).getGunStack()) || ((GunContainer) (Object) this).getGunStack().is(CinderArms.VSS.get())));
     }
 
     /** Höchstens einer aus Ember Sight, Scope und Grip-Hold Stabilization; im selben Slot tauschen geht. */

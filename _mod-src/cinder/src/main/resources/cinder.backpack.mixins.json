@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "minVersion": "0.8.5",
+  "package": "local.cinderbackpack",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "BackpackHandsMixin",
+    "SpatialScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

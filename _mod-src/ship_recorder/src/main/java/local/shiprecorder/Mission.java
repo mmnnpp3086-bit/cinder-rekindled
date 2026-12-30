@@ -27,11 +27,15 @@ import org.joml.Vector3d;
  *
  * @param ship the ship that flies it
  * @param shakeSpeed blocks per second from which on the vibration is full, 0 to take it from the top speed
+ * @param scroll whether the Special Order Scroll may call it
  * @param squad how many rope down from every winch
+ * @param squadInterval ticks between two of them
  */
-record Mission(String name, UUID ship, String dimension, double shake, double shakeSpeed, int squad, List<Guard> guards, List<Point> points) {
+record Mission(String name, UUID ship, String dimension, double shake, double shakeSpeed, boolean scroll, int squad, int squadInterval, List<Guard> guards, List<Point> points) {
     /** Part of the usual lean into curves; the given angles already have some of it. */
     private static final double LEAN = 0.5;
+    /** Usual ticks between two of the squad on one rope, so that four of them are down within ten seconds from 50 blocks up. */
+    private static final int TICKS_BETWEEN = 18;
     private static final int SAMPLES_PER_LEG = 200;
     private static final Set<String> ACTIONS = Set.of("guards", "alarm", "drop", "wait_for_squad", "remove_guards");
 
@@ -39,8 +43,9 @@ record Mission(String name, UUID ship, String dimension, double shake, double sh
     record Guard(BlockPos floorA, BlockPos floorB, Vec3 look) {
     }
 
-    /** @param speed blocks per second here; @param seconds how long the way to here takes, 0 to let the speeds decide */
-    record Point(String name, Vector3d position, double yaw, double pitch, double roll, double speed, double seconds, Set<String> actions) {
+    /** @param speed blocks per second here; @param seconds how long the way to here takes, 0 to let the speeds decide;
+     * @param shake part of the usual vibration on the way to here */
+    record Point(String name, Vector3d position, double yaw, double pitch, double roll, double speed, double seconds, double shake, Set<String> actions) {
     }
 
     /** The poses for every tick, and the tick at which each point is reached. */
@@ -84,14 +89,16 @@ record Mission(String name, UUID ship, String dimension, double shake, double sh
             }
             points.add(new Point(GsonHelper.getAsString(p, "name", ""), new Vector3d(pos.get(0).getAsDouble(), pos.get(1).getAsDouble(), pos.get(2).getAsDouble()),
                 GsonHelper.getAsDouble(p, "yaw"), GsonHelper.getAsDouble(p, "pitch", 0.0), GsonHelper.getAsDouble(p, "roll", 0.0),
-                Math.max(0.5, GsonHelper.getAsDouble(p, "speed")), GsonHelper.getAsDouble(p, "seconds", 0.0), actions));
+                Math.max(0.5, GsonHelper.getAsDouble(p, "speed")), GsonHelper.getAsDouble(p, "seconds", 0.0),
+                GsonHelper.getAsDouble(p, "shake", 1.0), actions));
         }
         if (points.size() < 2) {
             throw new IllegalArgumentException("at least two points are needed");
         }
         return new Mission(name, UUID.fromString(GsonHelper.getAsString(json, "ship")), GsonHelper.getAsString(json, "dimension", "minecraft:overworld"),
-            GsonHelper.getAsDouble(json, "shake", 1.0), GsonHelper.getAsDouble(json, "shake_speed", 0.0),
-            Mth.clamp(GsonHelper.getAsInt(json, "squad", 4), 1, RappelWinchBlockEntity.MAX_SQUAD), guards, points);
+            GsonHelper.getAsDouble(json, "shake", 1.0), GsonHelper.getAsDouble(json, "shake_speed", 0.0), GsonHelper.getAsBoolean(json, "scroll", true),
+            Mth.clamp(GsonHelper.getAsInt(json, "squad", 4), 1, RappelWinchBlockEntity.MAX_SQUAD),
+            Math.max(1, GsonHelper.getAsInt(json, "squad_interval", TICKS_BETWEEN)), guards, points);
     }
 
     private static BlockPos block(JsonElement element) {

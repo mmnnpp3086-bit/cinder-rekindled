@@ -137,6 +137,9 @@ final class Playback {
         }
         Route.Stop stop = currentStop();
         double fast = stop != null || shakeSpeed < 1.0E-6 ? 0.0 : Math.min(1.0, route.speed(time) * pace / shakeSpeed);
+        if (run != null) {
+            fast *= run.shake();
+        }
         vibration += (Math.max(SHAKE_HOVER, fast) - vibration) * SHAKE_CHANGE;
         if (stop == null) {
             return;

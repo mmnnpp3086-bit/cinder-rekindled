@@ -44,6 +44,9 @@ public final class CinderRegistry {
     public static final DeferredHolder<MobEffect, MobEffect> RAID =
             EFFECTS.register("raid", () -> new MobEffect(MobEffectCategory.BENEFICIAL, 0x8B1A1A) {});
 
+    /** AI-2: heals until full health or damage */
+    public static final DeferredHolder<MobEffect, Ai2Effect> FIRST_AID = EFFECTS.register("first_aid", Ai2Effect::new);
+
     public static final DeferredRegister.DataComponents DATA_COMPONENTS =
             DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, Cinder.MOD_ID);
 
@@ -66,6 +69,16 @@ public final class CinderRegistry {
     public static final DeferredItem<GasMaskFilterItem> GAS_MASK_FILTER =
             ITEMS.register("gas_mask_filter", () -> new GasMaskFilterItem(new Item.Properties().stacksTo(16)));
 
+    public static final DeferredItem<Ai2Item> AI2_ORANGE =
+            ITEMS.register("ai2_orange", () -> new Ai2Item(0, new Item.Properties().stacksTo(16)));
+    public static final DeferredItem<Ai2Item> AI2_BLUE =
+            ITEMS.register("ai2_blue", () -> new Ai2Item(1, new Item.Properties().stacksTo(16)));
+    /** open, take the syringe, inject, close, throw away, land */
+    public static final java.util.List<DeferredHolder<net.minecraft.sounds.SoundEvent, net.minecraft.sounds.SoundEvent>> AI2_SOUNDS =
+            java.util.stream.Stream.of("open", "take", "inject", "close", "throw", "land").map(name -> SOUNDS.register("item.ai2." + name,
+                    () -> net.minecraft.sounds.SoundEvent.createVariableRangeEvent(
+                            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Cinder.MOD_ID, "item.ai2." + name)))).toList();
+
     /** Bundle for No Man's Land bandages, null without that mod ({@link MedkitItem} extends its BandageItem). */
     public static final DeferredItem<Item> MEDKIT = net.neoforged.fml.ModList.get().isLoaded("nomansland")
             ? ITEMS.register("medkit", () -> MedkitItem.create()) : null;
@@ -78,6 +91,15 @@ public final class CinderRegistry {
 
     public static final DeferredItem<WalletItem> WALLET =
             ITEMS.register("wallet", () -> new WalletItem(new Item.Properties().stacksTo(1)));
+
+    /** The keys in a {@link KeytoolItem} (missing = none). */
+    public static final DeferredHolder<net.minecraft.core.component.DataComponentType<?>, net.minecraft.core.component.DataComponentType<KeytoolItem.Keys>> KEYTOOL_KEYS =
+            DATA_COMPONENTS.registerComponentType("keytool_keys", b -> b
+                    .persistent(KeytoolItem.Keys.CODEC)
+                    .networkSynchronized(KeytoolItem.Keys.STREAM_CODEC));
+
+    public static final DeferredItem<KeytoolItem> KEYTOOL =
+            ITEMS.register("keytool", () -> new KeytoolItem(new Item.Properties().stacksTo(1)));
 
     public static final DeferredItem<WeaponCrateItem> WEAPON_CRATE =
             ITEMS.register("weapon_crate", () -> new WeaponCrateItem(new Item.Properties().stacksTo(1)));
@@ -227,6 +249,24 @@ public final class CinderRegistry {
                     .<CommandantFlareEntity>of(CommandantFlareEntity::new, net.minecraft.world.entity.MobCategory.MISC)
                     .sized(0.4f, 0.4f).fireImmune().clientTrackingRange(32).updateInterval(20).build("commandant_flare"));
 
+    // ---- Musketeer, pillager with bayoneted musket and iron sword
+
+    /** The far one is heard 100 blocks away, the other only adds the direct sound close by. */
+    public static final DeferredHolder<net.minecraft.sounds.SoundEvent, net.minecraft.sounds.SoundEvent>
+            MUSKETEER_WHISTLE = musketeerSound("whistle", 48), MUSKETEER_WHISTLE_FAR = musketeerSound("whistle_far", 100);
+
+    private static DeferredHolder<net.minecraft.sounds.SoundEvent, net.minecraft.sounds.SoundEvent> musketeerSound(String name, float range) {
+        return SOUNDS.register("entity.musketeer." + name, () -> net.minecraft.sounds.SoundEvent.createFixedRangeEvent(
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Cinder.MOD_ID, "entity.musketeer." + name), range));
+    }
+
+    public static final DeferredHolder<net.minecraft.world.entity.EntityType<?>, net.minecraft.world.entity.EntityType<MusketeerEntity>> MUSKETEER =
+            ENTITY_TYPES.register("musketeer", () -> net.minecraft.world.entity.EntityType.Builder
+                    .of(MusketeerEntity::new, net.minecraft.world.entity.MobCategory.MONSTER)
+                    .sized(0.6f, 1.95f).eyeHeight(1.62f).clientTrackingRange(10).build("musketeer"));
+    public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> MUSKETEER_EGG =
+            ITEMS.register("musketeer_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(MUSKETEER, 0x5E6468, 0x7A5232, new Item.Properties()));
+
     // ---- Slithering Trader, pack snail on a slime trail
 
     public static final DeferredBlock<SlimeTrailBlock> SLIME_TRAIL = BLOCKS.register("slime_trail",
@@ -372,7 +412,10 @@ public final class CinderRegistry {
                     out.accept(GAS_MASK.get());
                     out.accept(GAS_MASK_FILTER.get());
                     if (MEDKIT != null) out.accept(MEDKIT.get());
+                    out.accept(AI2_ORANGE.get());
+                    out.accept(AI2_BLUE.get());
                     out.accept(WALLET.get());
+                    out.accept(KEYTOOL.get());
                     out.accept(WEAPON_CRATE.get());
                     out.accept(LockedWeaponCrateItem.cursed(LOCKED_WEAPON_CRATE.get(), params.holders()));
                     out.accept(BANNER_STONE.get());
@@ -386,6 +429,7 @@ public final class CinderRegistry {
                     out.accept(TALLBOY_CARRIER_EGG.get());
                     out.accept(SPECILLAGER_EGG.get());
                     out.accept(COMMANDANT_EGG.get());
+                    out.accept(MUSKETEER_EGG.get());
                     out.accept(SLITHERING_TRADER_EGG.get());
                     out.accept(SLIME_TRAIL.get());
                     out.accept(ORNITHOPTER_SOUND.get());

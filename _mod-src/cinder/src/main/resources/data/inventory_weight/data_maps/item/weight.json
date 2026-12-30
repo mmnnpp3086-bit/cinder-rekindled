@@ -4,6 +4,10 @@
       "weight": 4.0,
       "extra_capacity": 0.0
     },
+    "cinder:keytool": {
+      "weight": 4.0,
+      "extra_capacity": 0.0
+    },
     "cinder:medkit": {
       "neoforge:conditions": [
         {
@@ -24,6 +28,90 @@
     },
     "cinder:locked_weapon_crate": {
       "weight": 128.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:bump_helmet": {
+      "weight": 16.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:pano_glasses": {
+      "weight": 8.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:battery": {
+      "weight": 1.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:battery_pouch": {
+      "weight": 4.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:iron_carrier": {
+      "weight": 32.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:armor_plate": {
+      "weight": 16.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:playcard_one": {
+      "weight": 0.5,
+      "extra_capacity": 0.0
+    },
+    "cinder:playcard_two": {
+      "weight": 0.5,
+      "extra_capacity": 0.0
+    },
+    "cinder:playcard_three": {
+      "weight": 0.5,
+      "extra_capacity": 0.0
+    },
+    "cinder:playcard_four": {
+      "weight": 0.5,
+      "extra_capacity": 0.0
+    },
+    "cinder:playcard_five": {
+      "weight": 0.5,
+      "extra_capacity": 0.0
+    },
+    "cinder:playcard_six": {
+      "weight": 0.5,
+      "extra_capacity": 0.0
+    },
+    "cinder:carrier_pouches": {
+      "weight": 4.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:belt": {
+      "weight": 4.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:chorus_fruit_holder": {
+      "weight": 2.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:plate_welder": {
+      "weight": 16.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:headset": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "simpleradio"
+        }
+      ],
+      "weight": 8.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:radio_headset": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "simpleradio"
+        }
+      ],
+      "weight": 8.0,
       "extra_capacity": 0.0
     }
   }

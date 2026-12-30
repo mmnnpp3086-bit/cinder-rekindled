@@ -29,6 +29,7 @@ import org.joml.Vector3d;
  * Other mods may call {@link #start(ServerPlayer, String)}.
  */
 public final class MobDrops {
+    private static final String ON_ITS_WAY = "A drop is already on its way!";
     /** Name of flying copies, by which leftovers of a stopped server are found. */
     private static final String COPY = "shiprec_mission_";
     /** World saves after which a ship that is back is surely stored at its place. */
@@ -39,19 +40,44 @@ public final class MobDrops {
     private static final Set<String> LOST = new HashSet<>();
 
     /**
-     * Starts a mission without any message. Only on the server thread.
+     * For the Special Order Scroll in Cinder.jar: starts one of the missions that it may call without any message, at
+     * random but each once before one comes again. Only on the server thread. New missions take part by themselves.
      *
+     * @param name only flown if no mission may be called; the scroll asks for "sybau", the first one there was
      * @return null if the ship is on its way, else a short reason for the player
      */
     @Nullable
     public static String start(ServerPlayer caller, String name) {
-        return start(caller.server, name);
+        MinecraftServer server = caller.server;
+        if (ShipRecorder.PLAYBACKS.values().stream().anyMatch(p -> p.run != null && !p.ship.isRemoved())) {
+            return ON_ITS_WAY;
+        }
+        List<String> choice = Mission.list(server).stream().filter(mission -> isForScroll(server, mission)).toList();
+        if (choice.isEmpty()) {
+            return start(server, name);
+        }
+        String next = ScrollRound.next(server, choice, server.overworld().getRandom());
+        String problem = start(server, next);
+        if (problem == null) {
+            ScrollRound.called(server, choice, next);
+        }
+        return problem;
+    }
+
+    private static boolean isForScroll(MinecraftServer server, String name) {
+        try {
+            Mission mission = Mission.load(server, name);
+            return mission != null && mission.scroll();
+        } catch (IOException e) {
+            ShipRecorder.LOGGER.error("The scroll leaves out mission {}", name, e);
+            return false;
+        }
     }
 
     @Nullable
     static String start(MinecraftServer server, String name) {
         if (find(name) != null) {
-            return "A drop is already on its way!";
+            return ON_ITS_WAY;
         }
         Playback playback = null;
         ServerSubLevel copied = null;
@@ -83,6 +109,10 @@ public final class MobDrops {
             if (ship == null) {
                 return "The ship could not be found!";
             }
+            // after a crash it may still stand where another mission left it
+            if (!ShipRecorder.PLAYBACKS.containsKey(ship.getUniqueId())) {
+                tidy(level);
+            }
             if (ShipRecorder.PLAYBACKS.containsKey(ship.getUniqueId())) {
                 return "The ship is busy!";
             }
@@ -92,6 +122,7 @@ public final class MobDrops {
                 home.write(server, name);
             }
             BACK.remove(name);
+            forgetOtherHomes(server, mission);
             playback = new Playback(ship, name, flight.route(), mission.shake(), new MissionRun(mission, ship, flight.arrivals(), Vec3i.ZERO, home));
             ShipRecorder.startPlayback(playback);
             return null;
@@ -103,6 +134,24 @@ public final class MobDrops {
                 remove(copied);
             }
             return "The drop could not be started!";
+        }
+    }
+
+    /** Several missions may fly the same ship. Only the place from before this flight counts. */
+    private static void forgetOtherHomes(MinecraftServer server, Mission mission) {
+        for (String other : Mission.list(server)) {
+            if (other.equals(mission.name())) {
+                continue;
+            }
+            try {
+                Mission found = Mission.load(server, other);
+                if (found != null && found.ship().equals(mission.ship())) {
+                    BACK.remove(other);
+                    Home.delete(server, other);
+                }
+            } catch (IOException e) {
+                ShipRecorder.LOGGER.error("Could not read mission {}", other, e);
+            }
         }
     }
 

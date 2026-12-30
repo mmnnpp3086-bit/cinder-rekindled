@@ -394,5 +394,168 @@
         "attenuation_distance": 140
       }
     ]
+  },
+  "item.ai2.open": {
+    "subtitle": "subtitles.cinder.ai2.open",
+    "sounds": [
+      "cinder:item/ai2/open"
+    ]
+  },
+  "item.ai2.take": {
+    "subtitle": "subtitles.cinder.ai2.take",
+    "sounds": [
+      "cinder:item/ai2/take"
+    ]
+  },
+  "item.ai2.inject": {
+    "subtitle": "subtitles.cinder.ai2.inject",
+    "sounds": [
+      "cinder:item/ai2/inject"
+    ]
+  },
+  "item.ai2.close": {
+    "subtitle": "subtitles.cinder.ai2.close",
+    "sounds": [
+      "cinder:item/ai2/close"
+    ]
+  },
+  "item.ai2.throw": {
+    "subtitle": "subtitles.cinder.ai2.throw",
+    "sounds": [
+      "cinder:item/ai2/throw"
+    ]
+  },
+  "item.ai2.land": {
+    "subtitle": "subtitles.cinder.ai2.land",
+    "sounds": [
+      "cinder:item/ai2/land"
+    ]
+  },
+  "entity.musketeer.whistle": {
+    "subtitle": "subtitles.cinder.musketeer.whistle",
+    "sounds": [
+      {
+        "name": "cinder:musketeer/whistle",
+        "volume": 0.9,
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "entity.musketeer.whistle_far": {
+    "subtitle": "subtitles.cinder.musketeer.whistle",
+    "sounds": [
+      {
+        "name": "cinder:musketeer/whistle_far",
+        "volume": 0.8,
+        "attenuation_distance": 130
+      }
+    ]
+  },
+  "item.armor.hit": {
+    "subtitle": "subtitles.cinder.armor.hit",
+    "sounds": [
+      "minecraft:block/netherite/break1",
+      "minecraft:block/netherite/break2",
+      "minecraft:block/netherite/break3",
+      "minecraft:block/netherite/break4"
+    ]
+  },
+  "item.armor.bounce": {
+    "subtitle": "subtitles.cinder.armor.bounce",
+    "sounds": [
+      "cinder:item/armor/bounce_1",
+      "cinder:item/armor/bounce_2"
+    ]
+  },
+  "item.armor.break": {
+    "subtitle": "subtitles.cinder.armor.break",
+    "sounds": [
+      "cinder:item/armor/plate_break"
+    ]
+  },
+  "item.armor.nv_on": {
+    "subtitle": "subtitles.cinder.armor.nv_on",
+    "sounds": [
+      "cinder:item/armor/nv_on"
+    ]
+  },
+  "item.armor.nv_off": {
+    "subtitle": "subtitles.cinder.armor.nv_off",
+    "sounds": [
+      "cinder:item/armor/nv_off"
+    ]
+  },
+  "item.armor.nv_dead": {
+    "subtitle": "subtitles.cinder.armor.nv_dead",
+    "sounds": [
+      "cinder:item/armor/nv_dead"
+    ]
+  },
+  "item.armor.nv_swap": {
+    "subtitle": "subtitles.cinder.armor.nv_swap",
+    "sounds": [
+      "cinder:item/armor/nv_swap"
+    ]
+  },
+  "item.armor.open": {
+    "subtitle": "subtitles.cinder.armor.open",
+    "sounds": [
+      "cinder:item/armor/carrier_open"
+    ]
+  },
+  "item.armor.close": {
+    "subtitle": "subtitles.cinder.armor.close",
+    "sounds": [
+      "cinder:item/armor/carrier_close"
+    ]
+  },
+  "item.armor.plate_out": {
+    "subtitle": "subtitles.cinder.armor.plate_out",
+    "sounds": [
+      "cinder:item/armor/plate_out"
+    ]
+  },
+  "item.armor.plate_in": {
+    "subtitle": "subtitles.cinder.armor.plate_in",
+    "sounds": [
+      "cinder:item/armor/plate_in"
+    ]
+  },
+  "item.armor.weld": {
+    "subtitle": "subtitles.cinder.armor.weld",
+    "sounds": [
+      "cinder:item/armor/weld_1",
+      "cinder:item/armor/weld_2"
+    ]
+  },
+  "item.armor.gear_in": {
+    "subtitle": "subtitles.cinder.item.armor.gear_in",
+    "sounds": [
+      "cinder:item/armor/gear_in_1",
+      "cinder:item/armor/gear_in_2",
+      "cinder:item/armor/gear_in_3",
+      "cinder:item/armor/gear_in_4",
+      "cinder:item/armor/gear_in_5",
+      "cinder:item/armor/gear_in_6",
+      "cinder:item/armor/gear_in_7",
+      "cinder:item/armor/gear_in_8",
+      "cinder:item/armor/gear_in_9",
+      "cinder:item/armor/gear_in_10"
+    ]
+  },
+  "item.armor.gear_out": {
+    "subtitle": "subtitles.cinder.item.armor.gear_out",
+    "sounds": [
+      "cinder:item/armor/gear_out_1",
+      "cinder:item/armor/gear_out_2",
+      "cinder:item/armor/gear_out_3",
+      "cinder:item/armor/gear_out_4",
+      "cinder:item/armor/gear_out_5",
+      "cinder:item/armor/gear_out_6",
+      "cinder:item/armor/gear_out_7",
+      "cinder:item/armor/gear_out_8",
+      "cinder:item/armor/gear_out_9",
+      "cinder:item/armor/gear_out_10"
+    ]
   }
 }

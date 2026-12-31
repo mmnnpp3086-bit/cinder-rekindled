@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "cinder:block/item_hatch"
+    },
+    "facing=east": {
+      "model": "cinder:block/item_hatch",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "cinder:block/item_hatch",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "cinder:block/item_hatch",
+      "y": 270
+    }
+  }
+}

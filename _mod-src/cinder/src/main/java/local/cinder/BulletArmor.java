@@ -64,7 +64,7 @@ public final class BulletArmor {
         Hit hit = hit(target, source.getDirectEntity());
         switch (hit.part) {
             case HEAD -> {
-                if (target instanceof ServerPlayer player && BumpHelmetItem.isDown(BumpHelmetItem.wornMask(player))) MaskHit.send(player);
+                if (target instanceof ServerPlayer player && (BumpHelmetItem.isDown(BumpHelmetItem.wornMask(player)) || GasMaskItem.isWorn(player))) MaskHit.send(player);
                 // without a carrier there is no armor to take it, so the helmet still bounces
                 if (BumpHelmetItem.isIron(target.getItemBySlot(EquipmentSlot.HEAD)) && !IronCarrierItem.worn(target).isEmpty()) {
                     event.setAmount(event.getAmount() * HEAD);

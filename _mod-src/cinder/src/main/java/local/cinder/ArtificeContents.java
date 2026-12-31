@@ -2,6 +2,7 @@ package local.cinder;
 
 import io.redspace.irons_artifice.item.BulletContainerItem;
 import io.redspace.irons_artifice.item.GunItem;
+import io.redspace.irons_artifice.item.MagazineContents;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.List;
@@ -12,6 +13,11 @@ final class ArtificeContents {
 
     static boolean isGun(ItemStack stack) {
         return stack.getItem() instanceof GunItem;
+    }
+
+    /** New guns come loaded. */
+    static void unload(ItemStack stack) {
+        if (isGun(stack)) GunItem.setMagazine(stack, MagazineContents.EMPTY);
     }
 
     /** The bullets in a Bullet Box (don't modify), empty for anything else. */

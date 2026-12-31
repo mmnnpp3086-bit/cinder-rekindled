@@ -1,6 +1,8 @@
 package local.cinder.client;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.logging.LogUtils;
 import com.mojang.math.Axis;
 import local.cinder.Cinder;
 import local.cinder.CinderRegistry;
@@ -9,12 +11,14 @@ import local.cinder.GasMaskItem;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.LayeredDraw;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
@@ -22,7 +26,8 @@ import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
 /**
- * Client side of the Gas Mask: Create Big Cannons' mask screen overlay for our mask too, the filter timer left of the
+ * Client side of the Gas Mask: Create Big Cannons' mask screen overlay for our mask too, with the glass of
+ * the Brass Mask behind it (it cracks as well, see {@link MaskCrack}), the filter timer left of the
  * hotbar while wearing it, and the first-person "screw in a new filter" animation of the Gas Mask Filter.
  */
 public final class GasMaskClient {
@@ -30,6 +35,8 @@ public final class GasMaskClient {
 
     public static void init(IEventBus modBus) {
         modBus.addListener(GasMaskClient::registerLayers);
+        // when all mods have registered theirs
+        modBus.addListener(EventPriority.LOWEST, GasMaskClient::cracksBehindFrame);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(GasMaskClient::onRenderHand);
         modBus.addListener((FMLClientSetupEvent e) -> {
             if (ModList.get().isLoaded("createbigcannons")) e.enqueueWork(CbcOverlay::register);
@@ -49,6 +56,56 @@ public final class GasMaskClient {
     private static void registerLayers(RegisterGuiLayersEvent event) {
         event.registerAbove(VanillaGuiLayers.HOTBAR, ResourceLocation.fromNamespaceAndPath(Cinder.MOD_ID, "gas_mask_timer"),
                 GasMaskClient::renderTimer);
+        // at the very bottom: the frame, which stays as it is, and the cracks lie on top
+        event.registerBelow(VanillaGuiLayers.CAMERA_OVERLAYS, ResourceLocation.fromNamespaceAndPath(Cinder.MOD_ID, "gas_mask_glass"),
+                GasMaskClient::renderGlass);
+    }
+
+    // ---------------------------------------------------------------- glass
+
+    private static final ResourceLocation GLASS = ResourceLocation.fromNamespaceAndPath(Cinder.MOD_ID, "textures/misc/gas_mask_glass.png");
+
+    /** he looks through the mask right now */
+    static boolean visible(Minecraft mc) {
+        return mc.player != null && mc.options.getCameraType().isFirstPerson() && mc.getCameraEntity() == mc.player && !mc.player.isSpectator()
+                && GasMaskItem.isWorn(mc.player);
+    }
+
+    private static LayeredDraw.Layer cracks;
+
+    /** Which of the two mods comes first is up to the loader, so while he wears the mask the frame draws the cracks before itself. */
+    private static void cracksBehindFrame(RegisterGuiLayersEvent event) {
+        if (!ModList.get().isLoaded("createbigcannons") || !ModList.get().isLoaded("qs_arms_addon")) return;
+        try {
+            event.wrapLayer(ResourceLocation.fromNamespaceAndPath("createbigcannons", "gas_mask_overlay"), frame -> (graphics, delta) -> {
+                if (cracks != null && visible(Minecraft.getInstance())) {
+                    cracks.render(graphics, delta);
+                    graphics.flush();
+                }
+                frame.render(graphics, delta);
+            });
+            event.wrapLayer(ResourceLocation.fromNamespaceAndPath("qs_arms_addon", "fourth_wall_break"), layer -> {
+                cracks = layer;
+                return (graphics, delta) -> {
+                    if (!visible(Minecraft.getInstance())) layer.render(graphics, delta);
+                };
+            });
+        } catch (IllegalArgumentException e) {
+            LogUtils.getLogger().warn("Cracks may cover the frame of the Gas Mask", e);
+        }
+    }
+
+    private static void renderGlass(GuiGraphics graphics, DeltaTracker delta) {
+        if (!visible(Minecraft.getInstance())) return;
+        int width = graphics.guiWidth(), height = graphics.guiHeight();
+        graphics.flush();
+        RenderSystem.disableDepthTest();
+        RenderSystem.depthMask(false);
+        RenderSystem.enableBlend();
+        graphics.blit(GLASS, 0, 0, -90, 0, 0, width, height, width, height);
+        RenderSystem.disableBlend();
+        RenderSystem.depthMask(true);
+        RenderSystem.enableDepthTest();
     }
 
     private static void renderTimer(GuiGraphics graphics, DeltaTracker delta) {

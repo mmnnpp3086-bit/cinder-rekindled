@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "#irons_artifice:guns",
+      "required": false
+    },
+    {
+      "id": "epiaa:bolt_action_rifle",
+      "required": false
+    },
+    {
+      "id": "epiaa:sawn_off",
+      "required": false
+    }
+  ]
+}

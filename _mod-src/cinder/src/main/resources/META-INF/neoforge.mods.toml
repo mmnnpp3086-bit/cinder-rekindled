@@ -77,3 +77,15 @@ config = "${mod_id}.backpack.mixins.json"
 # World map on a wooden board, teammates on it (only applied when Xaero is installed)
 [[mixins]]
 config = "cinder.map.mixins.json"
+
+# Several players at one NPC (only applied when Easy NPC is installed)
+[[mixins]]
+config = "cinder.npc.mixins.json"
+
+# Backpack and map in third person
+[[mixins]]
+config = "cinder.stance.mixins.json"
+
+# Sleeves of the shirts on the arms that hold a gun (only applied when Iron's Artifice is installed)
+[[mixins]]
+config = "cinder.shirt.mixins.json"

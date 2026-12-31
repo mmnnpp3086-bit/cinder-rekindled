@@ -28,6 +28,10 @@ public class GasMaskItem extends Item implements Equipable {
         return EquipmentSlot.HEAD;
     }
 
+    public static boolean isWorn(LivingEntity entity) {
+        return entity.getItemBySlot(EquipmentSlot.HEAD).getItem() instanceof GasMaskItem;
+    }
+
     public static int filterTicks(ItemStack stack) {
         return stack.getOrDefault(CinderRegistry.FILTER_TICKS.get(), FILTER_TICKS_MAX);
     }

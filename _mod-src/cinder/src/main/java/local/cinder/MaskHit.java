@@ -10,7 +10,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 import java.util.Map;
 import java.util.WeakHashMap;
 
-/** Tells a player that a bullet hit the Brass Mask in front of his face. */
+/** Tells a player that a bullet hit the Brass Mask or Gas Mask in front of his face. */
 public record MaskHit() implements CustomPacketPayload {
     public static final Type<MaskHit> TYPE = new Type<>(ArmorItems.id("mask_hit"));
     public static final StreamCodec<RegistryFriendlyByteBuf, MaskHit> CODEC = StreamCodec.unit(new MaskHit());

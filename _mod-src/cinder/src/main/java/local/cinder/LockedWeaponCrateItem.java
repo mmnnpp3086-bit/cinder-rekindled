@@ -16,7 +16,7 @@ import net.minecraft.world.level.Level;
 
 import java.util.List;
 
-/** Locked Weapon Crate: can't be opened, and always carries the {@link TeleportationCurse}. */
+/** Locked Weapon Crate: only a {@link BoltCutterItem} opens it, and it always carries the {@link TeleportationCurse}. */
 public class LockedWeaponCrateItem extends Item {
     public LockedWeaponCrateItem(Properties properties) {
         super(properties);
@@ -43,7 +43,7 @@ public class LockedWeaponCrateItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack crate = player.getItemInHand(hand);
-        if (level.isClientSide()) player.displayClientMessage(Component.literal("The crate is locked"), true);
+        if (level.isClientSide()) player.displayClientMessage(Component.literal("The crate is locked, cut it open with a Bolt Cutter"), true);
         player.playSound(SoundEvents.CHEST_LOCKED, 0.8F, 1);
         return InteractionResultHolder.fail(crate);
     }

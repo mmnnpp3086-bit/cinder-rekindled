@@ -36,6 +36,7 @@ import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.ClientHooks;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterShadersEvent;
 import net.neoforged.neoforge.client.event.RenderFrameEvent;
 import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
@@ -57,7 +58,7 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * The world map of Xaero in first person: a wooden board in both hands with a sheet of map paper on it, on which the map
+ * The world map of Xaero in first person ({@link StanceClient} shows the board in third person): a wooden board in both hands with a sheet of map paper on it, on which the map
  * is drawn, and a brass compass beside it. The map screen itself is untouched. It is drawn into a square texture instead
  * of the window; while it works, window and mouse look to it as if the sheet was the whole window ({@link Sheet}).
  *
@@ -117,17 +118,24 @@ public final class MapBoardClient {
         @SubscribeEvent(priority = EventPriority.LOWEST)
         static void opening(ScreenEvent.Opening event) {
             Screen next = event.getNewScreen();
-            if (next == map) return;
+            if (next != null && next == map) return;
+            if (waits(next)) {
+                event.setCanceled(true);
+                return;
+            }
             boolean had = map != null;
             if (had && next != null) covered = map;
-            map = next != null && next.getClass().getName().equals(MAP) && canHold() ? next : null;
+            map = isMap(next) && canHold() ? next : null;
             unseen = 0;
             if (had != (map != null)) sound(map != null);
         }
 
         @SubscribeEvent
         static void closing(ScreenEvent.Closing event) {
-            if (event.getScreen() != map) return;
+            if (event.getScreen() != map) {
+                if (isMap(event.getScreen()) && !firstPerson()) sound(false);
+                return;
+            }
             map = null;
             sound(false);
         }
@@ -144,6 +152,11 @@ public final class MapBoardClient {
             buttons = !buttons;
             showButtons();
             event.setCanceled(true);
+        }
+
+        @SubscribeEvent
+        static void tick(ClientTickEvent.Pre event) {
+            showLater();
         }
 
         @SubscribeEvent
@@ -164,6 +177,43 @@ public final class MapBoardClient {
         @SubscribeEvent(priority = EventPriority.HIGHEST)
         static void hud(RenderGuiLayerEvent.Pre event) {
             if (place > .5F && firstPerson() && (COVERED.contains(event.getName()) || event.getName().getNamespace().equals("irons_artifice"))) event.setCanceled(true);
+        }
+    }
+
+    private static boolean isMap(Screen screen) {
+        return screen != null && screen.getClass().getName().equals(MAP);
+    }
+
+    /** The board is out or on its way, for the others. */
+    static boolean out() {
+        return map != null || later != null || isMap(Minecraft.getInstance().screen);
+    }
+
+    /** in third person the map screen, as big as the window, opens once the player holds the board */
+    private static Screen later;
+
+    /** This screen does not open now. */
+    private static boolean waits(Screen next) {
+        Minecraft mc = Minecraft.getInstance();
+        LocalPlayer player = mc.player;
+        boolean again = later != null;
+        later = null;
+        if (!isMap(next) || mc.screen != null || firstPerson() || player == null || !player.isAlive() || player.isSleeping() || player.isSpectator()
+                || mc.getCameraEntity() != player || StanceClient.boardOut(player) || ArmorClient.busy(player) || Ai2Client.busy(player)) return false;
+        // the key once more puts it away again
+        if (!again) later = next;
+        sound(!again);
+        return true;
+    }
+
+    private static void showLater() {
+        Minecraft mc = Minecraft.getInstance();
+        if (later == null) return;
+        if (mc.player == null || !mc.player.isAlive() || mc.screen != null) later = null;
+        else if (firstPerson() || StanceClient.boardOut(mc.player)) {
+            Screen screen = later;
+            later = null;
+            mc.setScreen(screen);
         }
     }
 
@@ -454,7 +504,8 @@ public final class MapBoardClient {
     // ---------------------------------------------------------------- first person
 
     /** in pixels of the texture; the middle of the board is the origin, +y is up, +z to the player */
-    private static final float WIDTH = 97, HEIGHT = 78, THICK = 3, MAP_SIZE = 64, MAP_X = 8.5F, MAP_Z = .35F, PAPER = 70, COMPASS_X = -37.5F, COMPASS_Y = 26;
+    static final float WIDTH = 97;
+    private static final float HEIGHT = 78, THICK = 3, MAP_SIZE = 64, MAP_X = 8.5F, MAP_Z = .35F, PAPER = 70, COMPASS_X = -37.5F, COMPASS_Y = 26;
 
     private static float ease(float x) {
         x = Mth.clamp(x, 0, 1);
@@ -493,7 +544,7 @@ public final class MapBoardClient {
         int lit = LightTexture.pack(Math.max(LightTexture.block(light), 8), LightTexture.sky(light));
         Painter p = new Painter(pose.last(), buffers.getBuffer(RenderType.entityCutout(TEXTURE)), lit);
         board(p);
-        compass(p, player.getViewYRot(partial));
+        compass(p, player.getViewYRot(partial), place);
         thumbs(new Painter(pose.last(), buffers.getBuffer(RenderType.entityCutout(player.getSkin().texture())), light), player);
         buffers.endBatch();
         if (sheet != null) map(pose.last().pose(), .82F + .18F * player.level().getMaxLocalRawBrightness(player.blockPosition()) / 15F);
@@ -516,6 +567,19 @@ public final class MapBoardClient {
         b.addVertex(pose, MAP_X + h, -h, MAP_Z).setUv(u, v).setColor(bright, bright, bright, 1);
         b.addVertex(pose, MAP_X + h, h, MAP_Z).setUv(u, 1).setColor(bright, bright, bright, 1);
         BufferUploader.drawWithShader(b.buildOrThrow());
+    }
+
+    // ---------------------------------------------------------------- third person
+
+    private static final ResourceLocation SKETCH = ResourceLocation.fromNamespaceAndPath("cinder", "textures/misc/map_sketch.png");
+
+    /** In the hands of a player, a unit is a pixel of the board. Nobody sees the map of someone else: there is a sketch on the paper that is always the same. */
+    static void held(PoseStack pose, MultiBufferSource buffers, int light, float yaw, float place) {
+        Painter p = new Painter(pose.last(), buffers.getBuffer(RenderType.entityCutout(TEXTURE)), light);
+        board(p);
+        compass(p, yaw, place);
+        new Painter(pose.last(), buffers.getBuffer(RenderType.entityCutout(SKETCH)), light, 64)
+                .front(MAP_X - MAP_SIZE / 2, -MAP_SIZE / 2, MAP_SIZE, MAP_SIZE, MAP_Z + .4F, 0, 0, 64, 64);
     }
 
     // ---------------------------------------------------------------- the model
@@ -583,7 +647,7 @@ public final class MapBoardClient {
         return d <= 66 && d > 31;
     }
 
-    private static void compass(Painter p, float yaw) {
+    private static void compass(Painter p, float yaw, float place) {
         // two lugs with a screw, the ring, the dial
         for (int s = -1; s <= 1; s += 2) {
             p.brass(COMPASS_X - 1.5F, COMPASS_Y + s * 9 - 1.5F, 3, 3, 0, 1);

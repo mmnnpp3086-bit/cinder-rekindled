@@ -27,7 +27,7 @@ import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 /**
- * The inventory key in first person: the free hand pulls the backpack to the front and opens it, then the inventory
+ * The inventory key, here in first person, {@link StanceClient} shows the same in third person: the free hand pulls the backpack to the front and opens it, then the inventory
  * comes out of it, with Spatial GUI as a screen in the world. Closing is the same backwards. There is one position on
  * the time line that only changes its direction, so pressing the key again and again neither jumps nor starts over.
  */
@@ -76,6 +76,11 @@ public final class BackpackClient {
         return place > 0 && Minecraft.getInstance().options.getCameraType().isFirstPerson();
     }
 
+    /** Taken off the back, for the others. */
+    static boolean out() {
+        return wanted || shown;
+    }
+
     /** where the free hand is: -1 left, 1 right */
     private static int side() {
         LocalPlayer player = Minecraft.getInstance().player;
@@ -97,7 +102,7 @@ public final class BackpackClient {
             shown = wanted = false;
             sound(false);
         }
-        boolean free = mc.screen == null && mc.getOverlay() == null && mc.options.getCameraType().isFirstPerson() && !mc.gameMode.isServerControlledInventory()
+        boolean free = mc.screen == null && mc.getOverlay() == null && !mc.gameMode.isServerControlledInventory()
                 && !player.isSleeping() && !ArmorClient.busy(player) && !Ai2Client.busy(player);
         if (!shown && !free) wanted = false;
         // otherwise the game opens it as usual
@@ -186,7 +191,7 @@ public final class BackpackClient {
         arm(pose, buffers, player, light, hand, new Vector3f(Mth.lerp(aside, 1.0F, 1.4F) * side, -1.15F, -.35F), side);
         pose.translate(top.x, top.y, top.z);
         pose.mulPose(turn);
-        BackpackLayer.held(pose, buffers, light, player, LID * ramp(place, .45F, OPENED), at[3]);
+        BackpackLayer.held(pose, buffers, light, OverlayTexture.NO_OVERLAY, player, LID * ramp(place, .45F, OPENED), at[3]);
         pose.popPose();
         buffers.endBatch();
     }
@@ -207,6 +212,7 @@ public final class BackpackClient {
         VertexConsumer skin = buffers.getBuffer(RenderType.entityTranslucent(player.getSkin().texture()));
         arm.render(pose, skin, light, OverlayTexture.NO_OVERLAY);
         if (sleeve.visible) sleeve.render(pose, skin, light, OverlayTexture.NO_OVERLAY);
+        ShirtClient.sleeve(arm, !right, pose, buffers, light, player);
         pose.popPose();
     }
 }

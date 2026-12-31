@@ -25,6 +25,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 /**
  * Verzauberung cinder:insurance (Datapack: data/cinder/enchantment/insurance.json).
  * Items mit Insurance droppen beim Tod nicht, sondern bleiben im Inventar (gleicher Slot, inkl. Ruestung/Offhand).
+ * Eine Item Crate bleibt leer zurueck, ihr Inhalt droppt am Todesort.
  * Curios- und Accessories-Slots werden ueber deren Drop-Regeln behandelt.
  * Anwendbar auf alle nicht stapelbaren Items (max stack size 1), siehe EnchantmentMixin.
  */
@@ -70,6 +71,9 @@ public final class Insurance {
         for (int slot = 0; slot < inv.getContainerSize(); slot++) {
             ItemStack stack = inv.getItem(slot);
             if (!isInsured(stack)) continue;
+            if (stack.getItem() instanceof ItemCrateItem) {
+                for (ItemStack content : ItemCrateItem.removeAll(stack)) player.drop(content, true, false);
+            }
             CompoundTag entry = new CompoundTag();
             entry.putInt("Slot", slot);
             entry.put("Item", stack.save(player.registryAccess()));

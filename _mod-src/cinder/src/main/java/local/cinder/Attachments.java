@@ -42,18 +42,24 @@ public final class Attachments {
         return ArmorItems.id(slot == EquipmentSlotGroup.CHEST ? "carrier_foot" : "belt_foot");
     }
 
+    static ResourceLocation mineId(EquipmentSlotGroup slot) {
+        return ArmorItems.id(slot == EquipmentSlotGroup.CHEST ? "carrier_crowbar" : "belt_crowbar");
+    }
+
     /** One modifier for all of a kind on the same host, since equal ids replace each other. */
     static ItemAttributeModifiers attributes(ItemStack host, EquipmentSlotGroup slot, ItemAttributeModifiers without) {
-        double reload = 0, move = 0;
+        double reload = 0, move = 0, mine = 0;
         for (ItemStack module : ModularItem.peek(host)) {
             if (module.is(ArmorItems.CARRIER_POUCHES.get())) reload += ChestRigItem.FASTER;
             else if (module.getItem() instanceof MagPouchItem) reload += MagPouchItem.FASTER;
             else if (module.is(Items.RABBIT_FOOT)) move += FOOT;
+            else if (module.getItem() instanceof CrowbarItem) mine += CrowbarItem.FASTER;
         }
         ItemAttributeModifiers all = without;
         var speed = BuiltInRegistries.ATTRIBUTE.getHolder(RELOAD_SPEED);
         if (reload > 0 && speed.isPresent()) all = all.withModifierAdded(speed.get(), modifier(reloadId(slot), reload), slot);
         if (move > 0) all = all.withModifierAdded(Attributes.MOVEMENT_SPEED, modifier(moveId(slot), move), slot);
+        if (mine > 0) all = all.withModifierAdded(Attributes.BLOCK_BREAK_SPEED, modifier(mineId(slot), mine), slot);
         return all;
     }
 

@@ -118,6 +118,7 @@ public final class SprintPoseState {
     }
 
     static void onClientTick(ClientTickEvent.Post event) {
+        InventoryLower.tick();
         WeaponLower.tick();
         WeaponLower.sync();
         LocalPlayer player = Minecraft.getInstance().player;

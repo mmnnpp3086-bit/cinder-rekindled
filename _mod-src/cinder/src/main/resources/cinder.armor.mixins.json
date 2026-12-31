@@ -14,6 +14,7 @@
     "ArmPoseMixin",
     "CapeMixin",
     "HandsMixin",
-    "HeldItemMixin"
+    "HeldItemMixin",
+    "ShirtHandMixin"
   ]
 }

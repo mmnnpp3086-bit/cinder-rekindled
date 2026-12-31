@@ -98,18 +98,23 @@ public final class ArmorClient {
     private static final List<ModelResourceLocation> ALL = new ArrayList<>();
 
     static ModelResourceLocation part(String name) {
-        ModelResourceLocation id = ModelResourceLocation.standalone(ArmorItems.id("item/armor/part/" + name));
+        return standalone("item/armor/part/" + name);
+    }
+
+    static ModelResourceLocation standalone(String path) {
+        ModelResourceLocation id = ModelResourceLocation.standalone(ArmorItems.id(path));
         ALL.add(id);
         return id;
     }
 
     private static final ModelResourceLocation SHELL = part("shell"), MASK = part("brass_mask"), HELMET_PLATE = part("helmet_plate"), IRON_HELMET_PLATE = part("iron_helmet_plate"), PANO = part("pano"), PHONES = part("headset"), POUCH = part("battery_pouch"), RADIO = part("radio_headset"), RADIO_POUCH = part("radio_pouch"),
-            BASE = part("carrier_base"), LEG_BRASS_LEFT = part("brass_leg_plate_left"), LEG_BRASS_RIGHT = part("brass_leg_plate_right"), LEG_IRON_LEFT = part("iron_leg_plate_left"), LEG_IRON_RIGHT = part("iron_leg_plate_right"), BRASS_LEFT = part("brass_pauldron_left"), BRASS_RIGHT = part("brass_pauldron_right"), IRON_LEFT = part("iron_pauldron_left"), IRON_RIGHT = part("iron_pauldron_right"), RIG = part("leather_rig"), POUCHES = part("carrier_pouches"), BELT = part("belt"), CHORUS_HOLDER = part("chorus_fruit_holder"), CHORUS_FRUIT = part("chorus_fruit"), TANK = part("welding_tank"), MAG_POUCH = part("mag_pouch"), MED_POUCH = part("med_pouch"), MED_BAG = part("med_bag"), BELT_LOOP = part("belt_loop"),
+            BASE = part("carrier_base"), LEG_BRASS_LEFT = part("brass_leg_plate_left"), LEG_BRASS_RIGHT = part("brass_leg_plate_right"), LEG_IRON_LEFT = part("iron_leg_plate_left"), LEG_IRON_RIGHT = part("iron_leg_plate_right"), BRASS_LEFT = part("brass_pauldron_left"), BRASS_RIGHT = part("brass_pauldron_right"), IRON_LEFT = part("iron_pauldron_left"), IRON_RIGHT = part("iron_pauldron_right"), RIG = part("leather_rig"), POUCHES = part("carrier_pouches"), BELT = part("belt"), CHORUS_HOLDER = part("chorus_fruit_holder"), CHORUS_FRUIT = part("chorus_fruit"), TANK = part("welding_tank"), MAG_POUCH = part("mag_pouch"), MED_POUCH = part("med_pouch"), MED_BAG = part("med_bag"), CROWBAR = part("crowbar"), BELT_LOOP = part("belt_loop"),
             FLAME = part("welder_flame"), SPARK = part("welder_spark"), SEAM = part("welder_seam"), WELDER = ModelResourceLocation.standalone(ArmorItems.id("item/plate_welder")), PLATE = ModelResourceLocation.standalone(ArmorItems.id("item/armor_plate"));
     private static final List<ModelResourceLocation> CARDS = ArmorItems.CARD_NAMES.stream().map(n -> part("playcard_" + n)).toList();
 
     static void init(IEventBus modBus) {
         BackpackLayer.init();
+        ShirtClient.init();
         modBus.addListener((ModelEvent.RegisterAdditional e) -> {
             ALL.forEach(e::register);
             e.register(PLATE);
@@ -672,14 +677,15 @@ public final class ArmorClient {
 
         @Override
         public void render(PoseStack pose, MultiBufferSource buffers, int light, T entity, float limbSwing, float limbSwingAmount, float partial, float age, float headYaw, float headPitch) {
-            boolean carrier = !ChestRigItem.on(entity).isEmpty(), belt = !BeltItem.worn(entity).isEmpty();
-            if (entity.isInvisible() || !carrier && !belt) return;
+            boolean carrier = !ChestRigItem.on(entity).isEmpty(), belt = !BeltItem.worn(entity).isEmpty(), shirt = !ShirtItem.on(entity).isEmpty();
+            if (entity.isInvisible() || !carrier && !belt && !shirt) return;
             int overlay = LivingEntityRenderer.getOverlayCoords(entity, 0);
             pose.pushPose();
             if (entity.isBaby()) {
                 pose.scale(.5F, .5F, .5F);
                 pose.translate(0, 1.5F, 0);
             }
+            if (shirt) ShirtClient.render(getParentModel(), pose, buffers, light, overlay, entity);
             if (belt) belt(getParentModel(), pose, buffers, light, overlay, BeltItem.worn(entity));
             if (carrier) carrier(getParentModel(), pose, buffers, light, overlay, entity, now(entity, partial));
             pose.popPose();
@@ -719,7 +725,7 @@ public final class ArmorClient {
     /** An attachment on the body: where its upper end is, in model pixels of the body (his left is +x), and where it faces. */
     private static void hang(PoseStack pose, MultiBufferSource buffers, int light, int overlay, ItemStack module, float alpha, float x, float y, float z, float turn) {
         Item item = module.getItem();
-        ModelResourceLocation part = item instanceof WeldingTankItem ? TANK : item instanceof MagPouchItem ? MAG_POUCH : item instanceof MedPouchItem ? turn == 180 ? MED_BAG : MED_POUCH
+        ModelResourceLocation part = item instanceof WeldingTankItem ? TANK : item instanceof MagPouchItem ? MAG_POUCH : item instanceof CrowbarItem ? CROWBAR : item instanceof MedPouchItem ? turn == 180 ? MED_BAG : MED_POUCH
                 : item instanceof ChorusHolderItem ? CHORUS_HOLDER : null;
         boolean vanilla = item == Items.RABBIT_FOOT || item == Items.TOTEM_OF_UNDYING;
         if (part == null && !vanilla) return;
@@ -727,8 +733,9 @@ public final class ArmorClient {
         moveTo(pose, x, y, z, turn);
         // everything hangs upright, but at the back it lies across, except for the fruit; there the med pouch is a whole bag
         if (part != CHORUS_HOLDER && part != MED_BAG && turn == 180) {
-            pose.translate(0, 1.6F / 16, 0);
-            pose.rotateAround(Axis.ZP.rotationDegrees(90), .5F, (part == TANK ? 5.3F : 5.7F) / 16, .5F);
+            // the crowbar is longer, its middle goes to the middle of the belt
+            pose.translate(0, (part == CROWBAR ? 3.1F : 1.6F) / 16, 0);
+            pose.rotateAround(Axis.ZP.rotationDegrees(90), .5F, (part == TANK ? 5.3F : part == CROWBAR ? 3.8F : 5.7F) / 16, .5F);
         }
         if (vanilla) {
             // the item itself, its picture to the outside
@@ -771,7 +778,7 @@ public final class ArmorClient {
     }
 
     /** A part that is modelled in the space of an arm or a leg; aside: model pixels to his left. */
-    private static void limb(ModelPart limb, PoseStack pose, MultiBufferSource buffers, int light, int overlay, ModelResourceLocation part, float aside) {
+    static void limb(ModelPart limb, PoseStack pose, MultiBufferSource buffers, int light, int overlay, ModelResourceLocation part, float aside) {
         pose.pushPose();
         limb.translateAndRotate(pose);
         pose.translate(.5F + aside / 16, .5F, -.5F);
@@ -943,6 +950,7 @@ public final class ArmorClient {
                 part.render(pose, skin, light, OverlayTexture.NO_OVERLAY);
             }
         }
+        ShirtClient.render(model, pose, buffers, light, OverlayTexture.NO_OVERLAY, player);
         carrier(model, pose, buffers, light, OverlayTexture.NO_OVERLAY, player, now);
         buffers.endBatch();
         model.body.translateAndRotate(pose);

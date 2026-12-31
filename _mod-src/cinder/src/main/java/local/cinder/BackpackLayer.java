@@ -9,7 +9,6 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -41,14 +40,30 @@ final class BackpackLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<
         if (player.isInvisible()) return;
         int overlay = LivingEntityRenderer.getOverlayCoords(player, 0), color = ArmorClient.teamColor(player);
         PlayerModel<AbstractClientPlayer> model = getParentModel();
-        boolean armor = !player.getItemBySlot(EquipmentSlot.CHEST).isEmpty();
+        ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
+        boolean armor = !chest.isEmpty() && !(chest.getItem() instanceof ShirtItem), jacket = FurJacketItem.alone(player);
         ItemStack below = BeltItem.places(BeltItem.worn(player)).getOrDefault(BeltItem.Place.BACK, ItemStack.EMPTY);
-        float back = armor || !below.isEmpty() ? OVER_ARMOR : 0;
+        float back = armor || jacket || !below.isEmpty() ? OVER_ARMOR : 0;
+        StanceClient.board(pose, buffers, light, player, model, partial);
+        if (StanceClient.packOff(player)) {
+            StanceClient.pack(pose, buffers, light, overlay, player, model, back);
+            return;
+        }
         pose.pushPose();
         model.body.translateAndRotate(pose);
         pose.translate(.5F, 14 / 16F, -.5F);
         pose.scale(-1, -1, 1);
-        if (!armor) ArmorClient.model(pose, buffers, light, overlay, STRAPS);
+        if (!armor && !FurJacketItem.hidesStraps(chest)) {
+            pose.pushPose();
+            // the straps lie on the thick jacket: wider around the middle of the body
+            if (jacket && chest.getItem() instanceof FurJacketItem thick) {
+                pose.translate(.5F, .5F, .5F);
+                pose.scale(thick.wide, 1.03F, thick.deep);
+                pose.translate(-.5F, -.5F, -.5F);
+            }
+            ArmorClient.model(pose, buffers, light, overlay, STRAPS);
+            pose.popPose();
+        }
         pose.translate(0, 0, back / 16);
         ArmorClient.model(pose, buffers, light, overlay, BAG);
         ArmorClient.tinted(pose, buffers, light, overlay, ROLL, color);
@@ -62,8 +77,8 @@ final class BackpackLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<
     }
 
     /** In the hands, the origin is the middle of its upper edge and its outer side faces +z. tilt: degrees towards the viewer. */
-    static void held(PoseStack pose, MultiBufferSource buffers, int light, AbstractClientPlayer player, float open, float tilt) {
-        int overlay = OverlayTexture.NO_OVERLAY, color = ArmorClient.teamColor(player);
+    static void held(PoseStack pose, MultiBufferSource buffers, int light, int overlay, AbstractClientPlayer player, float open, float tilt) {
+        int color = ArmorClient.teamColor(player);
         pose.pushPose();
         pose.translate(-.5F, -13 / 16F, -(8 + FRONT + 1.5F) / 16);
         ArmorClient.model(pose, buffers, light, overlay, BAG);

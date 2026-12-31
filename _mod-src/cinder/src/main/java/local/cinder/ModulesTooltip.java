@@ -17,6 +17,7 @@ public record ModulesTooltip(List<ItemStack> modules) implements TooltipComponen
             WELDS = Component.literal("+" + Math.round(WeldingTankItem.FASTER * 100) + "% Welding Speed").withStyle(ChatFormatting.BLUE),
             TREATS = Component.literal("+" + Math.round(MedPouchItem.FASTER * 100) + "% Treatment Speed").withStyle(ChatFormatting.BLUE),
             MOVES = Component.literal("+" + Math.round(Attachments.FOOT * 100) + "% Move Speed").withStyle(ChatFormatting.BLUE),
+            MINES = Component.literal("+" + Math.round(CrowbarItem.FASTER * 100) + "% Haste").withStyle(ChatFormatting.BLUE),
             LEGS = Component.literal("Armor takes hits on both legs").withStyle(ChatFormatting.BLUE),
             ARM = Component.literal("Armor takes hits on this arm").withStyle(ChatFormatting.BLUE),
             HEAD = Component.literal("Armor takes headshots").withStyle(ChatFormatting.BLUE),
@@ -28,7 +29,7 @@ public record ModulesTooltip(List<ItemStack> modules) implements TooltipComponen
     /** What this one does for him, for the line below its name, or null. */
     static Component effect(ItemStack module) {
         return module.is(ArmorItems.CARRIER_POUCHES.get()) ? FASTER : module.is(ArmorItems.CHORUS_HOLDER.get()) ? EATS : module.is(ArmorItems.WELDING_TANK.get()) ? WELDS : module.is(ArmorItems.MAG_POUCH.get()) ? MAG
-                : module.is(ArmorItems.MED_POUCH.get()) ? TREATS : module.is(Items.RABBIT_FOOT) ? MOVES : module.is(Items.TOTEM_OF_UNDYING) ? SAVES
+                : module.is(ArmorItems.MED_POUCH.get()) ? TREATS : module.is(ArmorItems.CROWBAR.get()) ? MINES : module.is(Items.RABBIT_FOOT) ? MOVES : module.is(Items.TOTEM_OF_UNDYING) ? SAVES
                 : module.getItem() instanceof ArmorPieceItem piece ? piece.effect() : module.is(ArmorItems.IRON_PAULDRON.get()) ? ARM : module.is(ArmorItems.IRON_LEG_PLATE.get()) ? LEGS : null;
     }
 

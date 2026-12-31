@@ -11,7 +11,7 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 
 /**
- * A headshot on the mask cracks its glass somewhere: the effect QS Arms Addon shows when he shoots at his own camera in
+ * A headshot on the Brass Mask or the Gas Mask cracks its glass somewhere: the effect QS Arms Addon shows when he shoots at his own camera in
  * third person. It is that mod's own drawing, only told another place; it has no public method for that. Without
  * the mod there are only the sounds.
  */
@@ -26,11 +26,12 @@ public final class MaskCrack {
 
     public static void hit() {
         Minecraft mc = Minecraft.getInstance();
-        if (!BrassMaskView.visible(mc)) return;
+        boolean gas = GasMaskClient.visible(mc);
+        if (!gas && !BrassMaskView.visible(mc)) return;
         RandomSource random = mc.player.getRandom();
-        // inside the window of the overlay, not right at its edge
-        float x = mc.getWindow().getGuiScaledWidth() * (.5F + (random.nextFloat() - .5F) * .60F),
-                y = mc.getWindow().getGuiScaledHeight() * (.47F + (random.nextFloat() - .5F) * .42F);
+        // inside the window of the overlay, which is wider and higher up on the Gas Mask, not right at its edge
+        float x = mc.getWindow().getGuiScaledWidth() * (.5F + (random.nextFloat() - .5F) * (gas ? .74F : .60F)),
+                y = mc.getWindow().getGuiScaledHeight() * ((gas ? .43F : .47F) + (random.nextFloat() - .5F) * (gas ? .32F : .42F));
         find();
         if (impact != null) {
             try {

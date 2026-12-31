@@ -7,6 +7,7 @@
     "AbstractContainerMenuStealMixin",
     "BandageItemMixin",
     "BlockEntityTypeMixin",
+    "BoltCutterClickMixin",
     "ChunkMapAccessor",
     "DeskBellBlockMixin",
     "DisplayStandBlockMixin",
@@ -43,4 +44,3 @@
     "defaultRequire": 1
   }
 }
-

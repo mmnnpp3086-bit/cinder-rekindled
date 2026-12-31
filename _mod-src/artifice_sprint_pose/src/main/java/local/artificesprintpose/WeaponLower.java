@@ -40,9 +40,11 @@ public final class WeaponLower {
         return SprintPoseConfig.LOWER_KEY_ENABLED.get();
     }
 
-    /** True while the local player's gun is manually lowered. */
+    /** True while the local player's gun is manually lowered, or the own inventory is open. */
     public static boolean isLowered() {
-        return mode != Mode.RAISED && enabled();
+        if (mode != Mode.RAISED && enabled()) return true;
+        LocalPlayer player = Minecraft.getInstance().player;
+        return player != null && holdsGun(player) && InventoryLower.isOpen();
     }
 
     /** Called from the InputHandler mixin whenever Iron's consumes a click of the modifier menu key. */

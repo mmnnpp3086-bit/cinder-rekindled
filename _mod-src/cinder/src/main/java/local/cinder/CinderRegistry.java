@@ -103,8 +103,14 @@ public final class CinderRegistry {
 
     public static final DeferredItem<WeaponCrateItem> WEAPON_CRATE =
             ITEMS.register("weapon_crate", () -> new WeaponCrateItem(new Item.Properties().stacksTo(1)));
+    /** Metal box for 2048 items of any kind */
+    public static final DeferredItem<ItemCrateItem> ITEM_CRATE =
+            ITEMS.register("item_crate", () -> new ItemCrateItem(new Item.Properties().stacksTo(1)));
+    /** opens the locked crates */
+    public static final DeferredItem<BoltCutterItem> BOLT_CUTTER =
+            ITEMS.register("bolt_cutter", () -> new BoltCutterItem(new Item.Properties().durability(BoltCutterItem.CUTS).setNoRepair()));
     public static final DeferredItem<LockedWeaponCrateItem> LOCKED_WEAPON_CRATE =
-            ITEMS.register("locked_weapon_crate", () -> new LockedWeaponCrateItem(new Item.Properties().stacksTo(1)));
+            ITEMS.register("locked_weapon_crate", () -> new LockedWeaponCrateItem(new Item.Properties().durability(BoltCutterItem.CUTS).setNoRepair()));
 
     public static final DeferredItem<RaidPotionItem> RAID_POTION =
             ITEMS.register("raid_potion", () -> new RaidPotionItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
@@ -115,6 +121,14 @@ public final class CinderRegistry {
                     .sound(SoundType.LODESTONE)
                     .requiresCorrectToolForDrops()
                     .strength(5f, 2000f)));
+
+    /** Meant for the team ME systems, does nothing yet */
+    public static final DeferredBlock<ItemHatchBlock> ITEM_HATCH = BLOCKS.register("item_hatch",
+            () -> new ItemHatchBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_YELLOW)
+                    .sound(SoundType.NETHERITE_BLOCK)
+                    .noOcclusion()
+                    .strength(3f, 6f)));
 
     public static final DeferredBlock<MidWaystoneBlock> MID_WAYSTONE = BLOCKS.register("mid_waystone",
             () -> new MidWaystoneBlock(BlockBehaviour.Properties.of()
@@ -355,6 +369,7 @@ public final class CinderRegistry {
     static {
         ITEMS.registerSimpleBlockItem(BANNER_STONE);
         ITEMS.registerSimpleBlockItem(MID_WAYSTONE);
+        ITEMS.registerSimpleBlockItem(ITEM_HATCH);
         ITEMS.registerSimpleBlockItem(SLIME_TRAIL);
         ITEMS.registerSimpleBlockItem(ORNITHOPTER_SOUND, new Item.Properties().rarity(Rarity.EPIC));
         ITEMS.registerSimpleBlockItem(ENEMY_CANDLE_HOLDER);
@@ -416,8 +431,11 @@ public final class CinderRegistry {
                     out.accept(AI2_BLUE.get());
                     out.accept(WALLET.get());
                     out.accept(KEYTOOL.get());
+                    out.accept(ITEM_CRATE.get());
+                    out.accept(ITEM_HATCH.get());
                     out.accept(WEAPON_CRATE.get());
                     out.accept(LockedWeaponCrateItem.cursed(LOCKED_WEAPON_CRATE.get(), params.holders()));
+                    out.accept(BOLT_CUTTER.get());
                     out.accept(BANNER_STONE.get());
                     for (CinderTeam team : CinderTeam.values()) out.accept(TeamBanners.create(team, 1));
                     out.accept(TeamBanners.createEnemy(1));

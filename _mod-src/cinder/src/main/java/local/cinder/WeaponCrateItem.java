@@ -35,7 +35,7 @@ public class WeaponCrateItem extends Item {
     public static final TagKey<Item> WEAPONS =
             TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(Cinder.MOD_ID, "weapon_crate_weapons"));
 
-    private static final boolean GUNS = ModList.get().isLoaded("irons_artifice");
+    static final boolean GUNS = ModList.get().isLoaded("irons_artifice");
 
     public WeaponCrateItem(Properties properties) {
         super(properties.component(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY));
@@ -47,7 +47,7 @@ public class WeaponCrateItem extends Item {
         return crate.getOrDefault(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY);
     }
 
-    private static void setItems(ItemStack crate, List<ItemStack> items) {
+    static void setItems(ItemStack crate, List<ItemStack> items) {
         crate.set(DataComponents.BUNDLE_CONTENTS, items.isEmpty() ? BundleContents.EMPTY : new BundleContents(List.copyOf(items)));
     }
 

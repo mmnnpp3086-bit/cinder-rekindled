@@ -65,7 +65,7 @@ public final class ArmorItems {
                     .persistent(Codec.FLOAT).networkSynchronized(ByteBufCodecs.FLOAT));
 
     // one module of each kind on a helmet, except for the cards
-    public static final TagKey<Item> NVG = tag("nvg"), HELMET_BACK = tag("helmetback"), HELMET_HEADSET = tag("helmetheadset"), HELMET_PLATE = tag("helmetplate"), HELMET_MASK = tag("helmetmask"), CARD = tag("card"), CARRIER_FRONT = tag("carrierfront"), CARRIER_LEFT = tag("carrierleft"), SHOULDER_LEFT = tag("shoulderleft"), SHOULDER_RIGHT = tag("shoulderright"),
+    public static final TagKey<Item> NVG = tag("nvg"), HELMET_BACK = tag("helmetback"), HELMET_HEADSET = tag("helmetheadset"), HELMET_PLATE = tag("helmetplate"), HELMET_MASK = tag("helmetmask"), CARD = tag("card"), CARRIER_FRONT = tag("carrierfront"), CARRIER_LEFT = tag("carrierleft"), SHIRT = tag("shirt"), SHOULDER_LEFT = tag("shoulderleft"), SHOULDER_RIGHT = tag("shoulderright"),
             BELT_RIGHT = tag("beltright"), BELT_LEFT = tag("beltleft"), BELT_FRONT = tag("beltfront"), BELT_BACK = tag("beltback");
 
     public static final DeferredItem<BumpHelmetItem> BUMP_HELMET = CinderRegistry.ITEMS.register("bump_helmet",
@@ -99,7 +99,7 @@ public final class ArmorItems {
     /** the one to wear without a helmet, null as above */
     public static final DeferredItem<Item> RADIO_HEADSET = HEADSET == null ? null
             : CinderRegistry.ITEMS.register("radio_headset", () -> HeadsetItem.create(true));
-    public static final List<String> CARD_NAMES = List.of("one", "two", "three", "four", "five", "six");
+    public static final List<String> CARD_NAMES = List.of("one", "two", "three", "four", "five", "six", "seven");
     public static final List<DeferredItem<Item>> CARDS = CARD_NAMES.stream()
             .map(n -> CinderRegistry.ITEMS.register("playcard_" + n, () -> new Item(new Item.Properties().stacksTo(16)))).toList();
     public static final DeferredItem<IronCarrierItem> IRON_CARRIER = CinderRegistry.ITEMS.register("iron_carrier",
@@ -124,6 +124,10 @@ public final class ArmorItems {
     });
     public static final DeferredItem<ChestRigItem> LEATHER_RIG = CinderRegistry.ITEMS.register("leather_rig",
             () -> new ChestRigItem(new Item.Properties().stacksTo(1)));
+    public static final List<DeferredItem<ShirtItem>> SHIRTS = ShirtItem.NAMES.stream()
+            .map(n -> CinderRegistry.ITEMS.register(n + "_shirt", () -> new ShirtItem(new Item.Properties().stacksTo(1)))).toList();
+    public static final List<DeferredItem<FurJacketItem>> JACKETS = FurJacketItem.NAMES.stream()
+            .map(n -> CinderRegistry.ITEMS.register(n + "_jacket", () -> new FurJacketItem(new Item.Properties().stacksTo(1), n.endsWith("fur")))).toList();
     public static final DeferredItem<ArmorPlateItem> ARMOR_PLATE = CinderRegistry.ITEMS.register("armor_plate",
             () -> new ArmorPlateItem(new Item.Properties().stacksTo(4)));
 
@@ -139,6 +143,8 @@ public final class ArmorItems {
             () -> new WeldingTankItem(new Item.Properties().stacksTo(16)));
     public static final DeferredItem<MagPouchItem> MAG_POUCH = CinderRegistry.ITEMS.register("mag_pouch",
             () -> new MagPouchItem(new Item.Properties().stacksTo(16)));
+    public static final DeferredItem<CrowbarItem> CROWBAR = CinderRegistry.ITEMS.register("crowbar",
+            () -> new CrowbarItem(new Item.Properties().stacksTo(16)));
     public static final DeferredItem<MedPouchItem> MED_POUCH = CinderRegistry.ITEMS.register("med_pouch",
             () -> new MedPouchItem(new Item.Properties().stacksTo(16)));
     public static final DeferredItem<ChorusHolderItem> CHORUS_HOLDER = CinderRegistry.ITEMS.register("chorus_fruit_holder",
@@ -206,8 +212,11 @@ public final class ArmorItems {
             e.accept(WELDING_TANK);
             e.accept(MAG_POUCH);
             e.accept(MED_POUCH);
+            e.accept(CROWBAR);
             e.accept(ARMOR_PLATE);
             e.accept(PLATE_WELDER);
+            SHIRTS.forEach(e::accept);
+            JACKETS.forEach(e::accept);
         });
         if (FMLEnvironment.dist == Dist.CLIENT) ArmorClient.init(modBus);
     }

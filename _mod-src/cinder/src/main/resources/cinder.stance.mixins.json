@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "local.cinderstance",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "DollMixin",
+    "StanceArmsMixin",
+    "StanceItemMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

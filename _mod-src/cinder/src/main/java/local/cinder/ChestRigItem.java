@@ -18,7 +18,8 @@ import net.minecraft.world.level.Level;
 import java.util.List;
 
 /**
- * Worn on the chest and carries attachments: one place for each of the tags cinder:carrierfront and carrierleft. On its
+ * Worn on the chest and carries attachments: one place for each of the tags cinder:carrierfront, carrierleft and
+ * shirt, which is worn below it. On its
  * own this is the Leather Rig, which does not protect; the {@link IronCarrierItem} adds the armor.
  */
 public class ChestRigItem extends ModularItem implements Equipable {
@@ -52,7 +53,7 @@ public class ChestRigItem extends ModularItem implements Equipable {
 
     @Override
     public boolean fits(ItemStack host, List<ItemStack> inside, ItemStack module) {
-        for (TagKey<Item> tag : List.of(ArmorItems.CARRIER_FRONT, ArmorItems.CARRIER_LEFT)) {
+        for (TagKey<Item> tag : List.of(ArmorItems.CARRIER_FRONT, ArmorItems.CARRIER_LEFT, ArmorItems.SHIRT)) {
             if (module.is(tag)) return inside.stream().noneMatch(s -> s.is(tag));
         }
         return false;

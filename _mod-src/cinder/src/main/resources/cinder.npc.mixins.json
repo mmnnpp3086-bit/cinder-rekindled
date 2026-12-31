@@ -1,0 +1,12 @@
+{
+  "required": false,
+  "minVersion": "0.8.5",
+  "package": "local.cindernpc",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "SafeMerchantMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

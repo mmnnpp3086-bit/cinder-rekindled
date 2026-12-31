@@ -22,6 +22,7 @@
       "weight": 4.0,
       "extra_capacity": 0.0
     },
+    "cinder:item_crate": { "weight": 48.0, "extra_capacity": 0.0 },
     "cinder:weapon_crate": {
       "weight": 48.0,
       "extra_capacity": 0.0
@@ -106,6 +107,10 @@
       "weight": 0.5,
       "extra_capacity": 0.0
     },
+    "cinder:playcard_seven": {
+      "weight": 0.5,
+      "extra_capacity": 0.0
+    },
     "cinder:playcard_six": {
       "weight": 0.5,
       "extra_capacity": 0.0
@@ -155,6 +160,130 @@
           "modid": "simpleradio"
         }
       ],
+      "weight": 8.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:hibiscus_shirt": {
+      "weight": 2.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:palm_sunset_shirt": {
+      "weight": 2.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:banana_leaf_shirt": {
+      "weight": 2.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:pineapple_shirt": {
+      "weight": 2.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:night_plumeria_shirt": {
+      "weight": 2.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:flamingo_shirt": {
+      "weight": 2.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:hibiscus_plum_shirt": {
+      "weight": 2.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:palm_lagoon_shirt": {
+      "weight": 2.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:banana_leaf_night_shirt": {
+      "weight": 2.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:pineapple_cocoa_shirt": {
+      "weight": 2.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:plumeria_lavender_shirt": {
+      "weight": 2.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:flamingo_lagoon_shirt": {
+      "weight": 2.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:toucan_shirt": {
+      "weight": 2.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:koi_shirt": {
+      "weight": 2.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:turtle_shirt": {
+      "weight": 2.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:surf_shirt": {
+      "weight": 2.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:paradise_shirt": {
+      "weight": 2.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:coconut_shirt": {
+      "weight": 2.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:black_fur_jacket": {
+      "weight": 4.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:white_fur_jacket": {
+      "weight": 4.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:black_red_fur_jacket": {
+      "weight": 4.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:black_bomber_jacket": {
+      "weight": 4.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:brown_bomber_jacket": {
+      "weight": 4.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:green_tactical_jacket": {
+      "weight": 4.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:black_tactical_jacket": {
+      "weight": 4.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:camo_plush_jacket": {
+      "weight": 4.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:chem_jacket": {
+      "weight": 4.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:nord_jacket": {
+      "weight": 4.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:red_hawaii_shirt": {
+      "weight": 2.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:crowbar": {
+      "weight": 4.0,
+      "extra_capacity": 0.0
+    },
+    "cinder:bolt_cutter": {
       "weight": 8.0,
       "extra_capacity": 0.0
     }
